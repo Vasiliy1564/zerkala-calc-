@@ -1,0 +1,14 @@
+/* Seasonal presentation. Remove this stylesheet link after the holidays. */
+.season-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;padding:13px 22px;background:linear-gradient(100deg,#123b32,#18473c 45%,#6a2630);border-block:1px solid #d5ba85;color:#fff4db;text-align:center;font-size:13px;letter-spacing:.035em}
+.season-banner strong{font-size:15px;letter-spacing:.02em}
+.season-banner>span:last-of-type{color:#f6d79e}
+.season-banner>span[aria-hidden]{font-size:20px;line-height:1;color:#e9c77f}
+html#ql.ql .hero{position:relative;overflow:hidden!important;background:radial-gradient(circle at 81% 17%,#a365403a 0,transparent 33%),radial-gradient(circle at 10% 85%,#335b4a75 0,transparent 42%),#1c2824!important;border-bottom:1px solid #ba955e55}
+html#ql.ql .hero::before{content:"✦        ✧         ✦";position:absolute;inset:10px 0 auto;z-index:-1;overflow:hidden;white-space:pre;text-align:center;font-size:clamp(28px,5vw,62px);letter-spacing:clamp(24px,8vw,130px);color:#e6c27a26;pointer-events:none}
+html#ql.ql .hero h1 em{color:#f1d09a!important}
+html#ql.ql .hero .hero-kicker{color:#ebc781!important}
+html#ql.ql .hero .hero-note .dot{background:#e8c47e!important;box-shadow:0 0 12px #f4d396}
+html#ql.ql .hero .room{box-shadow:0 22px 65px #091a1680,0 0 0 1px #e0b87565!important}
+html#ql.ql .projects-showcase{background:linear-gradient(180deg,#1d2b27 0%,#1f1a16 30%)!important}
+html#ql.ql .projects-showcase .display::after{content:"✦";display:inline-block;margin-left:12px;color:#dab87d;font-size:.45em;vertical-align:top}
+@media(max-width:600px){.season-banner{gap:4px 10px;padding:12px 14px;font-size:11px}.season-banner strong{width:100%;order:1;font-size:14px}.season-banner span:not([aria-hidden]){width:100%;order:2}.season-banner span[aria-hidden]{display:none}html#ql.ql .hero::before{font-size:30px;letter-spacing:25px}}
