@@ -387,7 +387,7 @@
       state.facet = 'none';
       var info = document.getElementById('edgeInfo');
       if (info) {
-        info.textContent = 'Обработка кромки от пореза включена';
+        info.textContent = 'Полировка кромки включена';
         info.classList.remove('gold');
       }
     }
@@ -973,7 +973,7 @@
     var info = document.getElementById('edgeInfo');
     if (info) {
       if (state.facet === 'none') {
-        info.textContent = 'Обработка кромки от пореза включена';
+        info.textContent = 'Полировка кромки включена';
         info.classList.remove('gold');
       } else if (state.facet === 'grind') {
         info.textContent = 'Шлифовка';
@@ -1255,7 +1255,7 @@
        доплаты и прибыль — только во внутреннем расчёте выше. */
     var CLR_LABELS = { warm: 'тёплый', cold: 'холодный', neutral: 'нейтральный' };
     var CTRL_LABELS = { wave: 'взмах рукой', touch: 'сенсор на зеркале', remote: 'пульт ДУ', smart: 'Wi-Fi / умный дом' };
-    var FACET_LABELS = { none: 'без фацета', grind: 'шлифовка', '10': 'фацет 10 мм', '20': 'фацет 20 мм', '25': 'фацет 25 мм' };
+    var FACET_LABELS = { none: 'полировка', grind: 'шлифовка', '10': 'фацет 10 мм', '20': 'фацет 20 мм', '25': 'фацет 25 мм' };
 
     // Expose the existing unit calculation as service components. No new tariffs.
     // Installation and procurement are already included before the existing
@@ -1278,7 +1278,7 @@
     ],mirror:{carry:window.MirrorCarry?window.MirrorCarry.read():null,ledProfileTariffVersion:1,evoProfileTariffVersion:1,shape:state.shape,name:SHAPE_NAMES[state.shape],width:w,height:h,
       height2:window.MirrorSize.read(document.getElementById('height2'))||0,
       size:window.MirrorSize.dimensions(sizeText.split(' · ')[0]),materialLabel:'Зеркало, 4 мм',leadTimeLabel:window.MirrorLeadTime?window.MirrorLeadTime.currentLabel():'до 10 дней',
-      edge:state.facet,edgeLabel:state.facet==='none'?'обработка от порезов':FACET_LABELS[state.facet],
+      edge:state.facet,edgeLabel:state.facet==='none'?'полировка':FACET_LABELS[state.facet],
       light:state.light,ctrl:state.ctrl,clr:state.clr,film:state.film,heat:state.heat,
       ledProfile:state.ledProfile,aluFrame:state.aluFrame,faceFrame:state.faceFrame,
       install:state.install,delivery:state.delivery,region:'stavropol',estimate:false}});
@@ -1298,7 +1298,7 @@
     } else {
       inc += row('Подсветка', 'нет');
     }
-    inc += row('Кромка', state.facet === 'none' ? 'обработка от порезов' : FACET_LABELS[state.facet]);
+    inc += row('Кромка', state.facet === 'none' ? 'полировка' : FACET_LABELS[state.facet]);
     if (state.install) {
       inc += row('Установка', state.film ? 'на крепёж, с бронеплёнкой' : 'на крепёж');
     }
@@ -1323,7 +1323,7 @@
     } else {
       details.push('без подсветки');
     }
-    if (state.facet !== 'none') details.push(FACET_LABELS[state.facet]);
+    details.push(FACET_LABELS[state.facet]);
     if (state.install) details.push('с установкой');
     if (state.film) details.push('с бронеплёнкой');
     if (state.faceFrame !== 'none') details.push('алюминиевая рама — ' + FACE_FRAME_LABELS[state.faceFrame]);
