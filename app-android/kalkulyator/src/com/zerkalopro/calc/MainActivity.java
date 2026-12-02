@@ -13,7 +13,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    static final String LIVE = "https://zerkalo-pro-spb.ru/app-kalk/";
+    static final String LIVE = "https://www.zerkalo-pro.ru/my-calc/";
     static final String BUNDLED = "file:///android_asset/index.html";
     static final long WAIT_MS = 8000;
 
