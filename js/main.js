@@ -1118,17 +1118,17 @@
     var price;
 
     if (!state.light) {
-      /* Зеркало БЕЗ подсветки:
-         без фацета — (S×1500 + P×150) × 1,8
-         с фацетом — (S×1500 + P×фацет) × 1,8 + 1000 (доставка) */
+      /* Прямоугольное зеркало без подсветки: наценка 100%.
+         Для остальных форм сохраняется прежняя наценка 80%. */
       var meterExtra = shapeMeterSurcharge(state.shape);
       var basePlain = area * unitMirrorPrice + edgePer * (PRICE.edge + meterExtra);
+      var plainMultiplier = state.shape === 'rect' ? 2 : 1.8;
       if (state.facet === 'none' || state.facet === 'grind') {
         if (state.facet === 'grind') basePlain = area * unitMirrorPrice + edgePer * (FACET_RATES.grind + meterExtra);
-        price = basePlain * 1.8;
+        price = basePlain * plainMultiplier;
       } else {
         var facetRate = FACET_RATES[state.facet] || 0;
-        price = (area * unitMirrorPrice + edgePer * (facetRate + meterExtra)) * 1.8 + PRICE.facetDelivery;
+        price = (area * unitMirrorPrice + edgePer * (facetRate + meterExtra)) * plainMultiplier + PRICE.facetDelivery;
       }
       if (state.install) {
         price += (area <= 2) ? Math.max(2000, area * 1300) : area * 1500;

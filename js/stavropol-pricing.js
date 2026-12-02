@@ -85,7 +85,7 @@ function calc(input){
  var deliveryFromSupplier=0,installationBase=0,price=0;
  var normalInstall=(area<=2)?Math.max(2000,area*1300):area*1500;
  if(!light){
-  price=baseCost*1.8;
+  price=baseCost*(shape==='rect'?2:1.8);
   if(facet!=='none'&&facet!=='grind'){deliveryFromSupplier=BASE.facetDelivery;price+=deliveryFromSupplier;}
   if(install){installationBase=normalInstall;price+=installationBase;}
  } else {
