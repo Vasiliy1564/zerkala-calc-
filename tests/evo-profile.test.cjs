@@ -22,7 +22,7 @@ test('EVO metres follow the physical outer contour', () => {
 
 test('the final price receives the exact EVO charge after all price multipliers', () => {
   const source=fs.readFileSync(path.join(__dirname,'../js/main.js'),'utf8');
-  const surcharge=source.indexOf('price += roundedSurcharge;');
+  const surcharge=source.indexOf('price += angleBars *');
   const evoCharge=source.indexOf('price += window.MirrorEvoProfile.charge(');
   const delivery=source.indexOf('price += clientDelivery;',surcharge);
   assert.ok(surcharge>=0 && evoCharge>surcharge && delivery>evoCharge);

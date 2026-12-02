@@ -261,7 +261,7 @@
   // плюс 300 ₽ ко всем и 150 ₽ за каждый м² площади.
   function installationPrice(area, light, shape) {
     var base = (area <= 2) ? Math.max(2000, area * 1300) : area * 1500;
-    return (light ? Math.max(2500, base + 500) : base) * (1.06*1.02*(shape==='rounded'?1.15:shape==='double'?1+2000/16469.75:shape==='semidouble'?1.2:1))
+    return (light ? Math.max(2500, base + 500) : base) * (1.06*1.02*(shape==='double'?1+2000/16469.75:shape==='semidouble'?1.2:1))
       + 300 + area * 150;
   }
   function deliveryRegion() {

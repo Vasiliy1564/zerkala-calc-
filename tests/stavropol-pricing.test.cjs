@@ -8,9 +8,22 @@ test('160 × 60 cm polished rectangle: 100% without light, 150% with light', () 
   assert.equal(Math.round(pricing.calculate({ ...mirror, light: true }).total), 8390);
 });
 
-test('other shapes retain their existing unlit markup', () => {
-  const mirror = { shape: 'rounded', width: 600, height: 1600, facet: 'none', leadTime: 'express' };
-  const actual = pricing.calculate({ ...mirror, light: false }).total;
-  const base = (0.96 * 1650 + 4.4 * 150) * 1.8 * 1.06 * 1.02 * 1.15;
-  assert.equal(Math.round(actual), Math.round(base));
+test('two rectangular pieces keep their existing unlit coefficient', () => {
+  const mirror={shape:'double',width:600,height:800,height2:800,facet:'none',leadTime:'express'};
+  const cost=0.96*1650+4.4*150;
+  const factor=1.06*1.02*(1+2000/16469.75);
+  assert.ok(Math.abs(pricing.calculate({...mirror,light:false}).total-cost*1.8*factor)<1e-8);
+});
+
+test('rounded and shaped glass use 115% unlit and 160% lit without a second 15%', () => {
+  const cost = 0.96 * 1650 + 4.4 * 150;
+  const extras = 700 + 500 + 500 + 3 * 50 + 300;
+  for (const shape of ['rounded', 'oval']) {
+    const mirror = { shape, width: 600, height: 1600, facet: 'none', leadTime: 'express' };
+    const shapeCost = cost + (shape === 'oval' ? 4.4 * 95 : 0);
+    assert.ok(Math.abs(pricing.calculate({ ...mirror, light: false }).total - shapeCost * 2.15 * 1.06 * 1.02) < 1e-8);
+    assert.ok(Math.abs(pricing.calculate({ ...mirror, light: true }).total - (shapeCost * 2.6 + extras) * 1.06 * 1.02) < 1e-8);
+    const installed = pricing.calculate({ ...mirror, light: true, install: true, deliveryPrice: 700 });
+    assert.ok(Math.abs(installed.total - pricing.calculate({ ...mirror, light: true }).total - (2500 * 1.06 * 1.02 + 700)) < 1e-8);
+  }
 });

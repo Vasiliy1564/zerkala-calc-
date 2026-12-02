@@ -24,7 +24,7 @@ function refreshProfileCalculation(data){
  var m=data.mirror,w=Number(m.width),h=m.shape==='circle'?w:Number(m.height),h2=Number(m.height2)||0,delta=0;
  if(m.ledProfile&&m.light&&w>0&&h>0){
   var per=m.shape==='double'?2*(2*w+h+h2)/1000:2*(w+h+(m.shape==='semidouble'?h2:0))/1000;
-  var factor=1.06*1.02*(m.shape==='double'?1+2000/16469.75:m.shape==='semidouble'?1.2:1)*(m.shape==='rounded'?1.15:1);
+  var factor=1.06*1.02*(m.shape==='double'?1+2000/16469.75:m.shape==='semidouble'?1.2:1);
   delta=per*(250-600)*factor;
  }
  var rows=data.rows.map(function(row){return row.key==='mirror'?Object.assign({},row,{sale:row.sale+delta}):Object.assign({},row);});

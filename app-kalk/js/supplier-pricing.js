@@ -150,8 +150,8 @@ function arsenalLookup(shape,material,width,height,edge,height2,options){
   maxSide:Math.max(w,h),minSide:Math.min(w,h)};
 }
 
-// Markup on mirror + edge: no light +100%; with light +150% (rect, double) or +115% (shaped).
-function markup(light,shape){return light?(rectangular(shape)?1.5:1.15):1;}
+// Rectangles retain their tariffs; rounded and shaped mirrors use 115% / 160%.
+function markup(light,shape){return rectangular(shape)?(light?1.5:1):(light?1.6:1.15);}
 function purchasingTrip(width,height){
  var mm=Math.max(Number(width),Number(height));return mm<=1800?500:mm<=2000?1400:mm<=2500?2100:2600;
 }

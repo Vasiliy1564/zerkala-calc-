@@ -1119,10 +1119,10 @@
 
     if (!state.light) {
       /* Прямоугольное зеркало без подсветки: наценка 100%.
-         Для остальных форм сохраняется прежняя наценка 80%. */
+         Для фигурных форм и скругления наценка 115%; для двух частей сохраняется прежняя ставка. */
       var meterExtra = shapeMeterSurcharge(state.shape);
       var basePlain = area * unitMirrorPrice + edgePer * (PRICE.edge + meterExtra);
-      var plainMultiplier = state.shape === 'rect' ? 2 : 1.8;
+      var plainMultiplier = state.shape === 'rect' ? 2 : state.shape === 'double' ? 1.8 : 2.15;
       if (state.facet === 'none' || state.facet === 'grind') {
         if (state.facet === 'grind') basePlain = area * unitMirrorPrice + edgePer * (FACET_RATES.grind + meterExtra);
         price = basePlain * plainMultiplier;
@@ -1152,8 +1152,8 @@
 
       var baseCostLight = costMirrorLight + costEdgeLight;
 
-      /* Наценка 150% на зеркало + обработку */
-      var markupLight = baseCostLight * PRICE.markup;
+      /* Прямоугольные: 150%; фигурные и скруглённые: 160%. */
+      var markupLight = baseCostLight * ((state.shape === 'rect' || state.shape === 'double') ? PRICE.markup : 1.6);
 
       /* Дополнительные расходы — без наценки */
       var ledRollsLight = Math.ceil(ledPer / PRICE.ledRollLen);
@@ -1232,9 +1232,6 @@
     }
 
 
-    // Rounded corners: the rectangular calculation plus 15%, before rounding.
-    var roundedSurcharge = state.shape === 'rounded' ? price * 0.15 : 0;
-    price += roundedSurcharge;
     // Fixed EVO rate is a final charge: 100 RUB per physical metre.
     price += window.MirrorEvoProfile.charge(state.shape,w,h,
       window.MirrorSize.read(document.getElementById('height2'))||0,state.light);
@@ -1263,7 +1260,7 @@
     var serviceFactor=1.06*1.02;
     if(state.shape==='double')serviceFactor*=1+2000/16469.75;
     if(state.shape==='semidouble')serviceFactor*=1.2;
-    var roundingFactor=state.shape==='rounded'?1.15:1;
+    var roundingFactor=1;
     var procurementBase=state.light?costDeliveryLight:
       (state.facet!=='none'&&state.facet!=='grind'?PRICE.facetDelivery:0);
     var procurement=(procurementBase*serviceFactor+(state.faceFrame!=='none'?400:0)+(state.aluFrame?ANGLE_FRAME.purchaseTrip:0))*roundingFactor;

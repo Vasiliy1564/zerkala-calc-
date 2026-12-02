@@ -79,21 +79,20 @@ function calc(input){
  var quick=o.leadTime==='standard'?false:eligibleExpress;
  var supplierRate=quick?1650:BASE.mirror;
  var leadTime=quick?'express':'standard',productionDays=quick?7:10;
- var light=!!o.light,install=!!o.install,rounded=shape==='rounded',multiplier=1.06*1.02;
+ var light=!!o.light,install=!!o.install,multiplier=1.06*1.02;
  if(shape==='double')multiplier*=1+2000/16469.75;
  if(shape==='semidouble')multiplier*=1.2;
- var roundFactor=rounded?1.15:1;
  var edgeCost=per*(FACETS[facet]+shapeExtra(shape)),baseCost=area*supplierRate+edgeCost;
  var deliveryFromSupplier=0,installationBase=0,price=0;
  var normalInstall=(area<=2)?Math.max(2000,area*1300):area*1500;
  if(!light){
-  price=baseCost*(shape==='rect'?2:1.8);
+  price=baseCost*(shape==='rect'?2:shape==='double'?1.8:2.15);
   if(facet!=='none'&&facet!=='grind'){deliveryFromSupplier=BASE.facetDelivery;price+=deliveryFromSupplier;}
   if(install){installationBase=normalInstall;price+=installationBase;}
  } else {
   deliveryFromSupplier=facet==='none'||facet==='grind'?BASE.delivery:BASE.facetDelivery;
   if(install)installationBase=Math.max(2500,normalInstall+500);
-  price=baseCost*(1+BASE.markup)+Math.ceil(per/BASE.ledRollLen)*BASE.ledRoll+
+  price=baseCost*(shape==='rect'||shape==='double'?1+BASE.markup:2.6)+Math.ceil(per/BASE.ledRollLen)*BASE.ledRoll+
     BASE.block+BASE.switch+Math.ceil(per/BASE.mountStep)*BASE.mount+
     deliveryFromSupplier+installationBase;
  }
@@ -112,16 +111,15 @@ function calc(input){
  }
  var required=totalH>=2000||w>1000,aluFrame=required||!!o.aluFrame,aluminumBars=0;
  if(aluFrame){aluminumBars=angleBars(shape,w,h,h2,per);price+=aluminumBars*3*ANGLE.rate+ANGLE.trip;}
- price*=roundFactor;
  if(light)price+=root.MirrorEvoProfile.charge(shape,w,h,h2,true);
  var delivery=Number(o.deliveryPrice)||0;
  price+=delivery;
- var procurement=(deliveryFromSupplier*multiplier+(frontFrame?400:0)+(aluFrame?ANGLE.trip:0))*roundFactor;
- var installation=installationBase*multiplier*roundFactor;
+ var procurement=deliveryFromSupplier*multiplier+(frontFrame?400:0)+(aluFrame?ANGLE.trip:0);
+ var installation=installationBase*multiplier;
  return {total:price,area:area,perimeter:per,totalHeight:totalH,requiredFrame:required,leadTime:leadTime,productionDays:productionDays,supplierRate:supplierRate,eligibleExpress:eligibleExpress,
   aluFrame:aluFrame,angleBars:aluminumBars,angleCharge:aluFrame?aluminumBars*3*ANGLE.rate+ANGLE.trip:0,
   faceFrameBars:frontBars,facet:facet,delivery:delivery,procurement:procurement,installation:installation,
-  mirror:price-delivery-procurement-installation,serviceFactor:multiplier,roundingFactor:roundFactor};
+  mirror:price-delivery-procurement-installation,serviceFactor:multiplier,roundingFactor:1};
 }
 var api={calculate:calc,angleBars:angleBars,frontFrameBars:frontFrameBars,constants:{base:BASE,angle:ANGLE}};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MirrorStavropolPricing=api;
