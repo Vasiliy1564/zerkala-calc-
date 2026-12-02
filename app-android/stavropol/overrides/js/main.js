@@ -967,7 +967,7 @@
         ledProfile:state.ledProfile, faceFrame:state.faceFrame,
         leadTime:window.MirrorStavLead?window.MirrorStavLead.selected():'express',
         aluFrame:false, sand:mirrorOptions.sand,
-        facet:mirrorOptions.facet==='0'?(state.edge==='polish'?'grind':'none'):mirrorOptions.facet,
+        facet:mirrorOptions.facet==='0'?'none':mirrorOptions.facet,
         deliveryPrice:clientDeliveryPrice()
       });
     } catch(error) { requestQuote(error.message||'Для этих параметров нужен индивидуальный расчёт.');return; }

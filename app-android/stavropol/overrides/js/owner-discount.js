@@ -14,7 +14,11 @@
     var replacement = last[1] + 'Стоимость до скидки: ' + money(before) + '.\n' +
       'Скидка ' + rate + '%: −' + money(saved) + '.\n' +
       last[2] + ': ' + money(before - saved) + '.';
-    return text.slice(0, last.index) + replacement + text.slice(last.index + last[0].length);
+    var total = before - saved;
+    var updated = text.slice(0, last.index) + replacement + text.slice(last.index + last[0].length);
+    var prepayment = Math.round(total * 0.7);
+    return updated.replace(/Предоплата 70%: [^\n]+\.\nОстаток 30%: [^\n]+\./,
+      'Предоплата 70%: ' + money(prepayment) + '.\nОстаток 30%: ' + money(total - prepayment) + '.');
   }
   if (typeof module === 'object' && module.exports) module.exports = { discountedQuote: discountedQuote };
   if (!root.document) return;
