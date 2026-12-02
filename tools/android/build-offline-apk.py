@@ -7,7 +7,8 @@ import re
 import zipfile
 
 
-def patch_manifest(data, package, version_code, version_name, label):
+def patch_manifest(data, package, version_code, version_name, label,
+                   source_package='com.zerkalopro.calc', source_version_name='27'):
     strings = None
     chunks = []
     offset = 8
@@ -31,7 +32,8 @@ def patch_manifest(data, package, version_code, version_name, label):
                     n = struct.unpack_from('<H', chunk, pos)[0]
                     text = chunk[pos+2:pos+2+2*n].decode('utf-16le')
                 strings.append(text)
-            strings = [package if s == 'com.zerkalopro.calc' else version_name if s == '27' else s for s in strings]
+            assert source_package in strings and source_version_name in strings, 'Unexpected template identity'
+            strings = [package if s == source_package else version_name if s == source_version_name else s for s in strings]
             label_index = len(strings)
             strings.append(label)
             encoded = b''
@@ -75,20 +77,34 @@ def patch_manifest(data, package, version_code, version_name, label):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--template', type=Path, required=True)
-    parser.add_argument('--assets', type=Path, required=True)
+    parser.add_argument('--assets', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--shared-assets', type=Path)
+    parser.add_argument('--overlay', type=Path, help='Override only listed assets; keep other template assets')
     parser.add_argument('--package', default='ru.zerkalopro.spbcalculator')
     parser.add_argument('--version-code', type=int, default=1001)
     parser.add_argument('--version-name', default='4.43')
+    parser.add_argument('--source-package', default='com.zerkalopro.calc')
+    parser.add_argument('--source-version-name', default='27')
+    parser.add_argument('--label', default=None)
     args = parser.parse_args()
+    if not args.overlay and not args.assets:
+        parser.error('Either --assets or --overlay is required')
     with zipfile.ZipFile(args.template) as source:
-        entries = {n:source.read(n) for n in source.namelist() if not n.startswith(('assets/', 'META-INF/')) and not n.endswith('/')}
+        entries = {n:source.read(n) for n in source.namelist()
+                   if not n.startswith(('META-INF/',) if args.overlay else ('assets/', 'META-INF/')) and not n.endswith('/')}
     assert 'classes.dex' in entries
-    entries['AndroidManifest.xml'] = patch_manifest(entries['AndroidManifest.xml'], args.package, args.version_code, args.version_name, 'Зеркало Pro СПб ' + args.version_name)
-    for file in sorted(args.assets.rglob('*')):
-        if file.is_file():
-            entries['assets/' + file.relative_to(args.assets).as_posix()] = file.read_bytes()
+    label = args.label or 'Зеркало Pro СПб ' + args.version_name
+    entries['AndroidManifest.xml'] = patch_manifest(entries['AndroidManifest.xml'], args.package,
+        args.version_code, args.version_name, label, args.source_package, args.source_version_name)
+    if args.overlay:
+        for file in sorted(args.overlay.rglob('*')):
+            if file.is_file():
+                entries['assets/' + file.relative_to(args.overlay).as_posix()] = file.read_bytes()
+    else:
+        for file in sorted(args.assets.rglob('*')):
+            if file.is_file():
+                entries['assets/' + file.relative_to(args.assets).as_posix()] = file.read_bytes()
     if args.shared_assets:
         shared = args.shared_assets.resolve()
         html = entries['assets/index.html'].decode('utf-8')
