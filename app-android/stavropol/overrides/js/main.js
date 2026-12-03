@@ -799,6 +799,17 @@
 
   function setLight(on) {
     state.light = on;
+    var glueOption = document.getElementById('glueMountOpt');
+    var glueRadio = document.querySelector('input[name="mount-method"][value="glue"]');
+    if (glueOption) glueOption.style.display = on ? 'none' : '';
+    if (glueRadio) {
+      glueRadio.disabled = on;
+      if (on && glueRadio.checked) {
+        glueRadio.checked = false;
+        var fixings = document.querySelector('input[name="mount-method"][value="fixings"]');
+        if (fixings) fixings.checked = true;
+      }
+    }
     var wrap = document.getElementById('mirrorWrap');
     if (wrap) wrap.classList.toggle('has-light', on);
     renderMirrorSvg();
@@ -958,6 +969,8 @@
     var mirrorOptions = window.MirrorCalcOptions.read();
     // The price in this Stavropol owner app is *only* provided by the verified
     // regional price engine. Never fall back to St Petersburg supplier prices.
+    var glueMount = !state.light && !!document.querySelector('input[name="mount-method"][value="glue"]:checked');
+    var omitAluFrame = !!document.querySelector('input[name="option"][value="omit-alu-frame"]:checked');
     var stavCalc;
     try {
       if (!window.MirrorStavropolPricing) throw Error('Ставропольский прайс не загрузился.');
@@ -966,7 +979,7 @@
         light:state.light, install:state.install, film:state.film, heat:state.heat,
         ledProfile:state.ledProfile, faceFrame:state.faceFrame,
         leadTime:window.MirrorStavLead?window.MirrorStavLead.selected():'express',
-        aluFrame:false, sand:mirrorOptions.sand,
+        aluFrame:false, omitAluFrame:omitAluFrame, mountMethod:glueMount?'glue':'fixings', sand:mirrorOptions.sand,
         facet:mirrorOptions.facet==='0'?'none':mirrorOptions.facet,
         deliveryPrice:clientDeliveryPrice()
       });
@@ -975,7 +988,6 @@
     var supplier = 'stavropol';
     var supplierQuote = {estimate:false};
     var price = stavCalc.total;
-    var glueMount = !!document.querySelector('input[name="mount-method"][value="glue"]:checked');
     var reinfKind = glueMount ? 'none' : window.MirrorSupplierPricing.reinforcementKind(state.reinf, state.shape, w, h, h2);
 
     var sizeText = '';
@@ -1148,7 +1160,7 @@
     var res = document.getElementById('calc-result');
     if (res && res.classList.contains('show')) calc(false);
   });
-  $all('input[name="option"][value="film"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"]').forEach(function (r) {
+  $all('input[name="option"][value="film"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"], input[name="option"][value="omit-alu-frame"], input[name="mount-method"]').forEach(function (r) {
     r.addEventListener('change', function () {
       readState();
       var res = document.getElementById('calc-result');

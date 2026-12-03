@@ -12,7 +12,7 @@ test('default polishing does not add a facet surcharge to an 180 × 80 lit mirro
   assert.equal(Math.round(pricing.calculate({
     shape: 'rect', width: 800, height: 1800, material: 'silver', light: true,
     leadTime: 'express', facet: 'none'
-  }).total), 11612);
+  }).total), 11900);
 });
 
 test('discounted app quote updates the 70% prepayment and 30% balance', () => {

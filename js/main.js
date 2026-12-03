@@ -441,6 +441,13 @@
   function updateRequiredAngleFrame() {
     var cb = $('input[name="option"][value="alu-frame"]');
     if (!cb) return;
+    if (state.mountMethod === 'glue' && !state.light) {
+      cb.checked = false;
+      cb.disabled = true;
+      var glueLabel = document.querySelector('#aluFrameOpt span');
+      if (glueLabel) glueLabel.textContent = 'Каркас из алюминиевого уголка 1,5 мм (не нужен при приклеивании)';
+      return;
+    }
     var w = window.MirrorSize.read(document.getElementById('width')) || 0;
     var h = state.shape === 'circle'
       ? w
@@ -474,6 +481,16 @@
     if (s) state.shape = s.value;
     var l = $('input[name="light"]:checked');
     if (l) state.light = l.value === 'on';
+    var glueRadio = $('input[name="mount-method"][value="glue"]');
+    var glueOption = document.getElementById('glueMountOpt');
+    if (glueOption) glueOption.style.display = state.light ? 'none' : '';
+    if (glueRadio) glueRadio.disabled = state.light;
+    if (state.light && glueRadio && glueRadio.checked) {
+      glueRadio.checked = false;
+      var fixingsRadio = $('input[name="mount-method"][value="fixings"]');
+      if (fixingsRadio) fixingsRadio.checked = true;
+    }
+    state.mountMethod = glueRadio && glueRadio.checked ? 'glue' : 'fixings';
     var c = $('input[name="ctrl"]:checked');
     if (c) state.ctrl = c.value;
     var cl = $('input[name="clr"]:checked');
@@ -1118,11 +1135,10 @@
     var price;
 
     if (!state.light) {
-      /* Прямоугольное зеркало без подсветки: наценка 100%.
-         Для фигурных форм и скругления наценка 115%; для двух частей сохраняется прежняя ставка. */
-      var meterExtra = shapeMeterSurcharge(state.shape);
+      /* Прямоугольник +100%, фигурные и скруглённые +110%. */
+      var meterExtra = 0;
       var basePlain = area * unitMirrorPrice + edgePer * (PRICE.edge + meterExtra);
-      var plainMultiplier = state.shape === 'rect' ? 2 : state.shape === 'double' ? 1.8 : 2.15;
+      var plainMultiplier = state.shape === 'rect' ? 2 : state.shape === 'double' ? 1.8 : 2.1;
       if (state.facet === 'none' || state.facet === 'grind') {
         if (state.facet === 'grind') basePlain = area * unitMirrorPrice + edgePer * (FACET_RATES.grind + meterExtra);
         price = basePlain * plainMultiplier;
@@ -1158,8 +1174,6 @@
       /* Дополнительные расходы — без наценки */
       var ledRollsLight = Math.ceil(ledPer / PRICE.ledRollLen);
       var costLEDLight = ledRollsLight * PRICE.ledRoll;
-      var mountsLight = Math.ceil(ledPer / PRICE.mountStep);
-      var costMountsLight = mountsLight * PRICE.mount;
       var costBlockLight = PRICE.block;
       var costSwitchLight = PRICE.switch;
       var costDeliveryLight = (state.facet === 'none' || state.facet === 'grind') ? PRICE.delivery : PRICE.facetDelivery;
@@ -1171,7 +1185,7 @@
       }
 
       var extrasLight = costLEDLight + costBlockLight + costSwitchLight
-        + costMountsLight + costDeliveryLight + costInstallLight;
+        + costDeliveryLight + costInstallLight;
 
       price = baseCostLight + markupLight + extrasLight;
     }
@@ -1212,8 +1226,10 @@
       price *= 1.2;
     }
 
-    /* Дополнительные 2% ко всем итоговым расчётам, до округления. */
-    price *= 1.02;
+    /* Сохраняем прежние 2% только для зеркал с подсветкой. */
+    if (state.light) price *= 1.02;
+    var fasteners = state.mountMethod === 'glue' && !state.light ? 0 : area > 1.5 ? 4 : area > 1.2 ? 3 : 2;
+    price += fasteners * 150;
 
     /* Доставка по маршруту: базовая стоимость и километры сверх первых пяти. */
     var deliveryRoute=window.MirrorDelivery?window.MirrorDelivery.getRoute():null;
@@ -1257,7 +1273,7 @@
     // Expose the existing unit calculation as service components. No new tariffs.
     // Installation and procurement are already included before the existing
     // percentage adjustments; customer delivery and frame trips are included after.
-    var serviceFactor=1.06*1.02;
+    var serviceFactor=1.06*(state.light?1.02:1);
     if(state.shape==='double')serviceFactor*=1+2000/16469.75;
     if(state.shape==='semidouble')serviceFactor*=1.2;
     var roundingFactor=1;
@@ -1278,7 +1294,7 @@
       edge:state.facet,edgeLabel:state.facet==='none'?'полировка':FACET_LABELS[state.facet],
       light:state.light,ctrl:state.ctrl,clr:state.clr,film:state.film,heat:state.heat,
       ledProfile:state.ledProfile,aluFrame:state.aluFrame,faceFrame:state.faceFrame,
-      install:state.install,delivery:state.delivery,region:'stavropol',estimate:false}});
+      install:state.install,delivery:state.delivery,mountMethod:state.mountMethod,fasteners:fasteners,region:'stavropol',estimate:false}});
 
     document.getElementById('r-size').textContent = window.MirrorSize.dimensions(sizeText);
 

@@ -69,29 +69,31 @@ function calc(input){
  var totalH=h+(/double/.test(shape)?h2:0),area=w*totalH/1000000,per=2*(w+totalH)/1000;
  if(shape==='circle'){area=w*w/1000000;per=4*w/1000;}
  if(shape==='double'){area=w*totalH/1000000;per=2*(w+totalH)/1000;}
- var fitsSheet=function(a,b,longSide,shortSide){return Math.min(a,b)<=shortSide&&Math.max(a,b)<=longSide;};
+ var fit=function(a,b,longSide,shortSide){return Math.min(a,b)<=shortSide&&Math.max(a,b)<=longSide;};
+ // Supplier formats are limits for EACH manufactured piece, not the assembled composition.
  var pieces=[{w:w,h:h}];if(shape==='double'||shape==='semidouble')pieces.push({w:w,h:h2});
- var eligibleExpress=pieces.every(function(p){return fitsSheet(p.w,p.h,2500,1600);});
- var eligibleStandard=pieces.every(function(p){return fitsSheet(p.w,p.h,3000,2000);});
+ var eligibleExpress=pieces.every(function(piece){return fit(piece.w,piece.h,2500,1600);});
+ var eligibleStandard=pieces.every(function(piece){return fit(piece.w,piece.h,3000,2000);});
  if(!eligibleStandard)throw Error('Максимальный формат одного полотна — 300 × 200 см. Для большего размера нужна индивидуальная смета.');
- if(o.leadTime==='express'&&!eligibleExpress)throw Error('До 7 дней доступно только для полотна до 250 × 160 см. Выберите до 10 дней.');
- var quick=o.leadTime==='standard'?false:eligibleExpress,supplierRate=quick?1650:BASE.mirror;
+ if(o.leadTime==='express'&&!eligibleExpress)throw Error('До 7 дней доступно только для полотна не больше 250 × 160 см. Выберите до 10 дней.');
+ var quick=o.leadTime==='standard'?false:eligibleExpress;
+ var supplierRate=quick?1650:BASE.mirror;
  var leadTime=quick?'express':'standard',productionDays=quick?7:10;
- var light=!!o.light,install=!!o.install,multiplier=1.06*1.02;
+ var light=!!o.light,install=!!o.install,glue=!light&&o.mountMethod==='glue',multiplier=1.06*(light?1.02:1);
  if(shape==='double')multiplier*=1+2000/16469.75;
  if(shape==='semidouble')multiplier*=1.2;
- var edgeCost=per*(FACETS[facet]+shapeExtra(shape)),baseCost=area*supplierRate+edgeCost;
+ var edgeCost=per*(FACETS[facet]+(light?shapeExtra(shape):0)),baseCost=area*supplierRate+edgeCost;
  var deliveryFromSupplier=0,installationBase=0,price=0;
  var normalInstall=(area<=2)?Math.max(2000,area*1300):area*1500;
  if(!light){
-  price=baseCost*(shape==='rect'?2:shape==='double'?1.8:2.15);
+  price=baseCost*(shape==='rect'?2:shape==='double'?1.8:2.1);
   if(facet!=='none'&&facet!=='grind'){deliveryFromSupplier=BASE.facetDelivery;price+=deliveryFromSupplier;}
   if(install){installationBase=normalInstall;price+=installationBase;}
  } else {
   deliveryFromSupplier=facet==='none'||facet==='grind'?BASE.delivery:BASE.facetDelivery;
   if(install)installationBase=Math.max(2500,normalInstall+500);
   price=baseCost*(shape==='rect'||shape==='double'?1+BASE.markup:2.6)+Math.ceil(per/BASE.ledRollLen)*BASE.ledRoll+
-    BASE.block+BASE.switch+Math.ceil(per/BASE.mountStep)*BASE.mount+
+    BASE.block+BASE.switch+
     deliveryFromSupplier+installationBase;
  }
  price+=sizeExtra(w,totalH);
@@ -99,6 +101,9 @@ function calc(input){
  if(o.heat)price+=2500;
  if(o.ledProfile&&light)price+=per*250;
  price*=multiplier;
+ var fasteners=glue?0:area>1.5?4:area>1.2?3:2;
+ var fastenerCharge=fasteners*150;
+ price+=fastenerCharge;
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  var frontBars=0;
  if(frontFrame){
@@ -107,7 +112,7 @@ function calc(input){
   var framePurchase=frontBars*500;
   price+=framePurchase+Math.max(1500,framePurchase)+400;
  }
- var required=totalH>=2000||w>1000,aluFrame=required||!!o.aluFrame,aluminumBars=0;
+ var required=totalH>=2000||w>1000,aluFrame=!glue&&!o.omitAluFrame&&(required||!!o.aluFrame),aluminumBars=0;
  if(aluFrame){aluminumBars=angleBars(shape,w,h,h2,per);price+=aluminumBars*3*ANGLE.rate+ANGLE.trip;}
  var delivery=Number(o.deliveryPrice)||0;
  price+=delivery;
@@ -115,6 +120,7 @@ function calc(input){
  var installation=installationBase*multiplier;
  return {total:price,area:area,perimeter:per,totalHeight:totalH,requiredFrame:required,leadTime:leadTime,productionDays:productionDays,supplierRate:supplierRate,eligibleExpress:eligibleExpress,
   aluFrame:aluFrame,angleBars:aluminumBars,angleCharge:aluFrame?aluminumBars*3*ANGLE.rate+ANGLE.trip:0,
+  fasteners:fasteners,fastenerCharge:fastenerCharge,mountMethod:glue?'glue':'fixings',
   faceFrameBars:frontBars,facet:facet,delivery:delivery,procurement:procurement,installation:installation,
   mirror:price-delivery-procurement-installation,serviceFactor:multiplier,roundingFactor:1};
 }
