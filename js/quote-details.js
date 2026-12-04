@@ -83,16 +83,32 @@ function quote(items,t,title){
 /* A concise customer message for marketplace chats. Keep payment terms on the site. */
 function clientQuote(items,t){
  if(!items.length||t.mixedRegions||t.needsQuote)return '';
- var list=entries(items,t),lines=[];
- list.forEach(function(entry,i){
-  var m=entry.item.data.mirror;
-  var size=m.size&&window.MirrorSize?window.MirrorSize.dimensions(m.size):'';
-  lines.push((items.length>1?(i+1)+'. ':'')+(m.name||'Зеркало')+(entry.item.qty>1?' — '+entry.item.qty+' шт.':'')+(size?' · '+size:'')+' — '+money(entry.display));
+ var list=entries(items,t),p=breakdown(t),lines=[];
+ list.forEach(function(entry){
+  var m=entry.item.data.mirror,size=window.MirrorSize.dimensions(m.size),title='Зеркало '+size;
+  if(entry.item.qty>1)title+=' · '+entry.item.qty+' шт.';
+  lines.push(title+' — '+money(entry.mirrorPrice));
+  var included=[];
+  if(m.materialLabel)included.push(m.materialLabel);
+  if(m.edgeLabel)included.push('кромка: '+m.edgeLabel.toLowerCase());
+  if(m.light){included.push('LED-подсветка');if(m.clr)included.push(({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+' свет');if(m.ctrl)included.push('управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl));}
+  if(m.film)included.push('бронеплёнка');
+  if(m.heat)included.push('подогрев');
+  if(m.aluFrame)included.push('каркас из алюминиевого уголка 1,5 мм');
+  if(m.ledProfile)included.push('лента в профиле');
+  if(m.faceFrame&&m.faceFrame!=='none')included.push('лицевая рама: '+({black:'чёрная',white:'белая',gold:'золотая'}[m.faceFrame]||m.faceFrame));
+  if(m.mirrorOptions&&window.MirrorCalcOptions){var sand=window.MirrorCalcOptions.sandLabel(m.mirrorOptions);if(sand)included.push('пескоструй: '+sand);}
+  if(m.shelfHeight)included.push('место под полку '+(m.shelfHeight/10)+' см');
+  if(included.length)lines.push('В стоимость зеркала входит: '+included.join(', ')+'.');
  });
- if(items.length>1)lines.push('Итого: '+money(t.total));
+ if(t.installedCount)lines.push('Установка — '+money(p.installation));
+ if(t.deliveryRequested)lines.push('Доставка — '+(t.deliveryPending?'уточняется':money(p.delivery)));
+ if(t.carryRequested)lines.push('Подъём — '+(t.carryPending?'уточняется':money(p.carry)));
+ var totalLabel=t.deliveryPending||t.carryPending?'Предварительный итог':t.installedCount?'Зеркало с установкой':'Итого';
+ if(t.deliveryRequested&&!t.deliveryPending)totalLabel=t.installedCount?'Зеркало с установкой и доставкой':'Зеркало с доставкой';
+ lines.push(totalLabel+' — '+money(p.total));
  return lines.join('\n');
 }
-
 window.MirrorOrderView={entries:entries,quote:quote,clientQuote:clientQuote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows,payment:payment,paymentRows:paymentRows};
 })();
 

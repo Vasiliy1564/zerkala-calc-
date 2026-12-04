@@ -74,13 +74,13 @@ function calculate(o){
  var framePurchase=angleBars*3*(Number(rates.aluFrameRate)||ANGLE.rate);
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
- var faceFrameCost=faceFrameBars*(o.faceFrame==='gold'?1600:800);
+ var faceFrameCost=faceFrameBars*(o.faceFrame==='gold'?800:400)*2;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
  var factor=(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
  var total=(production+installBase)*factor+framePurchase+procurement+delivery;
- return {total:total,glassCost:glass,edgeCost:edge,ledCost:led,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
+ return {total:total,glassCost:glass,edgeCost:edge,ledCost:led,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
 var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MirrorStavropolPricing=api;

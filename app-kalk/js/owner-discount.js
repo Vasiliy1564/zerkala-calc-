@@ -4,6 +4,15 @@
   function discountedQuote(text, percent) {
     var rate = Number(percent);
     if (!text || !Number.isFinite(rate) || rate <= 0 || rate > 100) return text;
+    var simple = /(^|\n)(Итого|Предварительный итог|Зеркало [^\n]+) — ([\d\s\u00a0\u202f]+) ₽(?=\n|$)/g;
+    var simpleMatch, lastSimple;
+    while ((simpleMatch = simple.exec(text))) lastSimple = simpleMatch;
+    if (lastSimple) {
+      var simpleBefore = Number(lastSimple[3].replace(/\D/g, ''));
+      var simpleAfter = simpleBefore - Math.round(simpleBefore * rate / 100);
+      var simpleLine = lastSimple[1] + lastSimple[2] + ' — ' + simpleAfter.toLocaleString('ru-RU') + ' ₽';
+      return text.slice(0, lastSimple.index) + simpleLine + text.slice(lastSimple.index + lastSimple[0].length);
+    }
     var pattern = /(^|\n)(Итоговая стоимость|Предварительная стоимость|Итого без несогласованного подъёма): ([\d\s\u00a0\u202f]+) ₽\./g;
     var match, last;
     while ((match = pattern.exec(text))) last = match;
@@ -22,6 +31,8 @@
   if (!section || !root.getMirrorSelectionText || !root.copyMirrorQuote) return;
   var originalSelection = root.getMirrorSelectionText;
   var originalOrder = root.getMirrorOrderText;
+  var originalSelectionCopy = root.getMirrorSelectionCopyText;
+  var originalOrderCopy = root.getMirrorOrderCopyText;
   var panel = d.createElement('section');
   panel.id = 'owner-discount';
   panel.setAttribute('aria-label', 'Скидка на расчёт');
@@ -63,6 +74,8 @@
   custom.addEventListener('input', render);
   root.getMirrorSelectionText = function () { return discountedQuote(originalSelection(), rate()); };
   if (originalOrder) root.getMirrorOrderText = function () { return discountedQuote(originalOrder(), rate()); };
+  if (originalSelectionCopy) root.getMirrorSelectionCopyText = function () { return discountedQuote(originalSelectionCopy(), rate()); };
+  if (originalOrderCopy) root.getMirrorOrderCopyText = function () { return discountedQuote(originalOrderCopy(), rate()); };
   var prior = root.onPersonalCalculation;
   root.onPersonalCalculation = function (data) {
     if (prior) prior(data);
@@ -73,7 +86,7 @@
     var form = d.getElementById('quote-form');
     if (form.reportValidity && !form.reportValidity()) return;
     root.calculateMirrorInPlace();
-    root.copyMirrorQuote(root.getMirrorSelectionText(), d.getElementById('owner-discount-copy-status'));
+    root.copyMirrorQuote(root.getMirrorSelectionCopyText ? root.getMirrorSelectionCopyText() : root.getMirrorSelectionText(), d.getElementById('owner-discount-copy-status'));
   });
   render();
 })(typeof window === 'object' ? window : globalThis);
