@@ -33,7 +33,7 @@ function refreshProfileCalculation(data){
 function refreshServices(data){
  data=refreshProfileCalculation(data);
  if(!data||!data.mirror||!Array.isArray(data.rows))return data;
- var m=data.mirror,r=route(),delivery=deliveryPrice(maxSide(m),r?r.km:null,m.delivery||m.install,m.install),carry=carryPrice(maxSide(m),m.carry),total=data.total,hasDelivery=false,hasCarry=false;
+ var m=data.mirror,r=route(),delivery=deliveryPrice(maxSide(m),r?r.km:null,m.delivery,m.install),carry=carryPrice(maxSide(m),m.carry),total=data.total,hasDelivery=false,hasCarry=false;
  var rows=data.rows.map(function(row){
   var sale=row.sale;
   if(row.key==='customer-delivery'){sale=delivery;hasDelivery=true;}
@@ -53,7 +53,7 @@ function calculate(items,settings){
   count+=qty;goods+=data.total*qty;
   var mirror=data.mirror,carrying=carryPrice(maxSide(mirror),mirror.carry);
   carryRequested=carryRequested||carrying.requested;carryPending=carryPending||carrying.pending;
-  longest=Math.max(longest,maxSide(mirror));requested=requested||!!(mirror.delivery||mirror.install);
+  longest=Math.max(longest,maxSide(mirror));requested=requested||!!mirror.delivery;
   if(mirror.install)installedCount+=qty;
   if(mirror.install||mirror.delivery)regions[mirror.region]=true;
   data.rows.forEach(function(row){

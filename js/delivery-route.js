@@ -9,7 +9,7 @@ panel.innerHTML='<label for="delivery-address">Укажите адрес дос�
 var group=document.getElementById('deliveryOpt').closest('.options'),details=document.createElement('div');details.id='mirror-service-details';group.after(details);details.appendChild(panel);
 var input=document.getElementById('delivery-address'),status=document.getElementById('delivery-route-status'),results=document.getElementById('delivery-candidates'),button=document.getElementById('delivery-search');
 function describe(){
- var installed=form.querySelector('input[name=option][value=install]').checked,requested=option.checked||installed;
+ var installed=form.querySelector('input[name=option][value=install]').checked,requested=option.checked;
  if(!requested)return 'не включена';
  var v=window.MirrorSize,shape=form.querySelector('input[name=shape]:checked'),w=v?v.read(document.getElementById('width')):0,h=v?v.read(document.getElementById('height')):0;
  if(shape&&shape.value==='circle')h=w;
