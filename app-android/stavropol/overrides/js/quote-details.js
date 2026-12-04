@@ -20,7 +20,7 @@ function priceRows(t){
  return '<div class="row"><span>Стоимость '+(t.count===1?'зеркала':'зеркал')+'</span><i class="dash"></i><span>'+money(p.mirror)+'</span></div>'+
   '<div class="row"><span>Установка'+(t.discount?' (со скидкой '+t.discountRate+'%)':'')+'</span><i class="dash"></i><span>'+(t.installedCount?money(p.installation):'не выбрана')+'</span></div>'+
   (t.carryRequested?'<div class="row"><span>Подъём до квартиры</span><i class="dash"></i><span>'+(t.carryPending?(p.carry?money(p.carry)+' + по согласованию':'по согласованию — не включён'):money(p.carry))+'</span></div>':'')+
-  (t.deliveryRequested?'<div class="row"><span>Ориентировочная доставка</span><i class="dash"></i><span>'+(t.deliveryPending?'укажите адрес':money(p.delivery))+'</span></div>':'');
+  (t.deliveryRequested?'<div class="row"><span>Ориентировочная доставка</span><i class="dash"></i><span>'+(t.deliveryPending?(p.delivery?money(p.delivery)+' + по адресу':'укажите адрес'):money(p.delivery))+'</span></div>':'');
 }
 function entries(items,t){
  var running=0,shown=0,installRunning=0,installShown=0,deliveryRunning=0,deliveryShown=0;
@@ -92,7 +92,7 @@ function clientQuote(items,t){
   if(included.length)lines.push('В стоимость зеркала входит: '+included.join(', ')+'.');
  });
  if(t.installedCount)lines.push('Установка — '+money(p.installation));
- if(t.deliveryRequested)lines.push('Доставка — '+(t.deliveryPending?'уточняется':money(p.delivery)));
+ if(t.deliveryRequested)lines.push('Доставка — '+(t.deliveryPending?(p.delivery?'от '+money(p.delivery)+', точная сумма по адресу':'укажите адрес'):money(p.delivery)));
  if(t.carryRequested)lines.push('Подъём — '+(t.carryPending?'уточняется':money(p.carry)));
  var totalLabel=t.deliveryPending||t.carryPending?'Предварительный итог':t.installedCount?'Зеркало с установкой':'Итого';
  if(t.deliveryRequested&&!t.deliveryPending)totalLabel=t.installedCount?'Зеркало с установкой и доставкой':'Зеркало с доставкой';

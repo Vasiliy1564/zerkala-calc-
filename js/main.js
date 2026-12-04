@@ -354,8 +354,6 @@
   function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
 
   function updateDeliveryAvailability() {
-    var cb=$('input[name="option"][value="delivery"]'),install=$('input[name="option"][value="install"]');
-    if(cb){if(install&&install.checked)cb.checked=true;cb.disabled=!!(install&&install.checked);}
     var label=$('#deliveryOpt span');if(label)label.textContent='Доставка по адресу';
     var field=document.getElementById('deliveryRegionField');if(field)field.hidden=true;
     if(window.MirrorDelivery)window.MirrorDelivery.updateVisibility();
