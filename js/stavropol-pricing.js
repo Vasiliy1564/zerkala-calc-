@@ -59,7 +59,7 @@ function calculate(o){
  if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
  var glass=area*glassRate,edge=per*(edgeRate+facetExtra+(figured?(Number(rates.shapeExtra)||95):0));
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
- var mounting=glue?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
+ var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
  var markup=light?(1+(Number(rates.lightMarkup)||150)/100):(1+(Number(figured?rates.plainMarkup:rates.rectPlainMarkup)||100)/100);
  var production=((glass+edge)*markup+led+mounting)*(figured?1.1:1);
@@ -76,7 +76,7 @@ function calculate(o){
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
  var faceFrameCost=faceFrameBars*(o.faceFrame==='gold'?800:400)*2;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
- var factor=(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
+ var factor=light?1:(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
  var total=(production+installBase)*factor+framePurchase+procurement+delivery;
