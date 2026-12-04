@@ -1,7 +1,7 @@
 /* Client-facing production terms. Purchase costs are never exposed. */
 (function(root){
 'use strict';
-var STANDARD=1500, EXPRESS=1650, MAX_SHORT=1600, MAX_LONG=2500, STANDARD_SHORT=2000, STANDARD_LONG=3000;
+var STANDARD=1550, EXPRESS=1650, MAX_SHORT=1600, MAX_LONG=2500, STANDARD_SHORT=2000, STANDARD_LONG=3200;
 function el(id){return document.getElementById(id);}
 function mm(id){
   var field=el(id); if(!field)return NaN;
@@ -16,31 +16,23 @@ function eligibilityFor(longSide,shortSide){
   if(!Number.isFinite(w)||!Number.isFinite(h)||w<300)return null;
   if((shape==='double'||shape==='semidouble')?h<10:h<300)return null;
   if(shape==='double'||shape==='semidouble'){
-    var h2=mm('height2');
+    var h2=mm('height2'),gap=(shape==='semidouble'&&root.MirrorShelf)?root.MirrorShelf.height():0;
     if(!Number.isFinite(h2)||h2<10)return null;
-    return fits(w,h,longSide,shortSide)&&fits(w,h2,longSide,shortSide);
+    return gap?fits(w,h+h2+gap,longSide,shortSide):fits(w,h,longSide,shortSide)&&fits(w,h2,longSide,shortSide);
   }
   return fits(w,h,longSide,shortSide);
 }
 function eligibility(){return eligibilityFor(MAX_LONG,MAX_SHORT);}
 function standardEligibility(){return eligibilityFor(STANDARD_LONG,STANDARD_SHORT);}
 var manualStandard=false;
-function selected(){var x=document.querySelector('input[name="leadTime"]:checked');return x?x.value:'standard';}
+function selected(){return eligibility()===false?'standard':'express';}
 function refresh(){
-  var can=eligibility(),rush=el('lead-time-express'),normal=el('lead-time-standard'),note=el('lead-time-note');
-  if(!rush||!normal)return;
-  rush.disabled=can===false;
-  normal.disabled=standardEligibility()===false;
-  if(normal.disabled){normal.checked=false;rush.checked=false;}
-  else if(can===false){rush.checked=false;normal.checked=true;}
-  else if(!manualStandard){normal.checked=false;rush.checked=true;}
-  else{rush.checked=false;normal.checked=true;}
-  [rush,normal].forEach(function(input){var card=input.closest('.lead-time-card');if(card)card.classList.toggle('lead-time-selected',input.checked);});
-  if(note)note.textContent=can===false
-    ?(normal.disabled?'Размер более 300 × 200 см — нужна индивидуальная смета.':'Для выбранных размеров доступно до 10 дней. До 7 дней — максимум 250 × 160 см.')
-    :'Срок и итоговая стоимость зависят от выбранного варианта. Цена будет показана после расчёта.';
-  var field=el('lead-time-field');
-  if(field)field.classList.toggle('lead-time-restricted',can===false);
+ var can=eligibility(),normal=el('lead-time-standard'),rush=el('lead-time-express'),note=el('lead-time-note');
+ if(!rush||!normal)return;
+ rush.disabled=can===false;normal.disabled=can!==false||standardEligibility()===false;
+ rush.checked=can!==false;normal.checked=can===false&&standardEligibility()!==false;
+ [rush,normal].forEach(function(input){var card=input.closest('.lead-time-card');if(card)card.classList.toggle('lead-time-selected',input.checked);});
+ if(note)note.textContent=can===false?(normal.disabled?'Размер больше 320 × 200 см — нужна индивидуальная смета.':'По размеру подходит Максим: 1 550 ₽/м², до 10 дней.'):'По размеру подходит Стас: 1 650 ₽/м², до 7 дней.';
 }
 function purchaseRate(){refresh();return eligibility()===false?STANDARD:(selected()==='express'?EXPRESS:STANDARD);}
 function currentLabel(){refresh();return selected()==='express'?'до 7 дней':'до 10 дней';}
