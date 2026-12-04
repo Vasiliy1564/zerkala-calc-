@@ -79,7 +79,34 @@ function quote(items,t,title){
 
  return lines.join('\n');
 }
-window.MirrorOrderView={entries:entries,quote:quote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows,payment:payment,paymentRows:paymentRows};
+/* A concise customer message for marketplace chats. Keep payment terms on the site. */
+function clientQuote(items,t){
+ if(!items.length||t.mixedRegions||t.needsQuote)return '';
+ var list=entries(items,t),parts=[];
+ list.forEach(function(entry){
+  var m=entry.item.data.mirror;
+  var lines=[m.name+' — '+entry.item.qty+' шт.',
+   'Размер: '+window.MirrorSize.dimensions(m.size)+'.',
+   'Полотно: '+m.materialLabel+', кромка — '+m.edgeLabel+'.',
+   'Срок изготовления: '+(m.leadTimeLabel||'до 10 дней')+'.'];
+  if(m.light)lines.push('Подсветка: '+({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+', управление — '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl)+'.');
+  else lines.push('Без подсветки.');
+  if(m.aluFrame)lines.push('Каркас из алюминиевого уголка 1,5 мм.');
+  if(m.film)lines.push('С бронеплёнкой.');
+  if(m.heat)lines.push('С подогревом.');
+  if(m.faceFrame&&m.faceFrame!=='none')lines.push('Лицевая рама: '+({black:'чёрная',white:'белая',gold:'золотая'}[m.faceFrame]||m.faceFrame)+'.');
+  if(m.mirrorOptions&&window.MirrorCalcOptions&&window.MirrorCalcOptions.sandLabel(m.mirrorOptions))lines.push('Пескоструйная обработка: '+window.MirrorCalcOptions.sandLabel(m.mirrorOptions)+'.');
+  lines.push('Стоимость зеркала: '+money(entry.mirrorPrice)+'.');
+  if(m.install)lines.push('Установка: '+money(entry.installationPrice)+'.');
+  if(m.carry&&m.carry.enabled)lines.push('Подъём: '+(window.MirrorOrderPricing.carryPrice(window.MirrorOrderPricing.maxSide(m),m.carry).pending?'стоимость уточняется':money(entry.carryPrice))+'.');
+  parts.push(lines.join('\n'));
+ });
+ var p=breakdown(t);
+ if(t.deliveryRequested)parts.push(t.deliveryPending?'Доставка: стоимость уточняется.':'Доставка: '+money(p.delivery)+'.');
+ parts.push((t.carryPending||t.deliveryPending?'Предварительная стоимость: ':'Итого: ')+money(p.total)+'.');
+ return parts.join('\n\n');
+}
+window.MirrorOrderView={entries:entries,quote:quote,clientQuote:clientQuote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows,payment:payment,paymentRows:paymentRows};
 })();
 
 
