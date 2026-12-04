@@ -188,7 +188,8 @@ function faceFrame(shape,width,height,height2,color){
  if(!color||color==='none')return {metres:0,cost:0};
  var w=Number(width),h=Number(height),h2=Number(height2)||0;
  var metres=2*(w+h+(shape==='double'?w+h2:0))/1000;
- return {metres:metres,cost:metres*(color==='gold'?400:300),stock:frameStock(shape,w,h,h2)};
+ var bars=Math.ceil(metres/2.7-1e-12),rate=color==='gold'?800:400;
+ return {metres:bars*2.7,cost:bars*rate*2,stock:{bars:bars,metres:bars*2.7}};
 }
 // Migrate saved carts once; keep old frame procurement and old reinforcement out of the new sale price.
 function refreshHardwareCalculation(data){

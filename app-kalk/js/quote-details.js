@@ -66,7 +66,15 @@ function quote(items,t,title){
 
  return lines.join('\n');
 }
-window.MirrorOrderView={entries:entries,quote:quote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows};
+function clientQuote(items,t){
+ if(!items.length||t.mixedRegions||t.needsQuote)return '';
+ var list=entries(items,t),lines=[];
+ if(items.length===1)return 'Зеркало '+window.MirrorSize.dimensions(items[0].data.mirror.size)+' — '+money(t.total);
+ list.forEach(function(entry){lines.push('Зеркало '+window.MirrorSize.dimensions(entry.item.data.mirror.size)+' — '+money(entry.display));});
+ lines.push('Итого — '+money(t.total));
+ return lines.join('\n');
+}
+window.MirrorOrderView={entries:entries,quote:quote,clientQuote:clientQuote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows};
 })();
 
 

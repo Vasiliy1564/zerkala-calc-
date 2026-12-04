@@ -1,1142 +1,81 @@
-<!DOCTYPE html>
-
-<html lang="ru">
-<head>
-<script>if(new URLSearchParams(location.search).get("city")!=="spb")location.replace("/app-kalk/stavropol.html");</script>
-<script id="page-entry-position">
-(function () {
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  // The Android app intentionally opens the calculator with this parameter.
-  var calculatorEntry = new URLSearchParams(location.search).get('calculator') === '1';
-  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-  var userNavigated = false;
-  var timers = [];
-  function stopEntryCorrection() {
-    userNavigated = true;
-    timers.forEach(clearTimeout);
-    timers = [];
-    document.documentElement.classList.remove('page-entry-top');
-  }
-  function startAtTop() {
-    if (userNavigated) return;
-    if (calculatorEntry) {
-      var target = document.getElementById('quote-form');
-      if (target) target.scrollIntoView({behavior:'instant',block:'start'});
-      return;
-    }
-    window.scrollTo({top:0,left:0,behavior:'instant'});
-  }
-  function settleEntry() {
-    if (userNavigated) return;
-    timers.forEach(clearTimeout);
-    timers = [];
-    document.documentElement.classList.add('page-entry-top');
-    startAtTop();
-    requestAnimationFrame(function () {
-      startAtTop();
-      requestAnimationFrame(startAtTop);
-    });
-    // Some mobile browsers restore the old position after pageshow.
-    [0,150,500,1200].forEach(function (delay) {
-      timers.push(setTimeout(startAtTop,delay));
-    });
-    timers.push(setTimeout(function () {
-      document.documentElement.classList.remove('page-entry-top');
-      timers = [];
-    },1400));
-  }
-  ['pointerdown','touchstart','wheel','keydown'].forEach(function (name) {
-    window.addEventListener(name,stopEntryCorrection,{capture:true,passive:true});
-  });
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest('a[href="#quote-form"], a[href="#calculator"]');
-    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    var form = document.getElementById('quote-form');
-    if (!form) return;
-    event.preventDefault();
-    stopEntryCorrection();
-    form.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
-  });
-  document.addEventListener('DOMContentLoaded',settleEntry);
-  window.addEventListener('load',settleEntry);
-  window.addEventListener('pageshow',settleEntry);
-  window.addEventListener('pagehide',function () {
-    stopEntryCorrection();
-    userNavigated = false;
-  });
-  settleEntry();
-})();
-</script>
-<style id="page-entry-anchor">html.page-entry-top,html.page-entry-top body{overflow-anchor:none!important;scroll-behavior:auto!important}</style>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, interactive-widget=resizes-content" name="viewport"/>
-<meta content="Зеркала с подсветкой на заказ в Санкт-Петербурге и Мурино по вашим размерам: для ванной, прихожей и в полный рост. Рассчитайте цену онлайн — изготовление, доставка и установка." name="description"/>
-<meta content="зеркала на заказ Мурино, зеркала на заказ Санкт-Петербург, зеркала с подсветкой СПб, зеркала без подсветки СПб, зеркала Бугры, зеркала Новое Девяткино" name="keywords"/>
-<meta content="#1f1a16" name="theme-color"/>
-<meta content="index,follow" name="robots"/>
-<title>Зеркало с подсветкой на заказ в Санкт-Петербурге и Мурино | Зеркало Pro</title>
-<!-- Open Graph -->
-<meta content="website" property="og:type"/>
-<meta content="ru_RU" property="og:locale"/>
-<meta content="Зеркала с подсветкой на заказ в СПб и Мурино | Зеркало Pro" property="og:title"/>
-<meta content="Зеркала по вашим размерам, с подсветкой и без. Замер, изготовление, доставка и монтаж в Мурино, Буграх, Новом Девяткино и Санкт-Петербурге." property="og:description"/>
-<link href="https://zerkalo-pro-spb.ru/" rel="canonical"/>
-<meta content="https://zerkalo-pro-spb.ru/" property="og:url"/>
-<meta content="https://zerkalo-pro-spb.ru/assets/hero.jpg" property="og:image"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='21' font-weight='bold' letter-spacing='0' fill='%23a99d8b' text-anchor='middle'%3E%D0%97%D0%9F%3C/text%3E%3C/svg%3E" rel="icon"/>
-<link href="css/site.min.css?v=demo1" rel="stylesheet"/><link href="css/polish.css?v=1" rel="stylesheet"/>
-
-<!-- Structured data -->
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Зеркало Pro",
-    "url": "https://zerkalo-pro-spb.ru/",
-    "image": "https://zerkalo-pro-spb.ru/assets/hero.jpg",
-    "description": "Зеркала с подсветкой на заказ и зеркала без подсветки по вашим размерам: для ванной, прихожей и в полный рост. Изготовление, доставка и монтаж в Санкт-Петербурге и Мурино, выезд в Бугры и Новое Девяткино.",
-    "telephone": ["+79340298528", "+79268677809"],
-    "address": {"@type": "PostalAddress", "addressLocality": "Мурино", "addressRegion": "Ленинградская область", "addressCountry": "RU"},
-    "areaServed": ["Санкт-Петербург", "Мурино", "Бугры", "Новое Девяткино"],
-    "openingHours": "Mo-Su 08:00-22:00",
-    "priceRange": "₽₽",
-    "makesOffer": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Зеркало с подсветкой на заказ"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Зеркало в полный рост на заказ"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Зеркало для ванной с подсветкой"}}
-    ],
-    "sameAs": ["https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760"]
-  }
-  </script>
-<style id="direct-calculator-brightness">
-/* Direct calculator entry and clearer light surfaces, 2026-10-15. */
-:root{--paper:#ffffff;--ink:#241e15;--graphite:#484034;--line:#d1ccc5;--brand:#3d3323;--brand-hover:#58462c;--accent:#91612e;--surface:#ffffff;--surface-soft:#f7f5f2}
-html{scroll-padding-top:16px}#quote-form{scroll-margin-top:0}body{background:#fff;color:var(--ink)}
-.section-copy,.hero p,.hero-note,.intro .lead,.product p,.projects-action p,.story-copy p,.benefit p,.step p,.faq-answer,.contact-card .lead{color:#4a4235}
-.eyebrow,.hero .eyebrow,.form-hint,.form-disclaimer,.calc-call-line,.nav-contact span,.field>label{color:#50483c}
-.topline span,.topline a{color:#fff;opacity:1}.button{background:var(--brand);color:#fff}.button:hover{background:var(--brand-hover)}
-.button--light,.hero .button--light{background:#fff;border-color:#8d816e;color:#3d3323}.button--light:hover,.hero .button--light:hover{background:var(--brand);color:#fff}
-.hero-tag{background:#fff;color:#241e15;backdrop-filter:none;box-shadow:none}.hero-bg,.product img,.product:hover img,.projects-grid .project img,.projects-grid .project:hover img,.quote-aside img,.story-layout>img,.about-image img{filter:none}
-.calculator,.about,.avito-reviews,.contact{background:#f7f5f2}.calc-form{background:#fff;border-color:#cbc3b8;box-shadow:none}
-.options label{background:#f8f6f3;color:#3b3121;border-color:#bdb4a7}.calculator .options label:has(input:checked),.calculator .options label.is-selected{background:#3d3323;color:#fff;border-color:#3d3323}
-.stepper{background:#f8f6f3}.stepper input,.stepper-btn{color:#362d1f}.calc-result{background:#f5f1ec;border-color:#b8ac9b}.calc-result strong{color:#3d3323}
-.region-delivery-note{background:#faf8f6;border-color:#c9c0b3;color:#4a4235}.region-delivery-options p{color:#4a4235}.region-delivery-options b{color:#3d3323}
-.quote .eyebrow,.quote-attribution,.quote .caption,.numbers p{color:#fff;opacity:1}.footer a,.footer p{color:#f7f5f2}
-.action-bar{background:#fff;backdrop-filter:none;border-top-color:#cbc3b8}.action-bar .button--bar-call{background:#fff;color:#3d3323;border-color:#7e6c52}.action-bar .button--bar-calc{background:#3d3323;color:#fff;border-color:#3d3323}.action-bar .button--bar-calc:hover{background:#58462c}
-.calc-btn-call{background:#3d3323;color:#fff}.calc-btn-max{color:#3d3323;border-color:#7e6c52}.projects-grid .project-info span{color:#fff}.calc-preview::before{color:#f3efe9}.project-filters .filter{color:#3d3323;border-color:#8d816e}.project-filters .filter.active{background:#3d3323;color:#fff}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#curved-note[hidden],#deliveryRegionField[hidden]{display:none!important}
-</style>
-<style>html.size-input-editing,html.size-input-editing body{scroll-behavior:auto!important;overflow-anchor:none!important}html.size-input-editing .action-bar,html.size-input-editing #return-to-calculator,html.size-input-editing #example-return{display:none!important}#width,#height,#height2{scroll-margin-top:40px;scroll-margin-bottom:40px}</style><style>html.size-input-editing,html.size-input-editing body{scroll-behavior:auto!important;overflow-anchor:none!important}html.size-input-editing .action-bar,html.size-input-editing #return-to-calculator,html.size-input-editing #example-return{display:none!important}#width,#height,#height2{scroll-margin-top:24px;scroll-margin-bottom:12px}</style><style id="mirror-options-style">#mirror-decor-field[hidden]{display:none!important}.mirror-option-select{display:block;width:100%;min-height:46px;box-sizing:border-box;padding:11px 12px;border:1px solid #bdb4a7;border-radius:10px;background:#fff;color:#3b3121;font:inherit}.mirror-edge-method{margin-top:12px}#mirror-facet-field{margin-top:16px}.mirror-choice-field{border:0;padding:0;min-width:0}.mirror-choice-field legend{font-size:13px!important;font-weight:550!important;color:#d8d4ce!important;letter-spacing:normal!important;line-height:1.3;margin-bottom:6px;padding:0}.mirror-choice-field [hidden]{display:none!important}.mirror-choice-field .form-hint{margin:0 0 10px}.mirror-choice-field #mirror-sand-details{margin-top:12px}.mirror-choice-field #mirror-sand-complexity-field{margin-top:12px}</style>
-<style>#r-price-breakdown[hidden]{display:none}</style>
- 
-
-<style id="header-bot-contact">
-.header-contacts{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line,#d8d8d8)}.header-owner-phone{display:flex;flex-direction:column;gap:2px;text-decoration:none;min-height:44px;justify-content:center;color:var(--ink,#1f1a16)}.header-owner-phone span{font-size:13px;line-height:1.3}.header-owner-phone strong{font-size:clamp(15px,2vw,19px);line-height:1.35;white-space:nowrap}.header-max-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:3px;background:#c9b08a;color:#17191c!important;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 6px 24px rgba(201,176,138,.18);line-height:1.2;text-align:center}.header-max-link:hover{filter:brightness(1.08)}.header-max-link:focus-visible,.header-owner-phone:focus-visible{outline:3px solid var(--accent,#c9a876);outline-offset:4px}@media(max-width:420px){.header-contacts{gap:8px}.header-max-link{padding:10px 12px;font-size:12px;max-width:145px}.header-owner-phone strong{font-size:15px}}
-</style>
-
-<style id="seo-hero-kicker">.hero h1 .hero-kicker{display:block;max-width:34em;margin:0 0 18px;font-family:inherit;font-size:clamp(14px,1.25vw,17px);font-style:normal;font-weight:600;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;color:inherit;opacity:.8}</style>
-<style>.header-owner-phone,.header-owner-phone span,.header-owner-phone strong{color:#ece4d6!important}.header-owner-phone span{opacity:.7}.header-owner-phone strong{font-weight:700}</style><style id="gallery-specs">.projects-grid .project-info,.masonry .project-info{opacity:1!important;transform:none!important;flex-wrap:wrap;row-gap:4px}.project-spec{flex:1 0 100%;font-size:14px;line-height:1.3;color:#fff!important;margin-top:2px}.project-spec b{font-weight:700}.projects-note{margin:14px 0 0;font-size:12px;color:#86868b}.project:after{height:65%!important}</style><style>/* Приложение владельца: на экране остаётся только калькулятор сайта. */
-.skip-link,.topline,.header-contacts,body>header,footer.contact,.action-bar,.quickbar{display:none!important}
-main>*:not(#calculator):not(#mirror-order){display:none!important}
-body{padding-bottom:0!important}
-#calculator{padding-top:10px!important}
-#calculator .eyebrow,#calculator #calculator-title,#calculator .section-copy{display:none!important}
-#mirror-sand-field[data-owner-sand="stripes"] #mirror-sand-details{display:none!important}
-#mirror-sand-field:not([data-owner-sand="pattern"]) .owner-pattern-only{display:none!important}
-#mirror-sand-field:not([data-owner-sand="stripes"]) #owner-stripe-box{display:none!important}
-#owner-stripe-box label,.owner-pattern-only label{display:block;margin-top:10px}
-.owner-hint{font-size:13px;line-height:1.45;color:#b9ae9d;margin:8px 0 0}
-#owner-panel{margin:16px 0 0;padding:14px 16px;border:1px solid #6b5a3c;border-radius:14px;background:#2a231c;color:#ece4d6}
-#owner-panel h3{margin:0 0 8px;font:600 13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a876}
-#owner-panel .orow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #3d342a;font-size:15px}
-#owner-panel .orow.total{font-weight:700}
-#owner-panel .orow.sub{color:#b9ae9d;font-size:14px}
-#owner-panel label.otoggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}
-#owner-panel input[type=checkbox]{width:22px;height:22px}
-#owner-panel a{color:#c9a876}
-.owner-btn{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:12px;background:#c9a876;color:#211b16;font:600 15px system-ui,sans-serif;cursor:pointer}
-.owner-btn:disabled{opacity:.6}
-
-#mirror-sand-details>label[for="mirror-sand-area"],#mirror-sand-area{display:none!important}
-.owner-guide{font-size:14px;line-height:1.45;color:#ddd3c3;margin:8px 0 12px;padding:10px 12px;border:1px solid #3d342a;border-radius:10px;background:#241e18}
-.owner-guide ul{margin:6px 0 0;padding-left:18px}
-.owner-guide li{margin:4px 0}
-.owner-sides{margin-top:10px}
-.owner-sides>span{display:block;font-size:13px;color:#b9ae9d;margin-bottom:6px}
-.owner-sides label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.owner-sides input{width:22px;height:22px}
-.owner-bar{position:sticky;top:0;z-index:20;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#3a3026;border:1px solid #c9a876;color:#f1e6d2;font-size:15px;line-height:1.4}
-</style>
-<link rel="stylesheet" href="css/calculator-clarity.css?v=20261120-2">
-</head>
-<body>
-<script>if(navigator.serviceWorker&&location.protocol==="https:")navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});</script>
-<a class="skip-link" href="#main">К содержимому</a>
-<div class="topline">
-<div class="container">
-<span>Зеркала по вашим размерам · Мурино и Санкт-Петербург</span>
-<a href="#quote-form">Индивидуальный расчёт онлайн →</a>
-</div>
-</div>
-<div class="container header-contacts" aria-label="Связаться с Зеркало Pro">
-<a class="header-owner-phone" href="tel:+79340298528" aria-label="Позвонить Василию: +7 934 029-85-28"><span>Василий</span><strong>+7 (934) 029-85-28</strong></a>
-<a class="header-max-link" href="https://max.ru/id262308371005_bot?start=site_stavropol" target="_blank" rel="noopener noreferrer" aria-label="Написать боту MAX для расчёта стоимости зеркала"><span class="header-bot-label">Написать боту<br>для расчёта</span> <span aria-hidden="true">↗</span></a>
-</div>
-<header class="container">
-<nav aria-label="Основная навигация" class="nav">
-<a aria-label="Зеркало Pro — на главную" class="logo" href="#top">ЗЕРКАЛО PRO</a>
-<div class="nav-links" id="site-menu">
-<a href="#products">Зеркала</a>
-<a href="zerkala-s-podsvetkoy-murino.html">С подсветкой</a>
-<a href="#projects">Проекты</a>
-<a href="#about">О нас</a>
-<a href="#avito-reviews">Отзывы</a>
-<a href="#process">Процесс</a>
-<a href="#faq">Вопросы</a>
-<a href="#contacts">Контакты</a>
-</div>
-
-<button aria-controls="site-menu" aria-expanded="false" aria-label="Открыть меню" class="menu-button" type="button">
-<svg aria-hidden="true" fill="none" height="20" viewbox="0 0 25 20" width="25"><path d="M1 1h23M1 10h23M1 19h23" stroke="currentColor" stroke-width="1.5"></path></svg>
-</button>
-</nav>
-</header>
-<main id="main">
-<!-- ============ HERO ============ -->
-<section aria-labelledby="hero-title" class="hero" id="top"><div class="hero-copy"><h1 id="hero-title"><span class="hero-kicker">Зеркала с подсветкой на заказ в Санкт-Петербурге</span>Больше света.<br/>Больше <em>вашего</em><br/>пространства.</h1><p class="lead">Зеркала по вашим размерам. От первого эскиза до установки в вашем доме.</p><div><a class="cta" href="#calculator">Рассчитать своё зеркало <svg class="arrow" viewbox="0 0 24 18"><path d="M1 9h21M15 2l7 7-7 7"></path></svg></a><a class="secondary-link" href="#projects">Посмотреть работы</a></div><p class="hero-note"><i class="dot"></i>Индивидуальная форма. Ваш размер. Ваш свет.</p></div><div aria-label="Демонстрация прямоугольного зеркала с подсветкой в интерьере" class="room lit" id="heroRoom" role="img"><div class="scene-evening"></div><div class="light-spill"></div><div class="scene-flare"></div><div class="hero-mirror"><span class="mirror-sheen"></span></div><div class="room-caption"><span>Прямоугольник · мягкая подсветка</span><button aria-label="Включить или выключить подсветку в интерьере" aria-pressed="true" class="light-toggle" id="heroLight"><span>Свет</span><i class="switch"></i></button></div></div></section>
-<section class="stats" aria-label="Коротко о нас"><div class="grid">
-<div class="stat"><b >40–320 см</b><span>любой размер зеркала под вашу стену</span></div>
-<div class="stat"><b>COB</b><span>подсветка без точек, ровное свечение</span></div>
-<div class="stat"><b>Онлайн</b><span>расчёт цены без звонков</span></div>
-<div class="stat"><b>СПб + Мурино</b><span>доставка и монтаж под ключ</span></div>
-</div></section>
-<section class="ba" id="before-after"><div class="ba-wrap"><h2>Один свет меняет всю комнату</h2><p class="ba-sub">Потяните ползунок: слева комната без подсветки, справа с зеркалом Зеркало Pro.</p>
-<div class="ba-box" id="baBox"><img class="ba-off" src="assets/projects/hallway-full-height-led-20261106.webp" alt="Прихожая с зеркалом, подсветка выключена" loading="lazy"><div class="ba-top"><img src="assets/projects/hallway-full-height-led-20261106.webp" alt="Прихожая с зеркалом, тёплая подсветка включена" loading="lazy"></div><span class="ba-tag l">Свет выкл</span><span class="ba-tag r">Свет вкл</span><div class="ba-handle"><i>↔</i></div><input id="baRange" type="range" min="0" max="100" value="50" aria-label="Сравнить комнату со светом и без"></div></div></section>
-<section aria-labelledby="projects-title" class="section projects-showcase" id="projects">
-<div class="container">
-<div class="section-head projects-head">
-<div>
-<p class="eyebrow">Примеры работ</p>
-<h2 class="display" id="projects-title">Ваше пространство.<br/>Наши зеркала.</h2>
-</div>
-<p class="section-copy">Большие зеркала в полный рост, решения для прихожей и компактные модели для ванной. Выберите близкий вам вариант. Нажмите на фотографию, чтобы рассмотреть детали.</p>
-</div>
-<div aria-label="Показать определённый вид зеркал" class="filters project-filters">
-<button class="filter active" data-filter="all" type="button">Все работы</button>
-<button class="filter" data-filter="light" type="button">С подсветкой</button>
-<button class="filter" data-filter="no-light" type="button">Без подсветки</button>
-<button class="filter" data-filter="full-height" type="button">В полный рост</button>
-<button class="filter" data-filter="bathroom" type="button">Для ванной</button>
-<button class="filter" data-filter="compact" type="button">Компактные</button>
-<button class="filter" data-filter="gold-frame" type="button">В золотой раме</button>
-</div>
-<div class="projects-grid" id="work-gallery"><button class="project project--tall-photo" data-caption="Большое зеркало без рамы и подсветки в светлой прихожей" data-category="no-light full-height hallway" type="button">
-<img alt="Большое зеркало без рамы и подсветки в светлой прихожей с белым плинтусом" height="1536" loading="lazy" src="assets/projects/hallway-large-frameless-20261203.webp" width="1229"/>
-<span class="project-info"><strong>Большое зеркало в прихожей</strong><span>Без рамы · без подсветки</span></span>
-</button><button class="project project--tall-photo" data-caption="Высокое зеркало без подсветки в светлой прихожей над тумбой" data-category="no-light full-height hallway" type="button">
-<img alt="Высокое зеркало без подсветки над тумбой в светлой прихожей" height="1448" loading="lazy" src="assets/projects/hallway-mirror-cabinet-20261202.webp" width="1086"/>
-<span class="project-info"><strong>Зеркало в прихожей</strong><span>Без подсветки · в полный рост</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркальная дверь шкафа-купе в светлой прихожей" data-category="no-light full-height hallway wardrobe" type="button">
-<img alt="Зеркальная дверь шкафа-купе в светлой прихожей" height="1448" loading="lazy" src="assets/projects/wardrobe-mirror-hallway-20261202.webp" width="1086"/>
-<span class="project-info"><strong>Зеркало для шкафа-купе</strong><span>Без подсветки · в полный рост</span></span>
-</button><button class="project project--tall-photo" data-caption="Фигурное зеркало-облако с тёплой подсветкой по контуру в прихожей" data-category="light hallway" type="button">
-<img alt="Фигурное зеркало с тёплой LED-подсветкой по контуру над тумбой в прихожей" height="512" loading="lazy" src="assets/projects/hallway-cloud-led-20261112.webp" width="382"/>
-<span class="project-info"><strong>Фигурное зеркало в прихожей</strong><span>С подсветкой · своя форма</span></span>
-</button><button class="project project--tall-photo" data-caption="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной" data-category="light bathroom" type="button">
-<img alt="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной с полотенцесушителем" height="512" loading="lazy" src="assets/projects/bathroom-rect-led-towel-rail-20261112.webp" width="382"/>
-<span class="project-info"><strong>Зеркало для ванной с подсветкой</strong><span>С подсветкой · для ванной</span></span>
-</button><button class="project project--tall-photo" data-caption="Круглое зеркало с тёплой подсветкой по контуру над раковиной" data-category="light bathroom" type="button">
-<img alt="Круглое зеркало с тёплой подсветкой по контуру над раковиной в небольшой ванной" height="512" loading="lazy" src="assets/projects/bathroom-round-led-20261112.webp" width="382"/>
-<span class="project-info"><strong>Круглое зеркало для ванной</strong><span>С подсветкой · круглое</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркало со скруглёнными углами и тёплой подсветкой на зелёной стене" data-category="light hallway" type="button">
-<img alt="Зеркало со скруглёнными углами и тёплой подсветкой на зелёной реечной стене в прихожей" height="1024" loading="lazy" src="assets/projects/hallway-rounded-rect-green-led-20261112.webp" width="765"/>
-<span class="project-info"><strong>Зеркало со скруглёнными углами</strong><span>С подсветкой · прихожая</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркало в полный рост с тёплой подсветкой по периметру и сенсорной кнопкой в прихожей" data-category="light full-height hallway" type="button">
-<img alt="Зеркало в полный рост без рамы с тёплой LED-подсветкой по периметру и сенсорной кнопкой в светлой прихожей" height="1448" loading="lazy" src="assets/projects/hallway-full-height-led-20261106.webp" width="1086"/>
-<span class="project-info"><strong>Зеркало в прихожей с подсветкой</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>80×200 см</b> · 10 938 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркало с тёплой контурной подсветкой над раковиной в ванной с серым мрамором" data-category="light bathroom" type="button">
-<img alt="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной с серой мраморной плиткой" height="1448" loading="lazy" src="assets/projects/bathroom-backlit-marble-20261106.webp" width="1086"/>
-<span class="project-info"><strong>Зеркало для ванной с подсветкой</strong><span>С подсветкой · для ванной</span><span class="project-spec"><b>60×90 см</b> · 5 124 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Высокое зеркало без рамы с тёплой подсветкой и сенсорной кнопкой в спальне" data-category="light full-height bedroom" type="button">
-<img alt="Высокое зеркало в спальне с подсветкой по периметру и небольшой сенсорной кнопкой справа чуть ниже середины" height="1448" loading="lazy" src="assets/projects/bedroom-led-touch-20261014.webp" width="1086"/>
-<span class="project-info"><strong>Зеркало в спальне с подсветкой</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>70×250 см</b> · 12 122 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркало в чёрной раме с тёплой подсветкой в прихожей" data-category="light full-height black-frame hallway" type="button">
-<img alt="Зеркало в чёрной раме с тёплой подсветкой в прихожей" height="1536" loading="lazy" src="assets/projects/hallway-black-frame-lived-20261014.webp" width="864"/>
-<span class="project-info"><strong>Зеркало в прихожей</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>110×240 см</b> · 15 682 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркало без рамы над раковиной в обустроенном санузле" data-category="no-light bathroom" type="button">
-<img alt="Зеркало без рамы над раковиной в обустроенном санузле" height="1536" loading="lazy" src="assets/projects/bathroom-frameless-lived-20261014.webp" width="1152"/>
-<span class="project-info"><strong>Зеркало для ванной</strong><span>Для ванной · без подсветки</span><span class="project-spec"><b>45×100 см</b> · 2 191 ₽</span></span>
-</button><button class="project project--feature" data-caption="Круглая зеркальная композиция без подсветки с консолью" data-category="no-light compact decor" type="button">
-<img alt="Большая круглая зеркальная композиция с консолью в светлой комнате" height="1000" loading="lazy" src="assets/projects/round-composition.webp" width="1000"/>
-<span class="project-info"><strong>Круглая композиция</strong><span>Без подсветки</span><span class="project-spec"><b>Ø200 см</b> · 25 746 ₽</span></span>
-</button><button class="project" data-caption="Зеркало в белой раме с подсветкой · визуализация" data-category="light white-frame" type="button"><img alt="Зеркало в белой раме с подсветкой" loading="lazy" src="assets/projects/white-frame-led-20261015.webp"/><span class="project-info"><strong>В белой раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>120×100 см</b> · 8 278 ₽</span></span></button><button class="project" data-caption="Зеркало в чёрной раме с подсветкой · визуализация" data-category="light black-frame" type="button"><img alt="Зеркало в чёрной раме с подсветкой" loading="lazy" src="assets/projects/black-frame-led-20261015.webp"/><span class="project-info"><strong>В чёрной раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>120×230 см</b> · 16 152 ₽</span></span></button><button class="project" data-caption="Зеркало в золотой раме с подсветкой · визуализация" data-category="light gold-frame" type="button"><img alt="Зеркало в золотой раме с подсветкой" loading="lazy" src="assets/projects/gold-frame-led-20261015.webp"/><span class="project-info"><strong>В золотой раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>60×240 см</b> · 10 659 ₽</span></span></button><button class="project" data-caption="Зеркало в чёрной раме без подсветки" data-category="no-light black-frame full-height" type="button"><img alt="Зеркало в чёрной раме без подсветки" height="1448" loading="lazy" src="assets/projects/black-frame-full-height.webp" width="1086"/><span class="project-info"><strong>В чёрной раме</strong><span>Без подсветки</span><span class="project-spec"><b>120×230 см</b> · 10 525 ₽</span></span></button><button class="project project--tall-photo" data-caption="Высокое зеркало у душевой с бассейном в отражении" data-category="no-light full-height bathroom pool" type="button">
-<img alt="Высокое зеркало у душевой с бассейном в отражении" height="1536" loading="lazy" src="assets/projects/pool-frameless-lived-20261014.webp" width="1152"/>
-<span class="project-info"><strong>Зеркало у бассейна</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>85×230 см</b> · 8 001 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркало в полный рост в обустроенной гардеробной" data-category="no-light full-height wardrobe" type="button">
-<img alt="Зеркало в полный рост в обустроенной гардеробной" height="1536" loading="lazy" src="assets/projects/wardrobe-frameless-lived-20261014.webp" width="1152"/>
-<span class="project-info"><strong>Зеркало в гардеробной</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>60×180 см</b> · 4 487 ₽</span></span>
-</button><button class="project project--landscape" data-caption="Полукруглое зеркало из двух частей с подсветкой и полкой в прихожей" data-category="light hallway" type="button">
-<img alt="Полукруглое зеркало из двух частей с подсветкой и полкой в серой прихожей" height="1086" loading="lazy" src="assets/projects/hallway-semicircle-two-parts-led-20261011.webp" width="1448"/>
-<span class="project-info"><strong>Полукруг с полкой</strong><span>Из двух частей · с подсветкой</span><span class="project-spec"><b>80×100 см</b> · 10 529 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркальная стена в прихожей — без подсветки" data-category="no-light full-height hallway" type="button">
-<img alt="Зеркальная стена от пола до потолка в прихожей без подсветки" height="1448" loading="lazy" src="assets/projects/hallway-mirror-wall-finished-20261014.webp" width="1086"/>
-<span class="project-info"><strong>Зеркальная стена</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>225×250 см</b> · 19 990 ₽</span></span>
-</button><button class="project project--landscape" data-caption="Зеркало в белой раме для ванной — без подсветки" data-category="no-light bathroom white-frame" type="button">
-<img alt="Зеркало в белой раме над ванной, без подсветки" height="1086" loading="lazy" src="assets/projects/bathroom-white-frame.webp" width="1448"/>
-<span class="project-info"><strong>В белой раме</strong><span>Без подсветки · для ванной</span><span class="project-spec"><b>120×100 см</b> · 4 863 ₽</span></span>
-</button><button class="project project--gold-portrait" data-caption="Зеркало в прихожей установлено вровень с полкой справа — по высоте и глубине" data-category="no-light full-height hallway" type="button">
-<img alt="Зеркало в полный рост в прихожей, вровень с полкой справа" height="1448" loading="lazy" src="assets/projects/hallway-flush-mirror.webp" width="1086"/>
-<span class="project-info"><strong>Вровень с полкой</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>110×250 см</b> · 10 654 ₽</span></span>
-</button><button class="project project--portrait" data-caption="Зеркало в полный рост с тёплой подсветкой" data-category="light full-height hallway" type="button">
-<img alt="Высокое зеркало в полный рост с тёплой подсветкой" height="1400" loading="lazy" src="assets/projects/hallway-warm.webp" width="1400"/>
-<span class="project-info"><strong>В полный рост</strong><span>С подсветкой</span><span class="project-spec"><b>80×210 см</b> · 11 576 ₽</span></span>
-</button><button class="project project--gold-portrait" data-caption="Большое зеркало в полный рост в тонкой золотой раме" data-category="no-light full-height gold-frame hallway" type="button">
-<img alt="Большое зеркало в полный рост в тонкой золотой раме" height="1920" loading="lazy" src="assets/projects/gold-frame-portrait.webp" width="1440"/>
-<span class="project-info"><strong>Золотая рама</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>60×240 см</b> · 6 226 ₽</span></span>
-</button><button class="project project--compact-photo" data-caption="Компактное зеркало с подсветкой для ванной" data-category="light compact bathroom" type="button">
-<img alt="Прямоугольное зеркало с подсветкой над раковиной в ванной" height="500" loading="lazy" src="assets/projects/bathroom-compact.webp" width="500"/>
-<span class="project-info"><strong>Для ванной</strong><span>С подсветкой · компактное</span><span class="project-spec"><b>70×50 см</b> · 4 308 ₽</span></span>
-</button><button class="project project--landscape" data-caption="Зеркало с подсветкой на тёмной стене" data-category="light compact bathroom" type="button">
-<img alt="Прямоугольное зеркало с подсветкой на тёмной мраморной стене" height="444" loading="lazy" src="assets/projects/bathroom-dark.webp" width="666"/>
-<span class="project-info"><strong>Контрастный интерьер</strong><span>С подсветкой · компактное</span><span class="project-spec"><b>70×60 см</b> · 4 606 ₽</span></span>
-</button><button class="project project--wide-photo" data-caption="Большое зеркало с подсветкой в жилой комнате" data-category="light full-height" type="button">
-<img alt="Большое зеркало с подсветкой почти от пола до потолка в жилой комнате" height="1440" loading="lazy" src="assets/projects/living-room-full-height.webp" width="1920"/>
-<span class="project-info"><strong>От пола до потолка</strong><span>С подсветкой</span><span class="project-spec"><b>60×170 см</b> · 7 596 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Высокое зеркало с мягкой подсветкой в светлой прихожей" data-category="light full-height hallway" type="button">
-<img alt="Высокое зеркало с мягкой подсветкой в светлой прихожей" height="1448" loading="lazy" src="assets/projects/hallway-light.webp" width="1086"/>
-<span class="project-info"><strong>Светлая прихожая</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>120×240 см</b> · 16 846 ₽</span></span>
-</button><button class="project project--tall-photo" data-caption="Зеркало в полный рост в интерьере в стиле лофт" data-category="light full-height hallway" type="button">
-<img alt="Высокое зеркало с подсветкой в прихожей в стиле лофт" height="1448" loading="lazy" src="assets/projects/hallway-loft.webp" width="1086"/>
-<span class="project-info"><strong>Интерьер в стиле лофт</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>100×240 см</b> · 14 717 ₽</span></span>
-</button><button class="project project--third" data-caption="Зеркало с подсветкой в полный рост для бутика" data-category="light full-height commercial" type="button">
-<img alt="Зеркало с подсветкой в полный рост в красном интерьере бутика" height="1448" loading="lazy" src="assets/projects/boutique-full-height.webp" width="1086"/>
-<span class="project-info"><strong>Для бутика</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>120×240 см</b> · 16 846 ₽</span></span>
-</button><button class="project project--third" data-caption="Зеркальная стена с боковой подсветкой в прихожей" data-category="light full-height hallway" type="button">
-<img alt="Большая зеркальная стена с боковой подсветкой в светлой прихожей" height="960" loading="lazy" src="assets/projects/mirror-wall-side-light.webp" width="720"/>
-<span class="project-info"><strong>Зеркальная стена</strong><span>С подсветкой · большая</span><span class="project-spec"><b>200×250 см</b> · 25 571 ₽</span></span>
-</button><button class="project project--third" data-caption="Большое зеркало в полный рост с мягкой подсветкой" data-category="light full-height hallway" type="button">
-<img alt="Большое зеркало в полный рост с мягкой подсветкой в белом интерьере" height="1920" loading="lazy" src="assets/projects/full-height-white-room.webp" width="1440"/>
-<span class="project-info"><strong>Большое зеркало</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>120×250 см</b> · 17 341 ₽</span></span>
-</button>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</div>
-<p class="projects-note">Размер оценён по фото (потолок около 2,7 м, дверь около 2 м). Цена рассчитана по калькулятору сайта: само зеркало, без рамы, доставки и установки.</p><div class="gallery-controls"><button type="button" class="gallery-more" aria-controls="work-gallery" aria-expanded="false" hidden>Показать все работы</button></div><div class="projects-action">
-<p>Любую идею адаптируем под нужный размер, форму и цвет света.</p>
-<a class="button" href="#quote-form">Рассчитать своё зеркало</a>
-</div>
-</div>
-</section>
-<section aria-labelledby="calculator-title" class="section calculator" id="calculator">
-<div class="container calc-grid">
-<div>
-<p class="eyebrow">Персональный расчёт</p>
-<h2 class="display" id="calculator-title">Калькулятор стоимости<br/>зеркала на заказ.</h2>
-<p class="section-copy">Выберите форму, размеры, подсветку и дополнительные опции, затем нажмите «Рассчитать стоимость». Калькулятор покажет итоговую цену для выбранной комплектации.</p>
-<ul class="calc-points">
-<li><span>01</span>Точный алгоритм на основе ваших размеров</li>
-<li><span>02</span>Формы на выбор, обработка кромки, бронеплёнка, подогрев</li>
-<li><span>03</span>Позвоните нам — ответим в течение 15 минут</li>
-</ul>
-</div>
-<div class="calc-form">
-<div class="calc-preview"><div class="stage lit" id="stage"><div class="scene-evening"></div><div class="light-spill"></div><div class="scene-flare"></div><div class="mirror" data-material="silver" id="motion-mirror"><span class="mirror-sheen"></span></div><div class="stage-label"><span id="motion-caption">Прямоугольник · серебро · с подсветкой</span><span id="motion-dimensions">80 × 180 см</span></div></div><div class="motion-light-settings"><label for="brightness">Яркость визуализации <output id="brightnessValue">100%</output></label><input id="brightness" max="100" min="35" type="range" value="100"/><button id="replayLight" type="button">Повторить включение света</button></div>
-<div class="mirror-wrap has-light warm" id="mirrorWrap">
-<svg aria-label="Предпросмотр зеркала" class="mirror-svg" id="mirrorSvg" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 170 240">
-<defs>
-<lineargradient id="glassGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#2d261b;stop-opacity:1"></stop>
-<stop offset="30%" style="stop-color:#1d1811;stop-opacity:1"></stop>
-<stop offset="60%" style="stop-color:#16120c;stop-opacity:1"></stop>
-<stop offset="100%" style="stop-color:#201b13;stop-opacity:1"></stop>
-</lineargradient>
-<lineargradient id="windowGrad" x1="0%" x2="0%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#5a4d3a;stop-opacity:0.35"></stop>
-<stop offset="40%" style="stop-color:#483d2c;stop-opacity:0.15"></stop>
-<stop offset="100%" style="stop-color:#362c1e;stop-opacity:0"></stop>
-</lineargradient>
-<lineargradient id="glareGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-<stop offset="45%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-<stop offset="50%" style="stop-color:#fff;stop-opacity:0.12"></stop>
-<stop offset="55%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-<stop offset="100%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-</lineargradient>
-<radialgradient cx="80%" cy="20%" id="cornerGlow" r="60%">
-<stop offset="0%" style="stop-color:#fff;stop-opacity:0.08"></stop>
-<stop offset="100%" style="stop-color:#fff;stop-opacity:0"></stop>
-</radialgradient>
-<filter height="200%" id="ledGlow" width="200%" x="-50%" y="-50%">
-<fegaussianblur result="blur" stddeviation="8"></fegaussianblur>
-<femerge>
-<femergenode in="blur"></femergenode>
-<femergenode in="blur"></femergenode>
-<femergenode in="SourceGraphic"></femergenode>
-</femerge>
-</filter>
-<lineargradient id="bevelGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#7a6d5a;stop-opacity:0.6"></stop>
-<stop offset="50%" style="stop-color:#5a4d3a;stop-opacity:0.3"></stop>
-<stop offset="100%" style="stop-color:#362c1e;stop-opacity:0.6"></stop>
-</lineargradient>
-<lineargradient id="floorGrad" x1="0%" x2="0%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#2e271c;stop-opacity:0.6"></stop>
-<stop offset="100%" style="stop-color:#120f0b;stop-opacity:0"></stop>
-</lineargradient>
-</defs>
-</svg>
-</div>
-<div class="dim-labels" id="dimLabels">
-<span id="lblH">180 см</span>
-<span id="lblW">80 см</span>
-</div>
-</div>
-<form aria-label="Калькулятор стоимости зеркала" id="quote-form">
-<div class="field">
-<label>Полотно, 4 мм</label>
-<div class="options">
-<label><input checked="" name="material" type="radio" value="silver"/><span>Серебро</span></label>
-<label><input name="material" type="radio" value="graphite"/><span>Графит</span></label>
-<label><input name="material" type="radio" value="bronze"/><span>Бронза</span></label>
-<label><input name="material" type="radio" value="crystal"/><span>Осветлённое Crystalvision</span></label><label><input name="material" type="radio" value="antique"/><span>Состаренное</span></label><label><input name="material" type="radio" value="satinSilver"/><span>Сатинат серебро</span></label><label><input name="material" type="radio" value="satinBronze"/><span>Сатинат бронза</span></label><label><input name="material" type="radio" value="satinGraphite"/><span>Сатинат графит</span></label><label><input name="material" type="radio" value="decorative"/><span>Декоративное</span></label>
-</div><p class="form-hint">Оттенки показаны условно. Состаренное и декоративное зеркало — по образцу.</p>
-</div>
-<div class="field">
-<label>Форма зеркала</label>
-<div class="options options--grid">
-<label><input checked="" name="shape" type="radio" value="rect"/><span>Прямоугольник</span></label>
-<label><input name="shape" type="radio" value="arch"/><span>Арочное</span></label>
-<label><input name="shape" type="radio" value="rounded"/><span>Скруглённые углы</span></label>
-<label><input name="shape" type="radio" value="circle"/><span>Круг</span></label>
-<label><input name="shape" type="radio" value="oval"/><span>Овал</span></label>
-<label><input name="shape" type="radio" value="curved"/><span>Фигурное — волна</span></label>
-<label><input name="shape" type="radio" value="semicircle"/><span>Полукруг</span></label>
-<label><input name="shape" type="radio" value="double"/><span>Из двух частей</span></label>
-<label class="semidouble-choice"><input name="shape" type="radio" value="semidouble"/><span><i aria-hidden="true" class="calc-shape-icon calc-shape-icon--semidouble"></i>Полукруг из 2 частей</span></label>
-</div>
-<p class="form-hint" hidden="" id="curved-note">Контур согласуется по эскизу. Стоимость сложной формы уточняется у производителя.</p>
-</div>
-<div class="form-row">
-<div class="field" id="fieldH">
-<label for="height" id="labelH">Высота, см</label>
-<div class="stepper">
-<button aria-label="Уменьшить" class="stepper-btn" data-adj="height" data-delta="-100" type="button">−</button>
-<input id="height" inputmode="decimal" min="30" name="height" pattern="[0-9]+([.,][0-9])?" step="0.1" type="text" value="180"/>
-<button aria-label="Увеличить" class="stepper-btn" data-adj="height" data-delta="100" type="button">+</button>
-</div>
-</div>
-<div class="field" id="fieldW">
-<label for="width" id="labelW">Ширина, см</label>
-<div class="stepper">
-<button aria-label="Уменьшить" class="stepper-btn" data-adj="width" data-delta="-100" type="button">−</button>
-<input id="width" inputmode="decimal" min="30" name="width" pattern="[0-9]+([.,][0-9])?" step="0.1" type="text" value="80"/>
-<button aria-label="Увеличить" class="stepper-btn" data-adj="width" data-delta="100" type="button">+</button>
-</div>
-</div>
-</div>
-<div class="field hidden" id="rowH2">
-<label for="height2">Высота нижней части, см</label>
-<div class="stepper">
-<button aria-label="Уменьшить" class="stepper-btn" data-adj="height2" data-delta="-100" type="button">−</button>
-<input id="height2" inputmode="decimal" min="1" name="height2" pattern="[0-9]+([.,][0-9])?" step="0.1" type="text" value="60"/>
-<button aria-label="Увеличить" class="stepper-btn" data-adj="height2" data-delta="100" type="button">+</button>
-</div>
-<p class="form-hint" id="w2hint">Ширина нижней части = ширине верхней</p>
-</div>
-<div class="field">
-<label>Подсветка</label>
-<div class="options">
-<label><input checked="" name="light" type="radio" value="on"/><span>С LED-подсветкой</span></label>
-<label><input name="light" type="radio" value="off"/><span>Без подсветки</span></label>
-</div>
-</div>
-<div class="field" id="blockLight">
-<label>Управление</label>
-<div class="options">
-<label><input checked="" name="ctrl" type="radio" value="wave"/><span>Взмах</span></label>
-<label><input name="ctrl" type="radio" value="touch"/><span>Сенсор</span></label>
-<label><input name="ctrl" type="radio" value="remote"/><span>Пульт</span></label>
-<label><input name="ctrl" type="radio" value="smart"/><span>Умный дом</span></label>
-</div>
-</div>
-<div class="field" id="blockColor">
-<label>Цвет света</label>
-<div class="options">
-<label><input checked="" name="clr" type="radio" value="warm"/><span>Тёплый</span></label>
-<label><input name="clr" type="radio" value="cold"/><span>Холодный</span></label>
-<label><input name="clr" type="radio" value="neutral"/><span>Нейтральный</span></label>
-</div>
-</div>
-<div class="field">
-<label>Кромка</label>
-<div class="options">
-<label><input name="edge" type="radio" value="grind"/><span>Шлифовка</span></label>
-<label><input checked="" name="edge" type="radio" value="polish"/><span>Полировка</span></label>
-</div>
-</div>
-<div class="field">
-<label>Дополнительно</label>
-<div class="options options--checks">
-<label id="installOpt"><input name="option" type="checkbox" value="install"/><span>Установка</span></label>
-<div class="install-info hidden" id="installInfo">С подсветкой — установка на крепёж. Без подсветки — на крепёж или приклеивание. Выбранная установка учитывается в итоговой стоимости.</div>
-<label id="deliveryOpt"><input name="option" type="checkbox" value="delivery"/><span>Доставка</span></label><div class="field" hidden="" id="deliveryRegionField"><label for="delivery-region">Куда доставить?</label><select id="delivery-region" style="width:100%;padding:12px;font:inherit"><option value="murino">Мурино</option><option value="spb">Санкт-Петербург — отдельно</option><option value="other">Другой адрес — отдельно</option></select></div>
-<label id="filmOpt"><input name="option" type="checkbox" value="film"/><span>Бронеплёнка</span></label>
-<label id="ledProfileOpt"><input name="option" type="checkbox" value="led-profile"/><span>Светодиодная лента в профиле</span></label>
-<label><input name="option" type="checkbox" value="heat"/><span>Подогрев 400×600 мм</span></label>
-</div>
-</div>
-<div class="field" id="reinfOpt">
-<label for="reinf">Усиление сзади</label>
-<select id="reinf" disabled aria-label="Обязательное усиление сзади"><option value="auto">Обязательно · подбирается по размеру</option></select>
-<p class="form-hint">Заднее усиление и крепления включены в стоимость каждого зеркала.</p>
-</div>
-<div class="field" id="faceFrameOpt">
-<label>Алюминиевая рама</label>
-<div class="options">
-<label><input checked="" name="face-frame" type="radio" value="none"/><span>Без рамы</span></label>
-<label><input name="face-frame" type="radio" value="white"/><span>Белая</span></label>
-<label><input name="face-frame" type="radio" value="black"/><span>Чёрная</span></label>
-<label><input name="face-frame" type="radio" value="gold"/><span>Золотая</span></label>
-</div>
-<p class="form-hint">Рама доступна для прямоугольника и прямоугольника из двух частей. Приклеивается по периметру с лицевой стороны.</p>
-</div>
-<div aria-live="polite" class="calc-result" id="calc-result">
-<div>
-<span class="calc-result-label">Итоговая цена зеркала</span>
-<div class="calc-result-size" id="r-size"></div>
-<div id="supplier-status" class="calc-result-size" aria-live="polite"></div>
-</div>
-<strong id="r-sum">—</strong>
-<div class="calc-included" id="r-inc"></div>
-<div class="calc-cta">
-<a class="calc-btn calc-btn-max" href="#" id="r-cta" rel="noopener" target="_blank">Заказать в MAX</a>
-<a class="calc-btn calc-btn-call" href="tel:+79340298528">Позвонить</a>
-</div>
-</div>
-<button class="button" type="submit">Рассчитать стоимость
-              <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</button>
-<a class="calc-avito" href="https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760" rel="noopener" target="_blank">
-<svg aria-hidden="true" fill="none" viewbox="0 0 20 20"><path d="M10 2c-3 0-5 2-5 5 0 2.3 1.5 4.3 3.5 5l-.7 4.5L10 15.5l2.2 1-1-4.5C13.5 11.3 15 9.3 15 7c0-3-2-5-5-5zm-2 5a2 2 0 1 1 4 0 2 2 0 0 1-4 0z" fill="currentColor"></path></svg>
-              Наше объявление на Авито
-            </a>
-<p class="form-disclaimer">Стоимость зеркала, установки и доставки показана отдельно. Ориентировочная доставка рассчитывается по адресу. Фактическую стоимость согласуем при заказе.</p>
-<p class="calc-call-line">Не уверены в расчёте? <a href="tel:+79340298528">Позвоните: +7 (934) 029-85-28</a></p>
-</form>
-</div>
-</div>
-</section>
-
-<!-- ============ INTRO ============ -->
-<section aria-label="О подходе" class="container intro">
-<h2>Изготовление зеркал<br/>по вашим размерам.</h2>
-<div>
-<p class="lead">От компактного зеркала в ванную до большого интерьерного акцента. Поможем выбрать форму, подсветку и крепление — и бережно установим.</p>
-<p>Основная зона выезда — Мурино, Бугры, Новое Девяткино и север Санкт-Петербурга. Для заказа укажите размеры зеркала и адрес: заранее согласуем замер, доставку и монтаж. Выезд в другие районы Петербурга обсуждаем индивидуально.</p>
-<a class="text-link" href="#about">О нашем подходе
-          <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-</section>
-<!-- ============ PRODUCTS ============ -->
-<section aria-labelledby="products-title" class="section products" id="products">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Коллекции и индивидуальные проекты</p>
-<h2 class="display" id="products-title">Зеркала на заказ для вашего интерьера</h2>
-</div>
-<p class="section-copy">От лаконичных решений до сложных форм. Раскрой, обработка кромки и монтаж подсветки — в собственной мастерской.</p>
-</div>
-<div class="product-grid">
-<article class="product">
-<img alt="Прямоугольное зеркало с LED-подсветкой на тёмной стене" loading="lazy" src="assets/projects/bathroom-dark.webp"/>
-<div class="product-copy">
-<h3><a href="zerkala-s-podsvetkoy-murino.html">Зеркало с подсветкой на заказ</a></h3>
-<p>COB-лента 320 LED/м — ровный свет без точек и тёмных зон.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Большое круглое зеркало с консолью в светлом интерьере" loading="lazy" src="assets/projects/round-composition.webp"/>
-<div class="product-copy">
-<h3>Зеркала без подсветки</h3>
-<p>Настенные зеркала без подсветки по индивидуальным размерам: прямоугольные, круглые и овальные.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Высокое зеркало с подсветкой в светлой прихожей" loading="lazy" src="assets/projects/hallway-light.webp"/>
-<div class="product-copy">
-<h3>Зеркала в полный рост</h3>
-<p>Ростовые зеркала для прихожей, спальни и гардеробной. Размер, форму и подсветку подбираем под место установки.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Компактное зеркало с подсветкой над раковиной" loading="lazy" src="assets/projects/bathroom-compact.webp"/>
-<div class="product-copy">
-<h3>Зеркала для ванной</h3>
-<p>Зеркало в ванную по размерам стены или тумбы: с LED-подсветкой или без. Подогрев от запотевания — дополнительная опция.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Большое зеркало с подсветкой в современной прихожей" loading="lazy" src="assets/projects/hallway-loft.webp"/>
-<div class="product-copy">
-<h3>Зеркала для прихожей</h3>
-<p>Большие настенные зеркала в коридор и прихожую, с подсветкой и без. Согласуем размеры и способ крепления.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Зеркало от пола почти до потолка в жилой комнате" loading="lazy" src="assets/projects/living-room-full-height.webp"/>
-<div class="product-copy">
-<h3>Интерьерные зеркала</h3>
-<p>Выразительные композиции для жилых и общественных пространств.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Круглая зеркальная композиция нестандартной формы" loading="lazy" src="assets/projects/round-composition.webp"/>
-<div class="product-copy">
-<h3>Круглые, овальные и фигурные зеркала</h3>
-<p>Круглые и овальные зеркала, арки, полукруги и фигурные зеркала по эскизу. Возможность изготовления сложного контура уточняем при расчёте.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Высокое зеркало с тёплой подсветкой по индивидуальным размерам" loading="lazy" src="assets/projects/hallway-warm.webp"/>
-<div class="product-copy">
-<h3>По вашим размерам</h3>
-<p>Каждый миллиметр под контролем: от замера до монтажа.</p>
-<a class="text-link" href="#quote-form">Рассчитать <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-</div>
-</div>
-</section>
-
-<!-- ============ NUMBERS ============ -->
-<section class="numbers">
-<div class="container numbers-grid">
-<div class="numbers-label">Не тиражируем. <strong>Собираем под ваш проект.</strong></div>
-<div><p class="display">320</p><p>LED на метр COB-ленты</p></div>
-<div><p class="display">2 дня</p><p>минимальный срок изготовления</p></div>
-<div><p class="display">2 года</p><p>гарантия на подсветку</p></div>
-</div>
-</section>
-<!-- ============ BENEFITS ============ -->
-<section aria-labelledby="benefits-title" class="section">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Детали, которые определяют качество</p>
-<h2 class="display" id="benefits-title">Почему выбирают нас</h2>
-</div>
-<p class="section-copy">Видим проект целиком и отвечаем за результат: от первой идеи до точной установки.</p>
-</div>
-<div class="benefits-grid">
-<article class="benefit"><span class="number">01</span><h3>Любые размеры от 30 см до 3,2 м</h3></article>
-<article class="benefit"><span class="number">02</span><h3>LED-подсветка COB без точек</h3></article>
-<article class="benefit"><span class="number">03</span><h3>Шлифовка и полировка</h3></article>
-<article class="benefit"><span class="number">04</span><h3>Бронеплёнка от осколков</h3></article>
-<article class="benefit"><span class="number">05</span><h3>Подогрев — не запотевает</h3></article>
-<article class="benefit"><span class="number">06</span><h3>Замер и консультация</h3></article>
-<article class="benefit"><span class="number">07</span><h3>Доставка по Мурино</h3></article>
-<article class="benefit"><span class="number">08</span><h3>Установка под ключ</h3></article>
-</div>
-</div>
-</section>
-
-<!-- ============ REVIEWS ============ -->
-<section aria-labelledby="avito-reviews-title" class="section avito-reviews" id="avito-reviews">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Отзывы покупателей</p>
-<h2 class="display" id="avito-reviews-title">Отзывы клиентов с Авито</h2>
-</div>
-<p class="section-copy">Реальные отзывы наших клиентов с объявления на Авито. Рейтинг 5.0 из 5.</p>
-</div>
-<div class="avito-reviews-grid">
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Впечатления остались отличные! Списались, по описанию того, что я хочу, всё сделали точно и в срок.</blockquote>
-<figcaption>Антон · 19 апреля</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Хороший ответственный мастер. Заказ выполнен. Я довольна.</blockquote>
-<figcaption>Екатерина · 15 апреля</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Все очень понравилось. Спасибо за вашу работу. Всё быстро, качественно и в срок.</blockquote>
-<figcaption>Эльмар · 27 ноября</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Заказал 2-х компонентное зеркало по своему размеру. Всё сделали, по времени устроило и по цене тоже. Спасибо, рекомендую.</blockquote>
-<figcaption>Сергей · 23 ноября</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Очень довольны заказом. Зеркало изготовили очень быстро и качественно. Форму сделали и установили по нашему фото за 4 дня. Ценой остались довольны. Рекомендую.</blockquote>
-<figcaption>Клиент · Авито</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Спасибо, всё как оговаривалось.</blockquote>
-<figcaption>Кристина · 22 апреля</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Ребята супер. Советую.</blockquote>
-<figcaption>Оганнес · 20 апреля</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Большое спасибо! Всё отлично и качественно. А главное — очень быстро! Рекомендую.</blockquote>
-<figcaption>Мак · 14 июня</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="Оценка 5 из 5" class="avito-review-stars">★★★★★</div>
-<blockquote>Все отлично, выполнили качественно, стоимость приятная. Рекомендую.</blockquote>
-<figcaption>Alina · 14 июня</figcaption>
-</figure>
-</div>
-<div class="avito-reviews-foot">
-<a class="button button--light" href="https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760" rel="noopener" target="_blank">Читать все отзывы на Авито
-            <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-</div>
-</section>
-<!-- ============ QUOTE ============ -->
-<section class="quote">
-<div class="container quote-grid">
-<div>
-<p class="eyebrow">Наш принцип</p>
-<p class="quote-mark">“</p>
-<blockquote>В хорошем зеркале нет компромисса между технологией и красотой.</blockquote>
-<p class="quote-attribution">Команда Зеркало Pro · от эскиза до идеально чистого отражения</p>
-</div>
-<div class="quote-aside">
-<img alt="Зеркало с LED-подсветкой на тёмной стене" loading="lazy" src="assets/projects/bathroom-dark.webp"/>
-<p class="caption"><strong>Ручной контроль</strong>Каждая кромка проходит несколько этапов обработки.</p>
-</div>
-</div>
-</section>
-<!-- ============ CALCULATOR ============ -->
-
-<section aria-labelledby="mirrors-to-order-title" class="section" id="mirrors-to-order">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Зеркало Pro · Санкт-Петербург и Мурино</p>
-<h2 class="display" id="mirrors-to-order-title">Зеркало по вашим размерам: форма, свет и установка</h2>
-</div>
-<p class="section-copy">Изготовление зеркал на заказ для квартиры и дома. Сравните варианты и рассчитайте стоимость в онлайн-калькуляторе.</p>
-</div>
-<div class="steps">
-<article class="step"><h3>Зеркала с подсветкой на заказ</h3><p>LED-зеркало можно подобрать для ванной, прихожей или спальни. Выберите тёплый, нейтральный или холодный свет и удобное управление. В калькуляторе можно сравнить стоимость зеркала с подсветкой и без неё.</p><p><a class="text-link" href="zerkala-s-podsvetkoy-murino.html">Зеркала с подсветкой в Мурино — варианты и заказ →</a></p></article>
-<article class="step"><h3>Настенные зеркала в полный рост</h3><p>Для гардеробной и прихожей изготавливаем высокие зеркала по размерам свободного участка стены. Для ванной — зеркала над раковиной или тумбой. До изготовления согласуем ориентацию, обработку кромки и крепление.</p><p><a class="text-link" href="zerkalo-v-polnyy-rost-s-podsvetkoy.html">Зеркало в полный рост →</a><br/><a class="text-link" href="zerkalo-dlya-vannoy-s-podsvetkoy.html">Зеркало для ванной →</a><br/><a class="text-link" href="zerkalo-v-prihozhuyu-s-podsvetkoy.html">Зеркало в прихожую →</a></p></article>
-<article class="step"><h3>Зеркала в алюминиевой раме</h3><p>Для прямоугольных зеркал доступны чёрная, белая и золотая алюминиевые рамы. Форму и оформление можно сравнить в калькуляторе; совместимость рамы, обработки кромки и подсветки учитывается при выборе опций.</p></article>
-<article class="step"><h3>Заказ, доставка и монтаж</h3><p>Принимаем заказы в Мурино, Буграх, Новом Девяткино и Санкт-Петербурге (СПб). Отправьте ширину, высоту и адрес: согласуем изготовление, доставку и установку зеркала. Выезд в другие районы Петербурга обсуждаем индивидуально.</p></article>
-</div>
-<a class="button" href="#quote-form">Рассчитать зеркало по своим размерам</a>
-</div>
-</section>
-<!-- ============ PROCESS ============ -->
-<section aria-labelledby="process-title" class="section process" id="process">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Прозрачный процесс</p>
-<h2 class="display" id="process-title">Как мы работаем</h2>
-</div>
-<p class="section-copy">Чёткая последовательность без лишних согласований и непредсказуемых сроков.</p>
-</div>
-<div class="steps">
-<article class="step"><div class="step-num">01</div><h3>Заявка</h3><p>Размеры, форма и пожелания — через калькулятор или по телефону.</p></article>
-<article class="step"><div class="step-num">02</div><h3>Обсуждение и замер</h3><p>Уточняем детали, при необходимости выезжаем на замер.</p></article>
-<article class="step"><div class="step-num">03</div><h3>Расчёт стоимости</h3><p>Фиксируем точную цену и сроки в смете. Без скрытых доплат.</p></article>
-<article class="step"><div class="step-num">04</div><h3>Изготовление</h3><p>Раскрой, обработка кромки, сборка подсветки — в своей мастерской. От 2 дней.</p></article>
-<article class="step"><div class="step-num">05</div><h3>Получение и установка</h3><p>В Санкт-Петербурге привозим и устанавливаем. За городом отправляем транспортной службой либо отдельно рассчитываем выезд мастера с монтажом.</p></article>
-</div>
-</div>
-</section>
-<!-- ============ ABOUT ============ -->
-<section aria-labelledby="about-title" class="section about" id="about">
-<div class="container about-grid">
-<div class="about-image">
-<img alt="Зеркало с LED-подсветкой в полный рост" loading="lazy" src="assets/projects/hallway-light.webp"/>
-<span class="about-stamp">Сделано<br/>точно<br/>для вас</span>
-</div>
-<div>
-<p class="eyebrow">О компании</p>
-<h2 class="display" id="about-title">Честная технология. Точная эстетика.</h2>
-<p class="lead">Изготавливаем зеркала индивидуально под ваш интерьер, размер и дизайн в Санкт-Петербурге.</p>
-<p>Зеркало Pro — мастерская по изготовлению зеркал на заказ. Подбираем форму и размеры под ваш интерьер: круглые, овальные, арочные и прямоугольные зеркала, с подсветкой или без. Принимаем заказы в Мурино и Санкт-Петербурге; замер, доставку и установку согласуем по адресу.</p>
-<p>Используем профессиональную COB-ленту 320 LED/м — абсолютно равномерное свечение без отдельных точек. Блок питания 12V встроен в каркас, а диммер — во все типы управления.</p>
-<ul class="checks">
-<li>Собственная мастерская и контроль каждого этапа</li>
-<li>Любые формы и размеры от 30 см до 3,2 м</li>
-<li>Замер по Санкт-Петербургу; выезд за город — по отдельному расчёту</li>
-</ul>
-<a class="text-link" href="#contacts">Обсудить проект
-            <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-</div>
-</section>
-<!-- ============ REVIEWS ============ -->
-<!-- ============ VIDEO ============ -->
-<section aria-labelledby="video-title" class="section video-section" id="video">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Видео нашей мастерской</p>
-<h2 class="display" id="video-title">Увидьте, как рождается зеркало</h2>
-</div>
-<p class="section-copy">Посмотрите, как в нашей мастерской зеркальная заготовка превращается в готовое изделие — от раскроя до идеально чистой кромки.</p>
-</div>
-<figure class="video-frame">
-<video class="video-player" controls="" poster="assets/hero.jpg" preload="metadata">
-<source src="assets/video-showcase.mp4" type="video/mp4"/>
-            Ваш браузер не поддерживает видео.
-          </video>
-<figcaption class="video-caption">Зеркало Pro · процесс изготовления зеркала на заказ</figcaption>
-</figure>
-</div>
-</section>
-<!-- ============ FAQ ============ -->
-<section aria-labelledby="faq-title" class="section" id="faq">
-<div class="container faq-grid">
-<div>
-<p class="eyebrow">Важное до старта</p>
-<h2 class="display" id="faq-title">Частые вопросы</h2>
-</div>
-<div>
-<div class="faq-list">
-<details class="faq-item"><summary>Как узнать цену зеркала на заказ в СПб?</summary><p>Откройте калькулятор, выберите форму, задайте размеры и нужные опции: подсветку, обработку кромки, раму и установку. Стоимость зависит от этих параметров. Условия доставки указаны рядом с расчётом; для адресов за пределами Мурино её рассчитываем отдельно.</p></details>
-<details class="faq-item"><summary>Можно ли заказать круглое или овальное зеркало с подсветкой?</summary><p>Да. В калькуляторе доступны круглые и овальные зеркала с подсветкой и без. Выберите форму и укажите размеры. Для фигурного зеркала по своему эскизу отправьте рисунок и размеры — возможность изготовления и цену согласуем отдельно.</p></details>
-<details class="faq-item"><summary>Есть ли зеркала в чёрной, белой или золотой раме?</summary><p>Да, алюминиевая рама доступна для прямоугольных зеркал. В калькуляторе можно выбрать цвет и сравнить стоимость. Доступные сочетания рамы с другими опциями зависят от выбранной конфигурации.</p></details>
-<details class="faq-item"><summary>Можно ли заказать зеркало в Мурино, Буграх или Новом Девяткино?</summary><p>Да. Изготавливаем зеркала по вашим размерам, с LED-подсветкой и без. Основная зона выезда — Мурино, Бугры, Новое Девяткино и север Санкт-Петербурга. Отправьте размеры и адрес — согласуем замер, стоимость доставки и монтажа до оформления заказа.</p></details>
-<details class="faq-item"><summary>Сколько изготавливается зеркало?</summary><p>От 2 дней до недели в зависимости от сложности. Зеркала без подсветки — быстрее, с LED-подсветкой и нестандартной формой — до недели. Точный срок фиксируем в смете до начала производства.</p></details>
-<details class="faq-item"><summary>Как рассчитывается доставка?</summary><p>Укажите адрес доставки в калькуляторе и выберите найденный дом — стоимость рассчитается автоматически на весь заказ.</p></details>
-<details class="faq-item"><summary>Выполняете ли монтаж?</summary><p>Да, устанавливаем под ключ: на крепёжах или с приклеиванием (приклеить можно только зеркало без подсветки). Для зеркал с подсветкой — крепёж с вентиляционным зазором под блок питания и LED-ленту.</p></details>
-<details class="faq-item"><summary>Как управлять подсветкой?</summary><p>На выбор: взмах рукой, сенсор на зеркале, пульт ДУ или Wi-Fi (умный дом). Диммер встроен во все типы управления — яркость регулируется плавно.</p></details>
-<details class="faq-item"><summary>Как подключить подсветку?</summary><p>Два способа: напрямую к выводу 220В из стены или через розетку — в комплекте кабель до 5 метров с евровилкой. Блок питания 12V уже встроен в каркас зеркала.</p></details>
-<details class="faq-item"><summary>Чем отличаются виды обработки кромки?</summary><p>Шлифовка даёт матовый край, полировка — блестящий. Для прямоугольников применяется прямая обработка, для изогнутого контура — криволинейная.</p></details>
-<details class="faq-item"><summary>Можно ли заказать зеркало по своим размерам?</summary><p>Да, это наш основной формат работы. Учтём размеры, расположение розеток, выключателей и способ монтажа. Любые размеры от 30 см до 3,2 м.</p></details>
-</div>
-<aside class="faq-aside">
-<h3>Остались вопросы?</h3>
-<p>Расскажите о задаче — подскажем подходящее решение ещё до расчёта.</p>
-<a class="button" href="#contacts">Задать вопрос</a>
-</aside>
-</div>
-</div>
-</section>
-</main>
-<!-- ============ CONTACT / FOOTER ============ -->
-<footer class="contact" id="contacts">
-<div class="container">
-<div class="contact-card">
-<div>
-<p class="eyebrow">Ваш проект начинается здесь</p>
-<h2 class="display">Хотите зеркало, которого больше ни у кого нет?</h2>
-<p class="lead">Отправьте размеры и пожелания — рассчитаем стоимость изготовления.</p>
-<a class="button" href="#quote-form">Получить расчёт
-            <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-<div>
-<form class="contact-form ym-hide-content" id="contact-form">
-<p class="client-tools-note">Как используются данные заявки: <a href="privacy.html" rel="noopener" target="_blank">политика обработки данных</a>. Согласие на аналитику не требуется для обращения.</p>
-<h3>Обсудить идею</h3>
-<div class="field"><label for="quick-name">Имя</label><input id="quick-name" placeholder="Как к вам обращаться" required="" type="text"/></div>
-<div class="field"><label for="quick-phone">Телефон или мессенджер</label><input autocomplete="tel" id="quick-phone" inputmode="text" placeholder="Телефон, @ник или ссылка на мессенджер" required="" type="text"/></div>
-<div class="field"><label for="quick-city">Город</label><input id="quick-city" placeholder="Мурино, Санкт-Петербург или другой город" required="" type="text"/></div>
-<div class="field"><label for="quick-message">Пожелания</label><input id="quick-message" placeholder="Например, зеркало 900 × 1800 мм с подсветкой" type="text"/></div>
-<button class="button" type="submit">Отправить заявку</button>
-</form>
-</div>
-</div>
-<div class="contact-meta">
-<div><span>Позвоните нам</span><a href="tel:+79340298528">Василий · +7 (934) 029-85-28</a><a href="tel:+79268677809">Василий · +7 (926) 867-78-09</a></div>
-<div><span>Оформить заказ онлайн</span><a href="https://max.ru/u/f9LHodD0cOLbb_I_NfS4ans5ICo43Baa1UqtWuFJuR82JHYzk0Y3OhzIpvI" rel="noopener" target="_blank">Василий · MAX</a></div>
-<div><span>Наше объявление на Авито</span><a href="https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760" rel="noopener" target="_blank">Зеркало LED · сенсор, пульт, взмах</a></div>
-<div><span>География выезда</span><a href="#faq">Мурино · Бугры · Новое Девяткино · Санкт-Петербург</a></div>
-</div>
-</div>
-<div class="footer">
-<div class="container">
-<span>© <span id="year"></span> Зеркало Pro. Зеркала с подсветкой на заказ в Санкт-Петербурге.</span>
-<span><a href="privacy.html">Политика обработки данных</a> · <a href="https://max.ru/u/f9LHodD0cOLbb_I_NfS4ans5ICo43Baa1UqtWuFJuR82JHYzk0Y3OhzIpvI" rel="noopener" target="_blank">Василий · MAX</a></span>
-</div>
-</div>
-</footer>
-<div aria-label="Просмотр проекта" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
-<button aria-label="Закрыть просмотр" class="lightbox-close" type="button">×</button>
-<img alt=""/>
-<span class="lightbox-caption"></span>
-</div>
-<div class="action-bar">
-<a class="button button--bar-call" href="tel:+79340298528">Позвонить</a>
-<a class="button button--bar-calc" href="#quote-form">Рассчитать стоимость
-      <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-<script defer="" src="js/supplier-pricing.js?v=20261202-shape-markup"></script><script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/mirror-options.js?v=supplier-20261119"></script><script defer="" src="js/order-pricing.js?v=20261202-shape-markup"></script><script defer="" src="js/delivery-local.js?v=parallel-20261104"></script><script defer="" src="js/delivery-route.js?v=pricing-20261117-1"></script><script defer="" src="js/delivery-map.js?v=20261106-2"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer="" src="js/supplier-choice.js?v=20261120-fix"></script><script defer="" src="js/main.js?v=20261202-shape-markup"></script><script defer="" src="js/studio.js?v=material-preview-20261102"></script>
-<script defer="" src="js/quote-details.js?v=supplier-20261119"></script><script defer="" src="js/order.js?v=supplier-20261119"></script>
-<script defer="" src="js/comfort.js?v=installed-delivery-20261103-motion2"></script><script defer="" src="js/copy-calculation.js?v=cm-input-20261029-v3"></script><script defer src="js/owner-discount.js?v=20261202-1"></script><script defer="" src="js/keyboard.js?v=keyboard-resize-20261029"></script> <script defer="" src="js/client-tools.js?v=contact-20261103"></script>
-<script defer="True" src="js/motion-site.js?v=20261105-2"></script><script defer="True" src="js/motion-scene.js?v=20261105-1"></script><script defer src="js/max-bot-contact.js?v=20261105-1"></script>
-<script defer src="js/showroom.js?v=20261106-2"></script>
-<style>.quickbar{display:none}
-@media(max-width:820px){.quickbar{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9000;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(26,24,20,.94);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(0,0,0,.25)}
-.quickbar a{display:flex!important;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font:600 15px system-ui;text-decoration:none!important;color:#fff!important;background:#48423a!important;border:0!important;opacity:1!important;transform:none!important}
-.quickbar a.q-main{background:#c9a876!important;color:#1b1b1b!important}body{padding-bottom:76px}}</style>
-
-<nav class="quickbar" aria-label="Быстрые действия"><a class="q-main" href="#calculator">Рассчитать цену</a><a href="tel:+79340298528">Позвонить</a><a href="https://max.ru/u/f9LHodD0cOLbb_I_NfS4ans5ICo43Baa1UqtWuFJuR82JHYzk0Y3OhzIpvI" target="_blank" rel="noopener">MAX</a></nav><script defer src="js/polish.js?v=1"></script><script>
-/* Личный блок владельца поверх калькулятора сайта. Загружается только в приложении (/app-kalk/).
-   Добавляет: световые полосы, покраску рисунка и отрисовку эскиза (прайс РИАЛ от 14.10.2026), закупку и наценку. */
-(function(){
-'use strict';
-function start(){
- var O=window.MirrorCalcOptions,P=window.MirrorSupplierPricing,field=document.getElementById('mirror-sand-field');
- if(!O||!P||!field||field.dataset.ownerReady)return;field.dataset.ownerReady='1';
- var $=function(id){return document.getElementById(id);};
- var num=function(v){return Number(String(v||'').replace(',','.'));};
- var money=function(n){return Math.round(n).toLocaleString('ru-RU')+' ₽';};
- var f2=function(x){return x.toFixed(2).replace('.',',');};
- var last={q:null,dims:null,facet:0,sand:0};
- var showCost=false;try{showCost=localStorage.getItem('mc_showCost')==='1';}catch(e){}
-
- /* ---- поля ---- */
- var grid=field.querySelector('.options');
- var lab=document.createElement('label');lab.innerHTML='<input type="radio" name="mirror-sand" value="stripes"><span>Световые полосы</span>';
- grid.insertBefore(lab,grid.children[1]||null);
- var box=document.createElement('div');box.id='owner-stripe-box';
- box.innerHTML='<p class="owner-hint">Светящиеся полосы на лице зеркала: на полосе зеркальный слой снимают, она становится матовой, и лента за ней светит сквозь стекло.</p>'+
-  '<label for="owner-stripe-w">Ширина полосы, см</label><input class="mirror-option-select" id="owner-stripe-w" type="text" inputmode="decimal" value="3">'+
-  '<label for="owner-side-preset">Где ставить полосы</label><select class="mirror-option-select" id="owner-side-preset"><option value="p">по всему периметру: слева, справа, сверху и снизу</option><option value="lr">две полосы: слева и справа</option></select>'+
-  '<div class="owner-sides" hidden><label><input type="checkbox" id="owner-side-l" checked> слева</label><label><input type="checkbox" id="owner-side-r" checked> справа</label><label><input type="checkbox" id="owner-side-t" checked> сверху</label><label><input type="checkbox" id="owner-side-b" checked> снизу</label></div>'+
-  '<label for="owner-stripe-bill">Как посчитает поставщик</label><select class="mirror-option-select" id="owner-stripe-bill"><option value="mirror">за всё зеркало (дороже, с запасом)</option><option value="strips">только за сами полосы (дешевле)</option></select>'+
-  '<p class="owner-hint" id="owner-stripe-hint"></p>';
- var details=$('mirror-sand-details');details.after(box);
- var extra=document.createElement('div');extra.className='owner-pattern-only';
- extra.innerHTML='<label for="owner-pat-w">Ширина рисунка, см</label><input class="mirror-option-select" id="owner-pat-w" type="text" inputmode="decimal" placeholder="например, 20"><label for="owner-pat-h">Высота рисунка, см</label><input class="mirror-option-select" id="owner-pat-h" type="text" inputmode="decimal" placeholder="например, 30"><label for="owner-sand-paint">Покраска рисунка с амальгамы</label><select class="mirror-option-select" id="owner-sand-paint"><option value="0">нет, рисунок остаётся матовым</option><option value="1">1 цвет: золото, белый или чёрный</option><option value="2">2 цвета</option><option value="3">3 цвета</option></select>'+
-  '<label for="owner-sand-sketch">Эскиз рисунка</label><select class="mirror-option-select" id="owner-sand-sketch"><option value="0">есть готовый макет в векторе</option><option value="1">нужна отрисовка эскиза</option></select>';
- details.appendChild(extra);
- var guide=document.createElement('div');guide.id='owner-sand-guide';guide.className='owner-guide';
- guide.innerHTML='<b>Подсказка: до 240 см — Арсенал Стекло, от 240 см — Риал Стекло. Цены ниже указаны для Риал:</b><ul>'+
-  '<li><b>Без пескоструя</b> — зеркало гладкое, ничего не делаем.</li>'+
-  '<li><b>Сплошная матировка</b> — всё зеркало становится матовым, как матовое стекло. Считается на всю площадь зеркала: 900 ₽ за м².</li>'+
-  '<li><b>Пескоструйный рисунок</b> — рисунок, логотип или надпись на стекле. Нужны ширина и высота рисунка. 1 900 ₽ за м² рисунка. Сложный рисунок +50 %, особо сложный +100 %. Минимум 500 ₽.</li>'+
-  '<li><b>Покраска рисунка</b> — 1 900 ₽ за м² на каждый цвет. <b>Эскиз</b>, если готового макета нет — 1 000 ₽.</li>'+
-  '<li><b>Световые полосы</b> — слева, справа, сверху и/или снизу. Отметь нужные стороны галочками.</li></ul>';
- details.before(guide);
-
- function sandNow(){var el=document.querySelector('input[name="mirror-sand"]:checked');return el?el.value:'none';}
- function sides(){return {l:$('owner-side-l').checked,r:$('owner-side-r').checked,t:$('owner-side-t').checked,b:$('owner-side-b').checked};}
- function sideNames(sd){var n=[];if(sd.l)n.push('слева');if(sd.r)n.push('справа');if(sd.t)n.push('сверху');if(sd.b)n.push('снизу');return n.join(', ');}
- function syncArea(){
-  var el=$('mirror-sand-area');if(!el)return;var s=sandNow(),v='';
-  if(s==='matte'){var w=num($('width').value),h=num($('height').value),h2=$('height2');if(h2&&h2.offsetParent!==null)h+=num(h2.value)||0;if(w>0&&h>0)v=(w*h/1e4).toFixed(2);}
-  else if(s==='pattern'){var pw=num($('owner-pat-w').value),ph=num($('owner-pat-h').value);if(pw>0&&ph>0)v=(pw*ph/1e4).toFixed(2);}
-  el.value=v.replace('.',',');
- }
- function mark(){field.dataset.ownerSand=sandNow();}
-
- /* ---- расчёт ---- */
- function stripeOwn(o,d){
-  var sd=o.sides||{},wcm=num(o.stripeW),W=d.w/1000,H=d.h/1000,t=wcm/100;
-  if(!(sd.l||sd.r||sd.t||sd.b))throw Error('Выберите, с каких сторон ставить полосы');
-  if(!Number.isFinite(wcm)||wcm<=0)throw Error('Укажите ширину световой полосы в см');
-  if(wcm>30)throw Error('Ширина световой полосы не больше 30 см');
-  var v=(sd.l?1:0)+(sd.r?1:0),hz=(sd.t?1:0)+(sd.b?1:0),vl=H-(sd.t?t:0)-(sd.b?t:0);
-  if(v&&vl<=0)throw Error('Полосы шире зеркала');
-  return v*t*vl+hz*t*W;
- }
- var lookup=P.lookup;
- P.lookup=function(shape,material,width,height,edge,height2,options){
-  var q=lookup.apply(this,arguments);
-  if(options&&'machine' in options){last.q=q;last.dims={shape:shape,w:Number(width),h:Number(height)+(/double/.test(shape)?Number(height2||0):0)};}
-  return q;
- };
- var read=O.read,restore=O.restore,sandCost=O.sandCost,sandLabel=O.sandLabel,facetCost=O.facetCost;
- O.read=function(){syncArea();var o=read();o.stripeW=$('owner-stripe-w').value;o.sides=sides();o.stripeBill=$('owner-stripe-bill').value;o.sandPaint=$('owner-sand-paint').value;o.sandSketch=$('owner-sand-sketch').value==='1';return o;};
- O.restore=function(o){o=o||{};restore(o);
-  if(o.sand==='stripes'){var r=field.querySelector('input[value="stripes"]');if(r)r.checked=true;}
-  $('owner-stripe-w').value=o.stripeW||'3';var sd=o.sides||{l:true,r:true,t:true,b:true};$('owner-side-l').checked=!!sd.l;$('owner-side-r').checked=!!sd.r;$('owner-side-t').checked=!!sd.t;$('owner-side-b').checked=!!sd.b;$('owner-side-preset').value=(sd.t&&sd.b)?'p':'lr';$('owner-stripe-bill').value=o.stripeBill||'mirror';
-  $('owner-sand-paint').value=String(o.sandPaint||'0');$('owner-sand-sketch').value=o.sandSketch?'1':'0';mark();};
- O.facetCost=function(o,q){var v=facetCost(o,q);last.facet=v;return v;};
- O.sandCost=function(o,q){
-  var v;
-  if(o.sand==='stripes'){var own=stripeOwn(o,last.dims||{w:0,h:0});if(own>q.area+1e-8)throw Error('Полосы не помещаются на зеркале');v=Math.max(q.supplier==='arsenal'?1250:500,(o.stripeBill==='strips'?own:q.area)*(q.supplier==='arsenal'?2500:1900));}
-  else{v=sandCost(o,q);if(o.sand==='pattern'){var paint=Number(o.sandPaint||0);if([0,1,2,3].indexOf(paint)<0)throw Error('Выберите покраску рисунка');v+=num(o.sandArea)*(q.supplier==='arsenal'?2000:1900)*paint+(o.sandSketch?(q.supplier==='arsenal'?500:1000):0);}}
-  last.sand=v;return v;
- };
- O.sandLabel=function(o){
-  if(o&&o.sand==='stripes')return 'Световые полосы · '+sideNames(o.sides||{})+' · ширина '+String(o.stripeW).replace('.',',')+' см';
-  var s=sandLabel(o);if(s&&o.sand==='pattern'){var p=Number(o.sandPaint||0);s+=(p?' · покраска в '+p+(p===1?' цвет':' цвета'):'')+(o.sandSketch?' · отрисовка эскиза':'');}
-  return s;
- };
- // Профиль для ленты идёт по тем сторонам, где стоят световые полосы.
- window.MirrorProfileLength=function(len,d){
-  if(sandNow()!=='stripes')return len;var sd=sides(),H=d.shape==='circle'?d.w:d.h+(/double/.test(d.shape)?d.h2:0);
-  return ((sd.l?1:0)+(sd.r?1:0))*H/1000+((sd.t?1:0)+(sd.b?1:0))*d.w/1000;
- };
-
- /* ---- блок владельца ---- */
- var panel=document.createElement('div');panel.id='owner-panel';
- panel.innerHTML='<h3>Только для меня</h3><label class="otoggle"><span>Показать закупку и наценку</span><input type="checkbox" id="owner-show-cost"></label><div id="owner-rows"></div><button type="button" id="owner-update" class="owner-btn">Обновить приложение</button><p class="owner-hint" id="owner-update-note"></p><p class="owner-hint"><a href="/app-kalk/classic.html">Открыть прежний калькулятор</a></p>';
- var res=$('calc-result');(res&&res.parentNode?res:field.closest('form')||field).before(panel);
- $('owner-show-cost').checked=showCost;
- $('owner-show-cost').addEventListener('change',function(){showCost=this.checked;try{localStorage.setItem('mc_showCost',showCost?'1':'0');}catch(e){}renderOwner();stripeHint();});
- /* Обновление: приложение открывается из сохранённой копии, кнопка скачивает свежую версию и перезапускает экран. */
- (function(){
-  var btn=$('owner-update'),note=$('owner-update-note'),sw=navigator.serviceWorker;
-  var stamp=null;try{stamp=localStorage.getItem('mc_updated');}catch(e){}
-  note.textContent=stamp?'Последнее обновление: '+stamp+'.':'';
-  if(!sw){btn.addEventListener('click',function(){location.reload();});return;}
-  sw.addEventListener('message',function(e){
-   if(!e.data||e.data.type!=='refreshed')return;
-   if(e.data.ok&&!e.data.fail){try{localStorage.setItem('mc_updated',new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));}catch(x){}location.reload();}
-   else{btn.disabled=false;note.textContent=e.data.ok?'Обновилось не всё: нет связи с сайтом для '+e.data.fail+' файлов. Приложение работает на сохранённой копии, попробуйте ещё раз позже.':'Нет связи с сайтом. Приложение работает на сохранённой копии, попробуйте позже.';}
-  });
-  btn.addEventListener('click',function(){
-   btn.disabled=true;note.textContent='Обновляю…';
-   sw.ready.then(function(reg){if(reg.update)reg.update().catch(function(){});var w=reg.active||sw.controller;if(w)w.postMessage({type:'refresh'});else location.reload();})
-    .catch(function(){btn.disabled=false;note.textContent='Не удалось обновить.';});
-   setTimeout(function(){if(btn.disabled){btn.disabled=false;note.textContent='Сайт не ответил. Приложение работает на сохранённой копии, попробуйте позже.';}},40000);
-  });
- })();
- var current=null;
- function orow(a,b,c){return '<div class="orow'+(c?' '+c:'')+'"><span>'+a+'</span><span>'+b+'</span></div>';}
- function renderOwner(){
-  var box=$('owner-rows');if(!showCost||!current||!current.mirror||!last.q||last.q.cost==null){box.innerHTML=showCost?'<p class="owner-hint">Нажмите «Рассчитать стоимость».</p>':'';return;}
-  var m=current.mirror,mk=P.markup(!!m.light,m.shape),buy=last.q.cost+last.facet+last.sand,trip=0;
-  (current.rows||[]).forEach(function(r){if(r.key==='purchase-trip')trip=r.sale||0;});
-  var c=orow('Закупка полотна и кромки (РИАЛ)',money(last.q.cost));
-  if(last.facet)c+=orow('Закупка фацета',money(last.facet));
-  if(last.sand)c+=orow('Закупка пескоструя',money(last.sand));
-  c+=orow('Закупка всего',money(buy),'total')+orow('Наценка на полотно и обработку ×'+(mk*100).toFixed(0)+'%',money(buy*mk),'sub');
-  if(trip)c+=orow('Поездка за полотном',money(trip),'sub');
-  var rear=P.rearProfile(null,m.shape,m.width,m.height,m.height2),mounts=P.rearMounts(m.shape,m.width,m.height,m.height2);
-  c+=orow('Обязательное усиление · '+rear.metres.toFixed(2)+' м',money(rear.cost),'sub');
-  c+=orow('Крепления · '+mounts.count+' шт.',money(mounts.cost),'sub');
-  c+=orow('Поездка за уголком',money(500),'sub');
-  if(m.faceFrame&&m.faceFrame!=='none'){
-   var frame=P.faceFrame(m.shape,m.width,m.height,m.height2,m.faceFrame);
-   c+=orow('Рама клиенту · '+frame.metres.toFixed(2)+' м',money(frame.cost),'sub');
-   c+=orow('Закупка профиля · планки по 2,7 м',frame.stock.bars+' шт.','sub');
-  }
-  box.innerHTML=c;
- }
- var prior=window.onPersonalCalculation;
- window.onPersonalCalculation=function(data){current=data;if(prior)prior(data);renderOwner();stripeHint();drawStripes();};
-
- function stripeHint(){
-  var el=$('owner-stripe-hint');if(sandNow()!=='stripes'){el.textContent='';return;}
-  var o=O.read(),t='';
-  try{if(last.dims&&last.q&&last.q.area){var own=stripeOwn(o,last.dims);
-   t='Полосы: '+f2(own)+' м². Всё зеркало: '+f2(last.q.area)+' м². ';
-   if(showCost)t+='Закупка у РИАЛ (1 900 ₽/м², минимум 500 ₽): за сами полосы '+money(Math.max(500,own*1900))+', за всё зеркало '+money(Math.max(500,last.q.area*1900))+'. В заказе № 17591 РИАЛ считал за всё зеркало. ';}}catch(e){}
-  var light=document.querySelector('input[name="light"]:checked'),prof=document.querySelector('input[name="option"][value="led-profile"]');
-  if((light&&light.value!=='on')||(prof&&!prof.checked))t+='Чтобы полосы светились, включите подсветку и «Светодиодная лента в профиле».';
-  el.textContent=t;
- }
-
- /* ---- полосы на картинке зеркала ---- */
- var svg=$('mirrorSvg'),drawing=false;
- var stage=svg&&(svg.closest('.stage')||svg.parentElement);
- var bar=document.createElement('div');bar.id='owner-sand-bar';bar.className='owner-bar';
- var pv=svg&&svg.closest('.calc-preview');if(pv)pv.insertBefore(bar,pv.firstChild);
- function updateBar(){
-  var m=sandNow(),t;
-  if(m==='none')t='Пескоструя нет: зеркало гладкое';
-  else if(m==='matte'){var a=$('mirror-sand-area').value;t='Сплошная матировка: вся площадь зеркала'+(a?' — '+a+' м²':'');}
-  else if(m==='pattern'){var pw=$('owner-pat-w').value,ph=$('owner-pat-h').value;t=pw&&ph?'Пескоструйный рисунок: '+pw+' × '+ph+' см':'Пескоструйный рисунок: введите ширину и высоту ниже';}
-  else t='Световые полосы: '+sideNames(sides());
-  if(bar.textContent!==t)bar.textContent=t;
- }
- function drawStripes(){
-  updateBar();
-  if(!svg||drawing)return;drawing=true;
-  try{
-   var old=svg.querySelector('#owner-stripes');if(old)old.remove();
-   var mode=sandNow();
-   if((mode==='stripes'||mode==='matte'||mode==='pattern')&&last.dims){
-    var bodies=svg.querySelectorAll('[stroke="#707a74"]'),x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-    bodies.forEach(function(b){var bb=b.getBBox();x0=Math.min(x0,bb.x);y0=Math.min(y0,bb.y);x1=Math.max(x1,bb.x+bb.width);y1=Math.max(y1,bb.y+bb.height);});
-    var dw=x1-x0,dh=y1-y0;
-    if(bodies.length&&dw>0&&dh>0){
-     var o=O.read(),k=dw/last.dims.w,g='',lightOn=(document.querySelector('input[name="light"]:checked')||{}).value==='on',clr=(document.querySelector('input[name="clr"]:checked')||{}).value;
-     var col=lightOn?({warm:'#ffe2a6',neutral:'#fff6e6',cold:'#dcecff'}[clr]||'#ffe2a6'):'#eeece6';
-     var rect=function(bx,by,bw,bh,fill,extra){return '<rect x="'+bx.toFixed(2)+'" y="'+by.toFixed(2)+'" width="'+Math.max(0,bw).toFixed(2)+'" height="'+Math.max(0,bh).toFixed(2)+'" fill="'+fill+'"'+(extra||'')+'/>';};
-     if(mode==='stripes'){
-      var sw=num(o.stripeW),t=Math.max(1,sw*10*k),ins=Math.min(30*k,Math.min(dw,dh)/8),sd=o.sides||{};
-      if(sw>0){
-       if(sd.l)g+=rect(x0+ins,y0+ins,t,dh-2*ins,col);
-       if(sd.r)g+=rect(x1-ins-t,y0+ins,t,dh-2*ins,col);
-       if(sd.t)g+=rect(x0+ins,y0+ins,dw-2*ins,t,col);
-       if(sd.b)g+=rect(x0+ins,y1-ins-t,dw-2*ins,t,col);
-      }
-     }else if(mode==='matte'){
-      g=rect(x0,y0,dw,dh,'rgba(255,255,255,.62)',' stroke="#c9a876" stroke-width="1.5" stroke-dasharray="6 4"')+'<text x="'+(x0+dw/2).toFixed(2)+'" y="'+(y0+dh/2).toFixed(2)+'" fill="#4a4036" font-size="'+(dw*0.07).toFixed(2)+'" text-anchor="middle" font-family="sans-serif">матовое</text>';
-     }else{
-      var pw=num($('owner-pat-w').value),ph=num($('owner-pat-h').value);
-      if(pw>0&&ph>0){var rw=Math.min(dw,pw*10*k),rh=Math.min(dh,ph*10*k);g=rect(x0+(dw-rw)/2,y0+(dh-rh)/2,rw,rh,'rgba(201,168,118,.45)',' stroke="#c9a876" stroke-width="1.5" stroke-dasharray="4 3"');}
-      else g='<text x="'+(x0+dw/2).toFixed(2)+'" y="'+(y0+dh/2).toFixed(2)+'" fill="#f1e6d2" font-size="'+(dw*0.06).toFixed(2)+'" text-anchor="middle" font-family="sans-serif">введите размер рисунка</text>';
-     }
-     if(g)svg.insertAdjacentHTML('beforeend','<g id="owner-stripes" clip-path="url(#realMirrorClip)"'+(mode==='stripes'&&lightOn?' style="filter:drop-shadow(0 0 1.5px '+col+')"':'')+'>'+g+'</g>');
-    }
-   }
-  }catch(e){}
-  drawing=false;
- }
- if(svg&&window.MutationObserver)new MutationObserver(function(){if(!drawing&&!svg.querySelector('#owner-stripes'))setTimeout(drawStripes,0);}).observe(svg,{childList:true});
-
- function recalc(){mark();if(window.calculateMirrorInPlace)window.calculateMirrorInPlace();stripeHint();drawStripes();}
- field.addEventListener('change',function(e){mark();if(e.target&&e.target.name==='mirror-sand'&&bar.parentNode)bar.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){stripeHint();drawStripes();},0);});
- $('owner-stripe-w').addEventListener('input',recalc);
- $('owner-side-preset').addEventListener('change',function(){var all=this.value==='p';$('owner-side-l').checked=true;$('owner-side-r').checked=true;$('owner-side-t').checked=all;$('owner-side-b').checked=all;recalc();});
- ['owner-side-l','owner-side-r','owner-side-t','owner-side-b'].forEach(function(id){$(id).addEventListener('change',recalc);});
- $('owner-pat-w').addEventListener('input',recalc);$('owner-pat-h').addEventListener('input',recalc);
- document.addEventListener('change',function(e){if(e.target&&(e.target.name==='light'||e.target.name==='clr'||e.target.name==='option'))setTimeout(function(){stripeHint();drawStripes();},0);});
- mark();renderOwner();
-}
-if(document.readyState==='complete')start();else window.addEventListener('load',start);
-document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0);});
-})();
-
-</script>
-</body>
-</html>
+Y��x-���jם��i��+��j[h��ܢ��߿z�:-jZ.����)޳S�D�5E�R�F��ࠣƇF����s�''R#�ƆVC��67&�C�b��WrU$�6V&6�&�2���6F����6V&6���vWB�&6�G�"���'7""���6F����&W�6R�"�ֶƲ�7Fg&����F��"����67&�C��67&�B�C�'vR�V�G'���6�F���#ࢆgV�7F��������b�w67&���&W7F�&F���r����7F�'����7F�'��67&���&W7F�&F����v��V�s����F�R�G&��B��FV�F����ǒ�V�2F�R6�7V�F�"v�F�F��2&�WFW"�f"6�7V�F�$V�G'���WrU$�6V&6�&�2���6F����6V&6���vWB�v6�7V�F�"r����ss���b���6F����6����7F�'��&W�6U7FFR���7F�'��7FFR�rr���6F����F���R���6F����6V&6����f"W6W$�f�vFVB�f�6S��f"F��W'2��Ӱ�gV�7F���7F�V�G'�6�'&V7F��ₒ��W6W$�f�vFVB�G'VS��F��W'2�f�$V6��6�V%F��V�WB���F��W'2��Ӱ�F�7V�V�B�F�7V�V�DV�V�V�B�6�74Ɨ7B�&V��fR�wvR�V�G'��F�r���ТgV�7F���7F'DEF������b�W6W$�f�vFVB�&WGW&㰢�b�6�7V�F�$V�G'����f"F&vWB�F�7V�V�B�vWDV�V�V�D'��B�wV�FR�f�&�r����b�F&vWB�F&vWB�67&��Ė�F�f�Wr��&V�f��#�v��7F�Br�&��6��w7F'Bwғ��&WGW&㰢Тv��F�r�67&���F�F����VgC��&V�f��#�v��7F�Bwғ��ТgV�7F���6WGF�TV�G'������b�W6W$�f�vFVB�&WGW&㰢F��W'2�f�$V6��6�V%F��V�WB���F��W'2��Ӱ�F�7V�V�B�F�7V�V�DV�V�V�B�6�74Ɨ7B�FB�wvR�V�G'��F�r���7F'DEF�����&WVW7D��F���g&�R�gV�7F�������7F'DEF�����&WVW7D��F���g&�R�7F'DEF����ғ����6��R��&��R'&�w6W'2&W7F�&RF�R��B�6�F���gFW"vW6��r���S�S�#��f�$V6��gV�7F����FV�����F��W'2�W6��6WEF��V�WB�7F'DEF��FV������ғ��F��W'2�W6��6WEF��V�WB�gV�7F�������F�7V�V�B�F�7V�V�DV�V�V�B�6�74Ɨ7B�&V��fR�wvR�V�G'��F�r���F��W'2��Ӱ���C����Т�w���FW&F�v�r�wF�V6�7F'Br�wv�VV�r�v�W�F�v�u��f�$V6��gV�7F������R���v��F�r�FDWfV�DƗ7FV�W"���R�7F�V�G'�6�'&V7F���Ƕ6GW&S�G'VR�76�fS�G'VWғ��ғ��F�7V�V�B�FDWfV�DƗ7FV�W"�v6Ɩ6�r�gV�7F����WfV�B���f"Ɩ��WfV�B�F&vWB�6��6W7B�v��&Vc�"7V�FR�f�&�%����&Vc�"66�7V�F�"%�r����b�Ɩ���WfV�B�'WGF������WfV�B�7G&ĶW���WfV�B��WF�W���WfV�B�6��gD�W���WfV�B��D�W��&WGW&㰢f"f�&��F�7V�V�B�vWDV�V�V�D'��B�wV�FR�f�&�r����b�f�&Ғ&WGW&㰢WfV�B�&WfV�DFVfV�B����7F�V�G'�6�'&V7F��ₓ��f�&��67&��Ė�F�f�Wr��&V�f��#�v��F�r��F6��VF��r�&VfW'2�&VGV6VB���F���&VGV6R�r���F6�W3�v��7F�Bs�w6���F�r�&��6��w7F'Bwғ��ғ��F�7V�V�B�FDWfV�DƗ7FV�W"�tD��6��FV�D��FVBr�6WGF�TV�G'����v��F�r�FDWfV�DƗ7FV�W"�v��Br�6WGF�TV�G'����v��F�r�FDWfV�DƗ7FV�W"�wvW6��rr�6WGF�TV�G'����v��F�r�FDWfV�DƗ7FV�W"�wvV��FRr�gV�7F�������7F�V�G'�6�'&V7F��ₓ��W6W$�f�vFVB�f�6S��ғ��6WGF�TV�G'�����Ғ������67&�C��7G��R�C�'vR�V�G'���6��"#�F���vR�V�G'��F�ƇF���vR�V�G'��F�&�G���fW&f��r��6��#����R���'F�C�67&����&V�f��#�WF����'F�G���7G��S���WF6�'6WC�'WFbӂ"����WF6��FV�C�'v�GF��FWf�6R�v�GF����F���66�S����FW&7F�fR�v�FvWC�&W6��W2�6��FV�B"��S�'f�Ww�'B"����WF6��FV�C�-	}]����M-]-����}�r"
+��"�	�]-]==R�	�=�����-���}�]âM��-�������]�m]��"�������"�
+}�-�-Rm]�2�����(	B�}=�-�-�]��R�M�--��=-��-��"��S�&FW67&�F���"����WF6��FV�C�-}]���}�r	�=����}]���}�r
+��"�	�]-]=2�}]����M-]-���
+	��}]��]r��M-]-��
+	��}]��	==��}]��	��-�R	M]-�-����"��S�&�W�v�&G2"����WF6��FV�C�"3cb"��S�'F�V�R�6���""����WF6��FV�C�&��FW��f����r"��S�'&�&�G2"���F�F�S�	}]�����M-]-����}�r"
+��"�	�]-]==R�	�=����	}]���&���F�F�S�����V�w&������WF6��FV�C�'vV'6�FR"&�W'G��&�s�G�R"����WF6��FV�C�''U�%R"&�W'G��&�s���6�R"����WF6��FV�C�-	}]����M-]-����}�r"
+	��	�=����	}]���&�"&�W'G��&�s�F�F�R"����WF6��FV�C�-	}]����-���}�]����M-]-����]r�	}�]��}=�-�-�]��R�M�--�����-b"	�=����	==R�	��-��	M]-�-�����
+��"�	�]-]==R�"&�W'G��&�s�FW67&�F���"���Ɩ��&Vc�&�GG3����W&����&��7"�'R�"&V��&6���6�"����WF6��FV�C�&�GG3����W&����&��7"�'R�"&�W'G��&�s�W&�"����WF6��FV�C�&�GG3����W&����&��7"�'R�76WG2��W&��r"&�W'G��&�s���vR"���Ɩ��&Vc�&FF���vR�7fr�����S477fr����3�v�GG���wwr�s2��&r�#�7frrf�Wt&���scBcBrS4RS47&V7Bv�GF��scBr�V�v�C�scBr'��s"rf����rS#3r�S4RS47FW�B��s3"r��sC2rf��B�f֖Ǔ�tvV�&v��6W&�brf��B�6��S�s#rf��B�vV�v�C�v&��Br�WGFW"�76��s�srf����rS#6��C�"rFW�B��6��#�v֖FF�RrS4RTCS�rTCS�bS42�FW�BS4RS42�7frS4R"&V��&�6��"���Ɩ��&Vc�&772�6�FR�֖��773�c�FV��"&V��'7G��W6�VWB"���Ɩ��&Vc�&772��Ɨ6��773�c�"&V��'7G��W6�VWB"�ࠣ���7G'V7GW&VBFF����67&�BG�S�&Ɩ6F�����B��6��#���$6��FW�B#�&�GG3���66�V���&r"��$G�R#�$��6�'W6��W72"��&��R#�-	}]���&�"��'W&�#�&�GG3����W&����&��7"�'R�"��&��vR#�&�GG3����W&����&��7"�'R�76WG2��W&��r"��&FW67&�F���#�-	}]����M-]-����}�r�}]��]r��M-]-����-���}�]âM��-�������]�m]��"�������"�	�}=�-�-�]��R�M�--�����-b"
+��"�	�]-]==R�	�=����-�]}B"	==��	��-�R	M]-�-�����"��'FV�W���R#��"�s�3C#��S#�"�"�s�#c�css��%���&FG&W72#��$G�R#�%�7F�FG&W72"�&FG&W74��6ƗG�#�-	�=���"�&FG&W75&Vv���#�-	�]���=M����-�"�&FG&W746�V�G'�#�%%R'���&&V6W'fVB#��-
+��"�	�]-]=2"�-	�=���"�-	==�"�-	��-�R	M]-�-����%���&�V��t��W'2#�$���7R���##�"��'&�6U&�vR#�.(+�(+�"��&��W4�ffW"#����$G�R#�$�ffW""�&�FV��ffW&VB#��$G�R#�%6W'f�6R"�&��R#�-	}]�����M-]-����}�r'�����$G�R#�$�ffW""�&�FV��ffW&VB#��$G�R#�%6W'f�6R"�&��R#�-	}]���"�������"�}�r'�����$G�R#�$�ffW""�&�FV��ffW&VB#��$G�R#�%6W'f�6R"�&��R#�-	}]���M��-������M-]-���'�Т���'6�T2#��&�GG3���wwr�f�F��'R��W&�����V&V������FW&W"��W&����5��G7fWF����������sc�s#Csc%ТТ��67&�C��7G��R�C�&F�&V7B�6�7V�F�"�'&�v�F�W72#��F�&V7B6�7V�F�"V�G'��B6�V&W"Ɩv�B7W&f6W2�##b��R���&��G���W#�6fffffc��֖波3#CSS���w&��FS�3C�C3C���Ɩ�S�6C663S���'&�C�36C33#3���'&�Bֆ�fW#�3S�Cc&3���66V�C�3�c&S���7W&f6S�6fffffc���7W&f6R�6�gC�6cvcVc'Ц�F�Ƿ67&����FF��r�F��g��7V�FR�f�&׷67&�����&v���F���&�G��&6�w&�V�C�6ffc�6���#�f"��֖沗Т�6V7F����6����W&���W&����FR���G&���VB��&�GV7B��&��V7G2�7F�����7F�'��6����&V�Vf�B��7FW��f��7vW"��6��F7B�6&B��VG�6���#�3FC#3WТ�W�V'&�r��W&��W�V'&�r��f�&�ֆ��B��f�&��F�66���W"��6�2�6���Ɩ�R���b�6��F7B7���f�V�C��&VǶ6���#�3SC�67Т�F�Ɩ�R7���F�Ɩ�R�6���#�6ffc��6�G����'WGF��&6�w&�V�C�f"���'&�B��6���#�6ffg��'WGF�㦆�fW'�&6�w&�V�C�f"���'&�Bֆ�fW"�Т�'WGF����Ɩv�B��W&��'WGF����Ɩv�G�&6�w&�V�C�6ffc�&�&FW"�6���#�3�C�fS�6���#�36C33#7��'WGF����Ɩv�C���fW"��W&��'WGF����Ɩv�C���fW'�&6�w&�V�C�f"���'&�B��6���#�6ffgТ�W&��Fw�&6�w&�V�C�6ffc�6���#�3#CSS�&6�G&��f��FW#����S�&���6�F�s����W��W&��&r��&�GV7B��r��&�GV7C���fW"��r��&��V7G2�w&�B�&��V7B��r��&��V7G2�w&�B�&��V7C���fW"��r��V�FR�6�FR��r��7F�'�����WC��r��&�WB֖�vR��w�f��FW#����WТ�6�7V�F�"��&�WB��f�F��&Wf�Ww2��6��F7G�&6�w&�V�C�6cvcVc'��6�2�f�&׶&6�w&�V�C�6ffc�&�&FW"�6���#�66&36#��&���6�F�s����WТ��F���2�&VǶ&6�w&�V�C�6c�cfc3�6���#�36#3#�&�&FW"�6���#�6&F#Fw��6�7V�F�"��F���2�&Væ�2���WC�6�V6�VB���6�7V�F�"��F���2�&V��2�6V�V7FVG�&6�w&�V�C�36C33#3�6���#�6ffc�&�&FW"�6���#�36C33#7Т�7FWW'�&6�w&�V�C�6c�cfc7��7FWW"��WB��7FWW"�'F�6���#�33c&Cg��6�2�&W7V�G�&6�w&�V�C�6cVcV3�&�&FW"�6���#�6#�3�'��6�2�&W7V�B7G&��w�6���#�36C33#7Т�&Vv����FVƗfW'����FW�&6�w&�V�C�6fc�cc�&�&FW"�6���#�63�3#3�6���#�3FC#3W��&Vv����FVƗfW'���F���2�6���#�3FC#3W��&Vv����FVƗfW'���F���2'�6���#�36C33#7Т�V�FR�W�V'&�r��V�FR�GG&�'WF�����V�FR�6F������V�&W'2�6���#�6ffc��6�G����f��FW"��f��FW"�6���#�6cvcVc'Т�7F����&'�&6�w&�V�C�6ffc�&6�G&��f��FW#����S�&�&FW"�F��6���#�66&36#���7F����&"�'WGF����&"�6�Ƕ&6�w&�V�C�6ffc�6���#�36C33#3�&�&FW"�6���#�3vSf3S'��7F����&"�'WGF����&"�6�7�&6�w&�V�C�36C33#3�6���#�6ffc�&�&FW"�6���#�36C33#7��7F����&"�'WGF����&"�6�3���fW'�&6�w&�V�C�3S�Cc&7Т�6�2�'F��6�Ƕ&6�w&�V�C�36C33#3�6���#�6ffg��6�2�'F�����6���#�36C33#3�&�&FW"�6���#�3vSf3S'��&��V7G2�w&�B�&��V7B֖�f�7�6���#�6ffg��6�2�&Wf�Ws��&Vf�&W�6���#�6c6VfS���&��V7B�f��FW'2�f��FW'�6���#�36C33#3�&�&FW"�6���#�3�C�fW��&��V7B�f��FW'2�f��FW"�7F�fW�&6�w&�V�C�36C33#3�6���#�6ffgФ�VF��&VfW'2�&VGV6VB���F���&VGV6R���F�Ƿ67&����&V�f��#�WF��Т67W'fVB���FU���FFV���6FVƗfW'�&Vv���f�V�E���FFV�׶F�7������R���'F�GУ��7G��S��7G��S�F���6��R֖�WB�VF�F��rƇF���6��R֖�WB�VF�F��r&�G��67&����&V�f��#�WF����'F�C��fW&f��r��6��#����R���'F�GևF���6��R֖�WB�VF�F��r�7F����&"ƇF���6��R֖�WB�VF�F��r7&WGW&��F��6�7V�F�"ƇF���6��R֖�WB�VF�F��r6W���R�&WGW&�F�7������R���'F�G�7v�GF��6�V�v�B�6�V�v�C'�67&�����&v���F��C��67&�����&v���&�GF�ӣC����7G��S��7G��S�F���6��R֖�WB�VF�F��rƇF���6��R֖�WB�VF�F��r&�G��67&����&V�f��#�WF����'F�C��fW&f��r��6��#����R���'F�GևF���6��R֖�WB�VF�F��r�7F����&"ƇF���6��R֖�WB�VF�F��r7&WGW&��F��6�7V�F�"ƇF���6��R֖�WB�VF�F��r6W���R�&WGW&�F�7������R���'F�G�7v�GF��6�V�v�B�6�V�v�C'�67&�����&v���F��#G��67&�����&v���&�GF�ӣ'����7G��S��7G��R�C�&֗'&�"��F���2�7G��R#�6֗'&�"�FV6�"�f�V�E���FFV�׶F�7������R���'F�G��֗'&�"��F����6V�V7G�F�7���&��6��v�GF��S�֖�ֆV�v�C�Cg��&���6����s�&�&FW"�&���FF��s��'��&�&FW#��6�ƖB6&F#Fs�&�&FW"�&F�W3���&6�w&�V�C�6ffc�6���#�36#3#�f��C���W&�G��֗'&�"�VFvR��WF��G��&v���F��'��6֗'&�"�f6WB�f�V�G��&v���F��g���֗'&�"�6���6R�f�V�G�&�&FW#��FF��s��֖��v�GF����֗'&�"�6���6R�f�V�B�VvV�G�f��B�6��S�7����'F�C�f��B�vV�v�C�SS���'F�C�6���#�6C�CF6R���'F�C��WGFW"�76��s���&�����'F�C�Ɩ�RֆV�v�C��3��&v���&�GF�ӣg��FF��s���֗'&�"�6���6R�f�V�B���FFV�׶F�7������R���'F�G��֗'&�"�6���6R�f�V�B�f�&�ֆ��G��&v�����֗'&�"�6���6R�f�V�B6֗'&�"�6�B�FWF��7��&v���F��'���֗'&�"�6���6R�f�V�B6֗'&�"�6�B�6���W��G��f�V�G��&v���F��'����7G��S��7G��S�7"�&�6R�'&V�F�v嶆�FFV�׶F�7������W���7G��S� ���7G��R�C�&�VFW"�&�B�6��F7B#��VFW"�6��F7G7�F�7���f�W��Ɩv�֗FV�3�6V�FW#��W7F�g��6��FV�C�76R�&WGvVV�v�'��FF��r�F��G��FF��r�&�GF�ӣG��&�&FW"�&�GF�ӣ�6�ƖBf"���Ɩ�R�6C�C�C����VFW"��v�W"����W�F�7���f�W��f�W��F�&V7F���6��V��v�'��FW�B�FV6�&F������S�֖�ֆV�v�C�CG���W7F�g��6��FV�C�6V�FW#�6���#�f"��֖��3cb���VFW"��v�W"����R7�f��B�6��S�7��Ɩ�RֆV�v�C��7��VFW"��v�W"����R7G&��w�f��B�6��S�6���W��'gr�����Ɩ�RֆV�v�C��3S�v��FR�76S���w&��VFW"����Ɩ淶F�7�����Ɩ�R�f�W��Ɩv�֗FV�3�6V�FW#��W7F�g��6��FV�C�6V�FW#�v����֖�ֆV�v�C�CG��FF��s��g��&�&FW"�&F�W3�7��&6�w&�V�C�63�#��6���#�3s�2���'F�C�FW�B�FV6�&F������S�f��B�6��S�G��f��B�vV�v�C���&���6�F�s�g�#G�&v&�#�sb�3������Ɩ�RֆV�v�C��#�FW�B�Ɩv�6V�FW'��VFW"����Ɩ泦��fW'�f��FW#�'&�v�F�W72������VFW"����Ɩ泦f�7W2�f�6�&�R��VFW"��v�W"����S�f�7W2�f�6�&�W��WFƖ�S�7�6�ƖBf"���66V�B�63��sb���WFƖ�R��fg6WC�G���VF�����v�GF��C#����VFW"�6��F7G7�v�����VFW"����Ɩ混FF��s��'��f��B�6��S�'�����v�GF��CW���VFW"��v�W"����R7G&��w�f��B�6��S�W��У��7G��Sࠣ�7G��R�C�'6V�ֆW&�ֶ�6�W"#��W&���W&�ֶ�6�W'�F�7���&��6�����v�GF��3FVӶ�&v�����f��B�f֖Ǔ���W&�C�f��B�6��S�6���G���#Wgr�w���f��B�7G��S���&�öf��B�vV�v�C�c�Ɩ�RֆV�v�C��3S��WGFW"�76��s��fVӷFW�B�G&�6f�&ӧWW&66S�6���#���W&�C��6�G������7G��S��7G��S��VFW"��v�W"����R��VFW"��v�W"����R7���VFW"��v�W"����R7G&��w�6���#�6V6SFCb���'F�G��VFW"��v�W"����R7��6�G���w��VFW"��v�W"����R7G&��w�f��B�vV�v�C�s���7G��S��7G��R�C�&v��W'��7V72#��&��V7G2�w&�B�&��V7B֖�f����6��'��&��V7B֖�f���6�G�����'F�C�G&�6f�&Ӧ���R���'F�C�f�W��w&�w&�&�r�v�G���&��V7B�7V7�f�W��S�f��B�6��S�G��Ɩ�RֆV�v�C��3�6���#�6ffb���'F�C��&v���F��'���&��V7B�7V2'�f��B�vV�v�C�s��&��V7G2���FW��&v��G��f��B�6��S�'��6���#�3�c�c�'��&��V7C�gFW'��V�v�C�cRR���'F�G���7G��S��7G��S��	����m]��R-�M]��m�����R�--�-���������=��-��-����6���Ɩ���F�Ɩ�R��VFW"�6��F7G2�&�G��VFW"�f��FW"�6��F7B��7F����&"��V�6�&'�F�7������R���'F�GЦ���⣦��B�66�7V�F�"����B�6֗'&�"��&FW"��F�7������R���'F�GЦ&�G��FF��r�&�GF�ӣ���'F�GТ66�7V�F�'�FF��r�F������'F�GТ66�7V�F�"�W�V'&�r�66�7V�F�"66�7V�F�"�F�F�R�66�7V�F�"�6V7F����6���F�7������R���'F�GТ6֗'&�"�6�B�f�V�E�FF��v�W"�6�C�'7G&�W2%�6֗'&�"�6�B�FWF��7�F�7������R���'F�GТ6֗'&�"�6�B�f�V�C���B��FF��v�W"�6�C�'GFW&�%Ғ��v�W"�GFW&����Ǘ�F�7������R���'F�GТ6֗'&�"�6�B�f�V�C���B��FF��v�W"�6�C�'7G&�W2%Ғ6�v�W"�7G&�R�&���F�7������R���'F�GТ6�v�W"�7G&�R�&���&V����v�W"�GFW&����ǒ�&VǶF�7���&��6���&v���F���Т��v�W"ֆ��G�f��B�6��S�7��Ɩ�RֆV�v�C��CS�6���#�6#�S�C��&v�㣇�Т6�v�W"��VǶ�&v��g��FF��s�G�g��&�&FW#��6�ƖB3f#V63�&�&FW"�&F�W3�G��&6�w&�V�C�3&#33�6���#�6V6SFCgТ6�v�W"��V��7��&v�����f��C�c7�7�7FV��V��6�2�6W&�c��WGFW"�76��s��&VӷFW�B�G&�6f�&ӧWW&66S�6���#�63��sgТ6�v�W"��V���&�w�F�7���f�W���W7F�g��6��FV�C�76R�&WGvVV�v�'��FF��s�w��&�&FW"�F���6�ƖB36C3C&�f��B�6��S�W�Т6�v�W"��V���&�r�F�FǶf��B�vV�v�C�sТ6�v�W"��V���&�r�7V'�6���#�6#�S�C�f��B�6��S�G�Т6�v�W"��V��&V���F�vv�W�F�7���f�W��Ɩv�֗FV�3�6V�FW#��W7F�g��6��FV�C�76R�&WGvVV�v�'��֖�ֆV�v�C�CG��7W'6�#����FW'Т6�v�W"��V���WE�G�S�6�V6�&��׷v�GF��#'���V�v�C�#'�Т6�v�W"��V��6���#�63��sgТ��v�W"�'F�F�7���&��6��v�GF��S�֖�ֆV�v�C�Cg���&v���F��'��&�&FW#��&�&FW"�&F�W3�'��&6�w&�V�C�63��sc�6���#�3##c�f��C�cW�7�7FV��V��6�2�6W&�c�7W'6�#����FW'Т��v�W"�'F�F�6&�VG��6�G���gР�6֗'&�"�6�B�FWF��3��&VŶf�#�&֗'&�"�6�B�&V%��6֗'&�"�6�B�&V�F�7������R���'F�GТ��v�W"�wV�FW�f��B�6��S�G��Ɩ�RֆV�v�C��CS�6���#�6FFC633��&v�㣇�'��FF��s��'��&�&FW#��6�ƖB36C3C&�&�&FW"�&F�W3���&6�w&�V�C�3#CS�Т��v�W"�wV�FRVǶ�&v��g��FF��r��VgC���Т��v�W"�wV�FRƗ��&v��G�Т��v�W"�6�FW7��&v���F���Т��v�W"�6�FW3�7�F�7���&��6��f��B�6��S�7��6���#�6#�S�C��&v���&�GF�ӣg�Т��v�W"�6�FW2�&VǶF�7���f�W��Ɩv�֗FV�3�6V�FW#�v���֖�ֆV�v�C�CG��7W'6�#����FW'Т��v�W"�6�FW2��WG�v�GF��#'���V�v�C�#'�Т��v�W"�&'��6�F���7F�6���F����֖�FW��#��&v����FF��s��'��&�&FW"�&F�W3�'��&6�w&�V�C�363#c�&�&FW#��6�ƖB63��sc�6���#�6cSfC#�f��B�6��S�W��Ɩ�RֆV�v�C��GУ��7G��S��Ɩ�&V��'7G��W6�VWB"�&Vc�&772�6�7V�F�"�6�&�G��773�c�##c#�"#����VC��&�G���67&�C�b��f�vF�"�6W'f�6Uv�&�W"bf��6F����&�F�6�����&�GG3�"��f�vF�"�6W'f�6Uv�&�W"�vWE&Vv�7G&F���2���F�V�gV�7F���'2��'2�f�$V6��gV�7F���"��"�V�&Vv�7FW"���ғ�ғ���67&�C��6�73�'6���Ɩ�"�&Vc�"6���#�	��M]m����3����F�b6�73�'F�Ɩ�R#��F�b6�73�&6��F��W"#��7��	}]����-���}�]�+r	�=����
+��"�	�]-]=3��7����&Vc�"7V�FR�f�&�#�	��M�-�M=�����}"�����(i#�����F�c���F�c��F�b6�73�&6��F��W"�VFW"�6��F7G2"&���&V��-
+-�}-��	}]���&�#��6�73�&�VFW"��v�W"����R"�&Vc�'FVâ�s�3C#��S#�"&���&V��-	��}-���-�	-�����r�3B#�ӃR�#�#��7��	-������7���7G&��s�r��3B�#�ӃR�#���7G&��s�����6�73�&�VFW"����Ɩ�"�&Vc�&�GG3������'R��C#c#3�3sU�&�C�7F'C�6�FU�7Fg&���"F&vWC�%�&��"&V��&���V�W"��&VfW'&W""&���&V��-	���-��-2��M��}--����-�}]��#��7�6�73�&�VFW"�&�B��&V�#�	���-��-3�'#�M��}-��7���7�&�ֆ�FFV��'G'VR#�(is��7�������F�c�ƆVFW"6�73�&6��F��W"#���b&���&V��-	���-���-�=m��"6�73�&�b#��&���&V��-	}]���&�(	B�=�-�=�"6�73�&��v�"�&Vc�"7F�#�	}	]
+	�		�	�$�����F�b6�73�&�b�Ɩ�2"�C�'6�FR��V�R#���&Vc�"7&�GV7G2#�	}]�������&Vc�'�W&���2��G7fWF�����W&����F��#�
+��M-]-��������&Vc�"7&��V7G2#�	��]�-������&Vc�"6&�WB#�	�������&Vc�"6f�F��&Wf�Ww2#�	�-}�-������&Vc�"7&�6W72#�	��m]�����&Vc�"6f#�	-���������&Vc�"66��F7G2#�	���-�-������F�cࠣ�'WGF��&��6��G&��3�'6�FR��V�R"&��W��FVC�&f�6R"&���&V��-	�-��-��]��"6�73�&�V�R�'WGF��"G�S�&'WGF��#��7fr&�ֆ�FFV��'G'VR"f����&���R"�V�v�C�##"f�Wv&���##R#"v�GF��##R#��F�C�$��#4��#4���#2"7G&��S�&7W'&V�D6���""7G&��R�v�GF��#�R#���F����7fs���'WGF������c����VFW#������C�&���#�����������������U$�����������������6V7F���&���&V��VF'��&�W&��F�F�R"6�73�&�W&�"�C�'F�#��F�b6�73�&�W&��6��#�ƃ�C�&�W&��F�F�R#��7�6�73�&�W&�ֶ�6�W"#�	}]����M-]-����}�r"
+��"�	�]-]==S��7��	����R-]-��'"��	����R�V��-�]=���V���'"����-�--������6�73�&�VB#�	}]����-���}�]��	�"�]-�=����}M�=-��-��"-�]�M��R�����F�c��6�73�&7F"�&Vc�"66�7V�F�"#�
+}�--�-�}]����7fr6�73�&'&�r"f�Wv&���##B�#��F�C�$���#�R&�rr�rr#���F����7fs�����6�73�'6V6��F'��Ɩ�"�&Vc�"7&��V7G2#�	����-]-��-������F�c��6�73�&�W&����FR#�ƒ6�73�&F�B#�����	��M�-�M=����M���	-�}�]�	-�-]"������F�c��F�b&���&V��-	M]���-m������==�����=�}]����M-]-���"��-]�]R"6�73�'&���ƗB"�C�&�W&�&���"&��S�&��r#��F�b6�73�'66V�R�WfV��r#���F�c��F�b6�73�&Ɩv�B�7���#���F�c��F�b6�73�'66V�R�f�&R#���F�c��F�b6�73�&�W&��֗'&�"#��7�6�73�&֗'&�"�6�VV�#���7����F�c��F�b6�73�'&����6F���#��7��	����==������+r��=����M-]-���7���'WGF��&���&V��-	-���}�-����-����}�-���M-]-�2"��-]�]R"&��&W76VC�'G'VR"6�73�&Ɩv�B�F�vv�R"�C�&�W&�Ɩv�B#��7��
+-]#��7��ƒ6�73�'7v�F6�#�������'WGF�����F�c���F�c���6V7F�����6V7F���6�73�'7FG2"&���&V��-	���-����#��F�b6�73�&w&�B#��F�b6�73�'7FB#��"�C(	33#���#��7������}�]}]����B-�2-]�3��7����F�c��F�b6�73�'7FB#��#�4�#��#��7����M-]-�]r-�}]���-��R-]}]��S��7����F�c��F�b6�73�'7FB#��#�	�������#��7��}"m]��]r}-����#��7����F�c��F�b6�73�'7FB#��#�
+	��	�=�����#��7��M�--�����-b��B���s��7����F�c���F�c���6V7F�����6V7F���6�73�&&"�C�&&Vf�&R�gFW"#��F�b6�73�&&�w&#�ƃ#�	�M��-]"�]��]"-�����-3���#��6�73�&&�7V"#�	��-���-R���}=�����]-����-]r��M-]-����-}]����	}]���&������F�b6�73�&&�&��"�C�&&&��#�Ɩ�r6�73�&&��fb"7&3�&76WG2�&��V7G2����v��gV��ֆV�v�B��VB�##cb�vV'"�C�-	��]�m�}]�������M-]-�-����}]�"��F��s�&���#��F�b6�73�&&�F�#�Ɩ�r7&3�&76WG2�&��V7G2����v��gV��ֆV�v�B��VB�##cb�vV'"�C�-	��]�m�}]�����-�����M-]-�-���}]�"��F��s�&���#���F�c��7�6�73�&&�Fr�#�
+-]"-�����7���7�6�73�&&�Fr"#�
+-]"-����7���F�b6�73�&&ֆ�F�R#�Ɠ�(iC������F�c�Ɩ�WB�C�&&&�vR"G�S�'&�vR"֖��#"���#"f�VS�#S"&���&V��-
+-��-�����-2�-]-���]r#���F�c���F�c���6V7F�����6V7F���&���&V��VF'��'&��V7G2�F�F�R"6�73�'6V7F���&��V7G2�6��v66R"�C�'&��V7G2#��F�b6�73�&6��F��W"#��F�b6�73�'6V7F���ֆVB&��V7G2ֆVB#��F�c��6�73�&W�V'&�r#�	���]��#���ƃ"6�73�&F�7��"�C�'&��V7G2�F�F�R#�	-�R��-�--���'"��	���}]������#���F�c��6�73�'6V7F����6��#�	�����R}]��"�������"�]�]���M����]�m]�������-��R��M]��M��-�����	-�]�-R��}���-�-��"�	�m��-R�M�-�=M���}-����-]-�M]-��������F�c��F�b&���&V��-	���}-���]M]�����-�B}]��"6�73�&f��FW'2&��V7B�f��FW'2#��'WGF��6�73�&f��FW"7F�fR"FF�f��FW#�&��"G�S�&'WGF��#�	-R�-���'WGF����'WGF��6�73�&f��FW""FF�f��FW#�&Ɩv�B"G�S�&'WGF��#�
+��M-]-�����'WGF����'WGF��6�73�&f��FW""FF�f��FW#�&���Ɩv�B"G�S�&'WGF��#�	]r��M-]-����'WGF����'WGF��6�73�&f��FW""FF�f��FW#�&gV��ֆV�v�B"G�S�&'WGF��#�	"�������#��'WGF����'WGF��6�73�&f��FW""FF�f��FW#�&&F�&���"G�S�&'WGF��#�	M��-������'WGF����'WGF��6�73�&f��FW""FF�f��FW#�&6��7B"G�S�&'WGF��#�	�����-��S��'WGF����'WGF��6�73�&f��FW""FF�f��FW#�&v��B�g&�R"G�S�&'WGF��#�	"}���-���S��'WGF�����F�c��F�b6�73�'&��V7G2�w&�B"�C�'v�&��v��W'�#��'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	�����R}]���]r�����M-]-��"-]-�����]�m]�"FF�6FVv�'��&���Ɩv�BgV��ֆV�v�B���v�"G�S�&'WGF��#�Ɩ�r�C�-	�����R}]���]r�����M-]-��"-]-�����]�m]�]�������-=��"�V�v�C�#S3b"��F��s�&���"7&3�&76WG2�&��V7G2����v���&vR�g&�V�W72�##c#2�vV'"v�GF��###�"���7�6�73�'&��V7B֖�f�#��7G&��s�	�����R}]���"��]�m]���7G&��s��7��	]r��+r]r��M-]-����7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	-����R}]���]r��M-]-��"-]-�����]�m]��B-=���"FF�6FVv�'��&���Ɩv�BgV��ֆV�v�B���v�"G�S�&'WGF��#�Ɩ�r�C�-	-����R}]���]r��M-]-���B-=���"-]-�����]�m]�"�V�v�C�#CC�"��F��s�&���"7&3�&76WG2�&��V7G2����v��֗'&�"�6&��WB�##c#"�vV'"v�GF��#�b"���7�6�73�'&��V7B֖�f�#��7G&��s�	}]���"��]�m]���7G&��s��7��	]r��M-]-��+r"�������#��7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	}]�����M-]���M��=�R"-]-�����]�m]�"FF�6FVv�'��&���Ɩv�BgV��ֆV�v�B���v�v&G&�&R"G�S�&'WGF��#�Ɩ�r�C�-	}]�����M-]���M��=�R"-]-�����]�m]�"�V�v�C�#CC�"��F��s�&���"7&3�&76WG2�&��V7G2�v&G&�&R�֗'&�"ֆ��v��##c#"�vV'"v�GF��#�b"���7�6�73�'&��V7B֖�f�#��7G&��s�	}]���M����M��=�S��7G&��s��7��	]r��M-]-��+r"�������#��7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-
+M�==��R}]��������-������M-]-��������-=2"��]�m]�"FF�6FVv�'��&Ɩv�B���v�"G�S�&'WGF��#�Ɩ�r�C�-
+M�==��R}]���-�����TB���M-]-��������-=2�B-=���"��]�m]�"�V�v�C�#S""��F��s�&���"7&3�&76WG2�&��V7G2����v��6��VB��VB�##c"�vV'"v�GF��#3�""���7�6�73�'&��V7B֖�f�#��7G&��s�
+M�==��R}]���"��]�m]���7G&��s��7��
+��M-]-���+r-��M����7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	����==�����R}]���-������M-]-��������-=2�B��-����"-����"FF�6FVv�'��&Ɩv�B&F�&���"G�S�&'WGF��#�Ɩ�r�C�-	����==�����R}]���-������M-]-��������-=2�B��-����"-��������-]�m]=��-]�]�"�V�v�C�#S""��F��s�&���"7&3�&76WG2�&��V7G2�&F�&����&V7B��VB�F�vV��&���##c"�vV'"v�GF��#3�""���7�6�73�'&��V7B֖�f�#��7G&��s�	}]���M��-������M-]-�����7G&��s��7��
+��M-]-���+rM��-������7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	�==��R}]���-������M-]-��������-=2�B��-����"FF�6FVv�'��&Ɩv�B&F�&���"G�S�&'WGF��#�Ɩ�r�C�-	�==��R}]���-������M-]-��������-=2�B��-����"�]������-����"�V�v�C�#S""��F��s�&���"7&3�&76WG2�&��V7G2�&F�&����&�V�B��VB�##c"�vV'"v�GF��#3�""���7�6�73�'&��V7B֖�f�#��7G&��s�	�==��R}]���M��-������7G&��s��7��
+��M-]-���+r�==��S��7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	}]�����==������==����-������M-]-����}]����-]�R"FF�6FVv�'��&Ɩv�B���v�"G�S�&'WGF��#�Ɩ�r�C�-	}]�����==������==����-������M-]-����}]����]]}���-]�R"��]�m]�"�V�v�C�##B"��F��s�&���"7&3�&76WG2�&��V7G2����v��&�V�FVB�&V7B�w&VV���VB�##c"�vV'"v�GF��#scR"���7�6�73�'&��V7B֖�f�#��7G&��s�	}]�����==������==�����7G&��s��7��
+��M-]-���+r��]�m���7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	}]���"�������"-������M-]-������]��]-2�]������������"��]�m]�"FF�6FVv�'��&Ɩv�BgV��ֆV�v�B���v�"G�S�&'WGF��#�Ɩ�r�C�-	}]���"�������"]r��-�����TB���M-]-������]��]-2�]������������"-]-�����]�m]�"�V�v�C�#CC�"��F��s�&���"7&3�&76WG2�&��V7G2����v��gV��ֆV�v�B��VB�##cb�vV'"v�GF��#�b"���7�6�73�'&��V7B֖�f�#��7G&��s�	}]���"��]�m]���M-]-�����7G&��s��7��
+��M-]-���+r"�������#��7���7�6�73�'&��V7B�7V2#��#�9s#���#�+r�3�(+���7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	}]���-�������-=�����M-]-����B��-����"-����]�������"FF�6FVv�'��&Ɩv�B&F�&���"G�S�&'WGF��#�Ɩ�r�C�-	����==�����R}]���-������M-]-��������-=2�B��-����"-����]�����������-���"�V�v�C�#CC�"��F��s�&���"7&3�&76WG2�&��V7G2�&F�&����&6�ƗB��&&�R�##cb�vV'"v�GF��#�b"���7�6�73�'&��V7B֖�f�#��7G&��s�	}]���M��-������M-]-�����7G&��s��7��
+��M-]-���+rM��-������7���7�6�73�'&��V7B�7V2#��#�c9s����#�+rR#B(+���7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	-����R}]���]r��-������M-]-����]������������"����R"FF�6FVv�'��&Ɩv�BgV��ֆV�v�B&VG&���"G�S�&'WGF��#�Ɩ�r�C�-	-����R}]���"����R��M-]-������]��]-2��]������]�������������-}=-���mR]]M���"�V�v�C�#CC�"��F��s�&���"7&3�&76WG2�&��V7G2�&VG&�����VB�F�V6��##cB�vV'"v�GF��#�b"���7�6�73�'&��V7B֖�f�#��7G&��s�	}]���"����R��M-]-�����7G&��s��7��
+��M-]-���+r"�������#��7���7�6�73�'&��V7B�7V2#��#�s9s#S���#�+r"#"(+���7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	}]���"}����R-������M-]-���"��]�m]�"FF�6FVv�'��&Ɩv�BgV��ֆV�v�B&�6��g&�R���v�"G�S�&'WGF��#�Ɩ�r�C�-	}]���"}����R-������M-]-���"��]�m]�"�V�v�C�#S3b"��F��s�&���"7&3�&76WG2�&��V7G2����v��&�6��g&�R�ƗfVB�##cB�vV'"v�GF��#�cB"���7�6�73�'&��V7B֖�f�#��7G&��s�	}]���"��]�m]���7G&��s��7��
+��M-]-���+r"�������#��7���7�6�73�'&��V7B�7V2#��#�9s#C���#�+rRc�"(+���7����7����'WGF����'WGF��6�73�'&��V7B&��V7B��F�����F�"FF�6F����-	}]���]r���B{��-�G����ƭyۂ�"��m��-��	}]��]r��M-]-��(	B�-]R��TB���M-]-�����]-�M-���M����(	BM��]M]���
+-�}�����M���=]�"�]-RM��}����}-�M--������FWF��3��FWF��26�73�&f֗FV�#��7V��'��	��}�-�-]-�M�--����7V��'����
+=�m�-RM]M�--��"����=��-�R�-�]�-R��M]����M��(	B-����-�}�-]-�--��-�}]���-]�}�r������FWF��3��FWF��26�73�&f֗FV�#��7V��'��	-������]-R�����-c���7V��'����	M�=-�-��-]���B���s���]�mR�������]�-��]������]�-���m��-�����}]���]r��M-]-����	M��}]����M-]-���(	B�]�b-]�-���m������}}�����B�����-�����TB��]�-2������FWF��3��FWF��26�73�&f֗FV�#��7V��'��	��=�-��-���M-]-������7V��'����	�-���-}�R=����]���}]��R��=��"	M
+2���v��f��=����M��	M���]--�]�-�-R-���=�-�]���(	B���-�]==��=]-���-��������FWF��3��FWF��26�73�&f֗FV�#��7V��'��	����M���}�-���M-]-�3���7V��'����	M-��������=��-�-�M2##	"�r-]�����}]]r�}]-�2(	B"�����]�-R�]��M�R�]-�"]-�-������	�����-���%b=mR--�]�"��}]��������FWF��3��FWF��26�73�&f֗FV�#��7V��'��
+}]��-��}�-�-�M���-����������7V��'����
+���M�-�M"�-�-����������-�(	B�]-�����	M������==�������"���]��]-�������-��M���}�=�=-�=����-=(	B��-����]���������FWF��3��FWF��26�73�&f֗FV�#��7V��'��	��m����}�}-�}]�����-���}�]����7V��'����	M��-������-���M��"�-��
+=}-�}�]������m]��R�}]-���-����}-]�]��������-m�	���R}�]��"3�M�2�"�������FWF��3���F�c��6�FR6�73�&f�6�FR#�ƃ3�	�-���-��������3���
+�m�-R�}M}R(	B��M�m]���M]�M��]R]�]��R]�M�}-�����6�73�&'WGF��"�&Vc�"66��F7G2#�	}M-�-��������6�FS���F�c���F�c���6V7F�������������������������4��D5B�d��DU"����������������f��FW"6�73�&6��F7B"�C�&6��F7G2#��F�b6�73�&6��F��W"#��F�b6�73�&6��F7B�6&B#��F�c��6�73�&W�V'&�r#�	-���]�"�}��]-�}M]����ƃ"6�73�&F�7��#�
+]�-�-R}]������-��=�����R��2��=��]#����#��6�73�&�VB#�	�-�-�-R}�]����m]����(	B}�-]�-����-��}=�-�-�]��������6�73�&'WGF��"�&Vc�"7V�FR�f�&�#�	���=}�-�} ��7frf����&���R"f�Wv&���####��F�C�$�2�4�F�bb�bb"7G&��S�&7W'&V�D6���""7G&��R�v�GF��#�R#���F����7fs������F�c��F�c��f�&�6�73�&6��F7B�f�&���ֆ�FR�6��FV�B"�C�&6��F7B�f�&�#��6�73�&6ƖV�B�F���2���FR#�	�������}=�-�M���R}�-�����&Vc�'&�f7��F��"&V��&���V�W""F&vWC�%�&��#�����-����-��M���S����
+�=��R����-��2�R-]=]-�M����]�������ƃ3�	�=M�-��M]����3��F�b6�73�&f�V�B#���&V�f�#�'V�6����R#�	������&V��Ɩ�WB�C�'V�6����R"�6V���FW#�-	���-���-��"&WV�&VC�""G�S�'FW�B"����F�c��F�b6�73�&f�V�B#���&V�f�#�'V�6�����R#�
+-]�]M������]]�Mm]���&V��Ɩ�WBWF�6���WFS�'FV�"�C�'V�6�����R"��WF��FS�'FW�B"�6V���FW#�-
+-]�]M��������������]]�Mm]"&WV�&VC�""G�S�'FW�B"����F�c��F�b6�73�&f�V�B#���&V�f�#�'V�6��6�G�#�	=��C���&V��Ɩ�WB�C�'V�6��6�G�"�6V���FW#�-	�=����
+��"�	�]-]=2���M==��=��B"&WV�&VC�""G�S�'FW�B"����F�c��F�b6�73�&f�V�B#���&V�f�#�'V�6���W76vR#�	��m]�������&V��Ɩ�WB�C�'V�6���W76vR"�6V���FW#�-	����]�}]����9r�����M-]-���"G�S�'FW�B"����F�c��'WGF��6�73�&'WGF��"G�S�'7V&֗B#�	�-�-�-�}�-�3��'WGF�����f�&����F�c���F�c��F�b6�73�&6��F7B��WF#��F�c��7��	��}-���-R����7����&Vc�'FVâ�s�3C#��S#�#�	-����+r�r��3B�#�ӃR�#������&Vc�'FVâ�s�#c�css��#�	-����+r�r��#b��cr�s��������F�c��F�c��7��	�M���-�}�r�������7����&Vc�&�GG3������'R�R�c�Ć�DC4��&%����e3F�3T�6�C4&WEwTd�U#�$������4����d�"&V��&���V�W""F&vWC�%�&��#�	-����+r�������F�c��F�c��7��	��R���-�]��R�	-�-���7����&Vc�&�GG3���wwr�f�F��'R��W&�����V&V������FW&W"��W&����5��G7fWF����������sc�s#Csc"&V��&���V�W""F&vWC�%�&��#�	}]����TB+r]����=��"�-}�S�����F�c��F�c��7��	=]�=M��-�]}M��7����&Vc�"6f#�	�=���+r	==�+r	��-�R	M]-�-����+r
+��"�	�]-]=3�����F�c���F�c���F�c��F�b6�73�&f��FW"#��F�b6�73�&6��F��W"#��7��*��7��C�'�V"#���7��	}]���&��	}]����M-]-����}�r"
+��"�	�]-]==R���7���7����&Vc�'&�f7��F��#�	����-����-��M���S���+r��&Vc�&�GG3������'R�R�c�Ć�DC4��&%����e3F�3T�6�C4&WEwTd�U#�$������4����d�"&V��&���V�W""F&vWC�%�&��#�	-����+r�������7����F�c���F�c���f��FW#��F�b&���&V��-	����-��]�-"&����F��'G'VR"6�73�&Ɩv�F&��"�C�&Ɩv�F&��"&��S�&F���r#��'WGF��&���&V��-	}��-�����-"6�73�&Ɩv�F&���6��6R"G�S�&'WGF��#�9s��'WGF���Ɩ�r�C�""���7�6�73�&Ɩv�F&���6F���#���7����F�c��F�b6�73�&7F����&"#��6�73�&'WGF��'WGF����&"�6��"�&Vc�'FVâ�s�3C#��S#�#�	��}-���-�����6�73�&'WGF��'WGF����&"�6�2"�&Vc�"7V�FR�f�&�#�
+}�--�-����-���7frf����&���R"f�Wv&���####��F�C�$�2�4�F�bb�bb"7G&��S�&7W'&V�D6���""7G&��R�v�GF��#�R#���F����7fs������F�c��67&�BFVfW#�""7&3�&�2�7WƖW"�&�6��r�3�c�g&�R�&�6R�##c#B�c#���67&�C��67&�BFVfW#�""7&3�&�2�6��R�V�G2�3�c�FVƗfW'��B�3#���67&�C��67&�BFVfW#�""7&3�&�2�֗'&�"��F���2�3�c�7WƖW"�##c�#���67&�C��67&�BFVfW#�""7&3�&�2��&FW"�&�6��r�3�c�##c#"�6�R��&�W#���67&�C��67&�BFVfW#�""7&3�&�2�FVƗfW'����6��3�c�&��V��##cB#���67&�C��67&�BFVfW#�""7&3�&�2�FVƗfW'��&�WFR�3�c�&�6��r�##cr�#���67&�C��67&�BFVfW#�""7&3�&�2�FVƗfW'����3�c�##cb�"#���67&�C��67&�BFVfW#�""7&3�&�2�6''��3�c֖�7F��VB�FVƗfW'��##c2#���67&�C��67&�BFVfW#�""7&3�&�2�7WƖW"�6���6R�3�c�##c#�f��#���67&�C��67&�BFVfW#�""7&3�&�2�����3�c�##c#"�6�R��&�W#���67&�C��67&�BFVfW#�""7&3�&�2�7GVF���3�c��FW&���&Wf�Wr�##c"#���67&�C��67&�BFVfW#�""7&3�&�2�V�FR�FWF��2�3�c�6ƖV�B�6���##c#B�c#���67&�C��67&�BFVfW#�""7&3�&�2��&FW"�3�c�7WƖW"�##c�#���67&�C��67&�BFVfW#�""7&3�&�2�6��f�'B�3�c֖�7F��VB�FVƗfW'��##c2���F���"#���67&�C��67&�BFVfW#�""7&3�&�2�6���6�7V�F����3�c�6ƖV�B�6���##c#B�c#���67&�C��67&�BFVfW"7&3�&�2��v�W"�F�66�V�B�3�c�6ƖV�B�6���##c#B�c#���67&�C��67&�BFVfW#�""7&3�&�2��W�&�&B�3�cֶW�&�&B�&W6��R�##c#�#���67&�C��67&�BFVfW#�""7&3�&�2�6ƖV�B�F���2�3�c�6��F7B�##c2#���67&�C��67&�BFVfW#�%G'VR"7&3�&�2���F����6�FR�3�c�##cR�"#���67&�C��67&�BFVfW#�%G'VR"7&3�&�2���F����66V�R�3�c�##cR�#���67&�C��67&�BFVfW"7&3�&�2����&�B�6��F7B�3�c�##cR�#���67&�C��67&�BFVfW"7&3�&�2�6��w&����3�c�##cb�"#���67&�C��7G��S��V�6�&'�F�7������WФ�VF�����v�GF���#����V�6�&'�F�7���w&�C�w&�B�FV��FR�6��V��3��fg"g"g#�v�����6�F���f��VC��VgC��&�v�C��&�GF�ӣ��֖�FW����FF��s��'�6�2���V�b�6fR�&V֖�6WB�&�GF�Ғ��&6�w&�V�C�&v&�#b�#B�#��B��&6�G&��f��FW#�&�W"����&���6�F�s��g�#G�&v&�����#R�Т�V�6�&"�F�7���f�W����'F�C�Ɩv�֗FV�3�6V�FW#��W7F�g��6��FV�C�6V�FW#�֖�ֆV�v�C�Cg��&�&FW"�&F�W3�'��f��C�cW�7�7FV��V��FW�B�FV6�&F������R���'F�C�6���#�6ffb���'F�C�&6�w&�V�C�3C�C#6���'F�C�&�&FW#����'F�C��6�G�����'F�C�G&�6f�&Ӧ���R���'F�GТ�V�6�&"�����&6�w&�V�C�63��sb���'F�C�6���#�3##"���'F�G�&�G��FF��r�&�GF�ӣsg�����7G��Sࠣ��b6�73�'V�6�&""&���&V��-	�-�RM]�--��#��6�73�'����"�&Vc�"66�7V�F�"#�
+}�--�m]�3�����&Vc�'FVâ�s�3C#��S#�#�	��}-���-������&Vc�&�GG3������'R�R�c�Ć�DC4��&%����e3F�3T�6�C4&WEwTd�U#�$������4����d�"F&vWC�%�&��"&V��&���V�W"#���������c��67&�BFVfW"7&3�&�2��Ɨ6��3�c�#���67&�C��67&�C��	��}������-�M]��m��-]R����=��-��-�	}==m]-�-�����"����m]�����ֶƲ��	M�-��]#�-]-�-�R����������2�=����-��-�2���}���
+	�		��"B��##b��}�=��2��m]��2���gV�7F��ₗ��wW6R7G&�7Bs��gV�7F���7F'B����f"��v��F�r�֗'&�$6�4�F���2��v��F�r�֗'&�%7WƖW%&�6��r�f�V�C�F�7V�V�B�vWDV�V�V�D'��B�v֗'&�"�6�B�f�V�Br����b������f�V�G��f�V�B�FF6WB��v�W%&VG��&WGW&�f�V�B�FF6WB��v�W%&VG��ss��f"C�gV�7F��↖B��&WGW&�F�7V�V�B�vWDV�V�V�D'��B��B��Ӱ�f"�V��gV�7F���b��&WGW&��V�&W"�7G&��r�g��rr��&W�6R�r�r�r�r���Ӱ�f"���W��gV�7F���◷&WGW&��F��&�V�B���F���6�U7G&��r�w'R�%Rr��r(+�s�Ӱ�f"c#�gV�7F��⇂��&WGW&���F�f��VB�"��&W�6R�r�r�r�r��Ӱ�f"�7C׷��V���F��3��V���f6WC��6�C�Ӱ�f"6��t6�7C�f�6S�G'��6��t6�7C���6�7F�&vR�vWD�FV҂v�5�6��t6�7Br����ss��6F6��R��Р����������������f"w&�C�f�V�B�VW'�6V�V7F�"�r��F���2r���f"�#�F�7V�V�B�7&VFTV�V�V�B�v�&V�r���"���W$�D���sƖ�WBG�S�'&F��"��S�&֗'&�"�6�B"f�VS�'7G&�W2#��7��
+-]-�-�R�������7��s��w&�B��6W'D&Vf�&R��"�w&�B�6���G&V�����V���f"&���F�7V�V�B�7&VFTV�V�V�B�vF�br��&���C�v�v�W"�7G&�R�&��s��&�����W$�D���s�6�73�&�v�W"ֆ��B#�
+-]-���]���������mR}]��������R}]�������������"���-��-�-��-�-�����]�-}�]�-]-�"�-�}�-]�������r��s��&V�f�#�&�v�W"�7G&�R�r#�
+��������������&V��Ɩ�WB6�73�&֗'&�"��F����6V�V7B"�C�&�v�W"�7G&�R�r"G�S�'FW�B"��WF��FS�&FV6���"f�VS�#2#�r��s��&V�f�#�&�v�W"�6�FR�&W6WB#�	=MR--�-���������&V���6V�V7B6�73�&֗'&�"��F����6V�V7B"�C�&�v�W"�6�FR�&W6WB#���F���f�VS�'#���-]�2�]��]-3��]-��-�-]]2���}3���F������F���f�VS�&�"#�M-R�������]-��-���F������6V�V7C�r��s�F�b6�73�&�v�W"�6�FW2"��FFV����&V��Ɩ�WBG�S�&6�V6�&��"�C�&�v�W"�6�FR��"6�V6�VC��]-���&V����&V��Ɩ�WBG�S�&6�V6�&��"�C�&�v�W"�6�FR�""6�V6�VC��-���&V����&V��Ɩ�WBG�S�&6�V6�&��"�C�&�v�W"�6�FR�B"6�V6�VC�-]]3���&V����&V��Ɩ�WBG�S�&6�V6�&��"�C�&�v�W"�6�FR�""6�V6�VC���}3���&V����F�c�r��s��&V�f�#�&�v�W"�7G&�R�&���#�	����}�-]"��--������&V���6V�V7B6�73�&֗'&�"��F����6V�V7B"�C�&�v�W"�7G&�R�&���#���F���f�VS�&֗'&�"#�}-}]����M��mR�}�����F������F���f�VS�'7G&�2#�-�����}��������M]�]-�R����F������6V�V7C�r��s�6�73�&�v�W"ֆ��B"�C�&�v�W"�7G&�Rֆ��B#����s��f"FWF��3�B�v֗'&�"�6�B�FWF��2r��FWF��2�gFW"�&�����f"W�G&�F�7V�V�B�7&VFTV�V�V�B�vF�br��W�G&�6�74��S�v�v�W"�GFW&����ǒs��W�G&���W$�D���s��&V�f�#�&�v�W"�B�r#�
+�����=�������&V��Ɩ�WB6�73�&֗'&�"��F����6V�V7B"�C�&�v�W"�B�r"G�S�'FW�B"��WF��FS�&FV6���"�6V���FW#�-����]�##���&V�f�#�&�v�W"�Bւ#�	-��-�=�������&V��Ɩ�WB6�73�&֗'&�"��F����6V�V7B"�C�&�v�W"�Bւ"G�S�'FW�B"��WF��FS�&FV6���"�6V���FW#�-����]�3#���&V�f�#�&�v�W"�6�B���B#�	�����=�����=�����&V���6V�V7B6�73�&֗'&�"��F����6V�V7B"�C�&�v�W"�6�B���B#���F���f�VS�##��]"��=����--��-�-�����F������F���f�VS�##�m-]#�}���-��]������}������F������F���f�VS�#"#�"m-]-���F������F���f�VS�#2#�2m-]-���F������6V�V7C�r��s��&V�f�#�&�v�W"�6�B�6�WF6�#�
+���r�=�����&V���6V�V7B6�73�&֗'&�"��F����6V�V7B"�C�&�v�W"�6�B�6�WF6�#���F���f�VS�##�]-�=�-�-����]""-]�-�S���F������F���f�VS�##��=m��-��-����}���F������6V�V7C�s��FWF��2�V�D6���B�W�G&���f"wV�FS�F�7V�V�B�7&VFTV�V�V�B�vF�br��wV�FR�C�v�v�W"�6�B�wV�FRs�wV�FR�6�74��S�v�v�W"�wV�FRs��wV�FR���W$�D���s�#�	��M�}��M�#C�(	B	]��
+-]�����"#C�(	B
+��
+-]����
+m]����mR=�}��M��
+�����#��V��r��s�Ɠ��#�	]r�]��-=���#�(	B}]���=�M��R���}]=��RM]�]����Ɠ�r��s�Ɠ��#�
+�������-��-���#�(	B-}]���-��-�-��-�-������-�-�R-]����
+}�-]-��-�����M�}]����(+�}�+"���Ɠ�r��s�Ɠ��#�	�]��-=�����=�����#�(	B�=������=�-������M����-]��R�	�=m�������-��-�=����(+�}�+"�=���
+��m����=����SR������m����R�	�����=�S(+����Ɠ�r��s�Ɠ��#�	�����=����#�(	B�(+�}�+"��mM��m-]"��#�
+���s��#��]��=�-�-�=���]-�]"(	B(+����Ɠ�r��s�Ɠ��#�
+-]-�-�R�������#�(	B�]-��-�-]]2�������}2�	�-�]-��=m��R-����=��}������Ɠ���V��s��FWF��2�&Vf�&R�wV�FR����gV�7F���6�D��r���f"V��F�7V�V�B�VW'�6V�V7F�"�v��WE���S�&֗'&�"�6�B%Ӧ6�V6�VBr��&WGW&�V��V��f�VS�v���Rs�ТgV�7F���6�FW2���&WGW&��âB�v�v�W"�6�FR��r��6�V6�VB�#�B�v�v�W"�6�FR�"r��6�V6�VB�C�B�v�v�W"�6�FR�Br��6�V6�VB�#�B�v�v�W"�6�FR�"r��6�V6�VGӷТgV�7F���6�FT��W2�6B��f"�յӶ�b�6B���W6��}�]-r���b�6B�"���W6��}�-r���b�6B�B���W6��}-]]2r���b�6B�"���W6��}��}2r��&WGW&������r�r��ТgV�7F���7��4&V����f"V��B�v֗'&�"�6�B�&Vr���b�V&WGW&�f"3�6�D��r���c�rs���b�3���v�GFRr��f"s��V҂B�wv�GF�r��f�VR�ƃ��V҂B�v�V�v�Br��f�VR�ƃ#�B�v�V�v�C"r���b��"bf�"��fg6WE&V�B���V�����V҆�"�f�VR�����b�s�bf���c҇r���SB��F�f��VB�"��ТV�6R�b�3���wGFW&�r��f"s��V҂B�v�v�W"�B�rr��f�VR�����V҂B�v�v�W"�Bւr��f�VR���b�s�bg���c҇r���SB��F�f��VB�"��ТV��f�VS�b�&W�6R�r�r�r�r���ТgV�7F����&����f�V�B�FF6WB��v�W%6�C�6�D��r���Р������}"������gV�7F���7G&�T�v���B���f"6C���6�FW7�Ƿ��v6���V҆��7G&�Ur��s�B�r�ă�B���C�v6�����b��6B����6B�'��6B�G��6B�"��F�&�rW'&�"�}	-�]�-R����R-���--�-������r����b��V�&W"�4f��FR�v6җ��v6����F�&�rW'&�"�}
+=�m�-R����2-]-�-�������"�r����b�v6��3�F�&�rW'&�"�}
+����-]-�-��������R����R3�r���f"c҇6B�������6B�#���Ƈ�҇6B�C�����6B�#����f�Ԃ҇6B�C�C��҇6B�#�C�����b�bbgf����F�&�rW'&�"�}	�������R}]��r���&WGW&�b�B�f¶���B�s��Тf"����W������W�������W�gV�7F���6�R��FW&���v�GF�ƆV�v�B�VFvRƆV�v�C"��F���2���f"�����W�ǒ�F��2�&wV�V�G2����b��F���2bbv�6���Rr���F���2���7B����7B�F��3׷6�S�6�R�s��V�&W"�v�GF��ƃ��V�&W"��V�v�B����F�V&�R��FW7B�6�R���V�&W"��V�v�C'�����ӷТ&WGW&���Ӱ�f"&VC���&VB�&W7F�&S���&W7F�&R�6�D6�7C���6�D6�7B�6�D�&V����6�D�&V��f6WD6�7C���f6WD6�7C����&VC�gV�7F��ₗ�7��4&V���f"��&VB�����7G&�Us�B�v�v�W"�7G&�R�rr��f�VS���6�FW3�6�FW2�����7G&�T&����B�v�v�W"�7G&�R�&���r��f�VS���6�E��C�B�v�v�W"�6�B���Br��f�VS���6�E6�WF6��B�v�v�W"�6�B�6�WF6�r��f�VS���ss�&WGW&��Ӱ���&W7F�&S�gV�7F��������Ƿӷ&W7F�&R�򓰢�b���6�C���w7G&�W2r��f"#�f�V�B�VW'�6V�V7F�"�v��WE�f�VS�'7G&�W2%�r���b�"�"�6�V6�VC�G'VS�ТB�v�v�W"�7G&�R�rr��f�VS���7G&�Uw��s2s�f"6C���6�FW7�ǶçG'VR�#�G'VR�C�G'VR�#�G'VWӲB�v�v�W"�6�FR��r��6�V6�VC�6B�òB�v�v�W"�6�FR�"r��6�V6�VC�6B�#�B�v�v�W"�6�FR�Br��6�V6�VC�6B�C�B�v�v�W"�6�FR�"r��6�V6�VC�6B�#�B�v�v�W"�6�FR�&W6WBr��f�VS҇6B�Bbg6B�"��ws�v�"s�B�v�v�W"�7G&�R�&���r��f�VS���7G&�T&�����v֗'&�"s��B�v�v�W"�6�B���Br��f�VS�7G&��r���6�E��G��sr��B�v�v�W"�6�B�6�WF6�r��f�VS���6�E6�WF6��ss�ss��&����Ӱ���f6WD6�7C�gV�7F�������f"c�f6WD6�7B������7B�f6WC�c�&WGW&�c�Ӱ���6�D6�7C�gV�7F��������f"c���b���6�C���w7G&�W2r��f"�v��7G&�T�v����7B�F��7�Ƿs�ƃ�ғ��b��v���&V�Rӂ�F�&�rW'&�"�}	������R���]��-��}]��Rr��c��F������7WƖW#���v'6V��s�#S�S��7G&�T&������w7G&�2s��v��&V����7WƖW#���v'6V��s�#S�����ТV�6W�c�6�D6�7B������b���6�C���wGFW&�r��f"��C��V�&W"���6�E��G�����b����"�5���FW��b���B���F�&�rW'&�"�}	-�]�-R����2�=��r��b���V҆��6�D&V����7WƖW#���v'6V��s�#������B����6�E6�WF6���7WƖW#���v'6V��s�S������Т�7B�6�C�c�&WGW&�c��Ӱ���6�D�&V��gV�7F���򗰢�b��bf��6�C���w7G&�W2r�&WGW&�}
+-]-�-�R�����+rr�6�FT��W2���6�FW7�ǷҒ�r+r����r�7G&��r���7G&�Ur��&W�6R�r�r�r�r��r�s��f"3�6�D�&V򓶖b�2bf��6�C���wGFW&�r��f"��V�&W"���6�E��G����2�҇�r+r����"r�������rm-]"s�rm-]-r��rr�����6�E6�WF6��r+r�-��-����}s�rr��Т&WGW&�3��Ӱ���	��M���M���]�-��M"��-]�-�����=MR-��"-]-�-�R������v��F�r�֗'&�%&�f��T�V�wF��gV�7F����V��B����b�6�D��r����w7G&�W2r�&WGW&��V�f"6C�6�FW2��ă�B�6�S���v6�&6�Rs�B�s�B悲��F�V&�R��FW7B�B�6�R��B�#����&WGW&���6B�������6B�#����������6B�C�����6B�#�����B�r���Ӱ����������-�M]��m������f"�V��F�7V�V�B�7&VFTV�V�V�B�vF�br���V��C�v�v�W"��V�s���V����W$�D���sƃ3�
+-�����M���]�����3���&V�6�73�&�F�vv�R#��7��	���}-�}�=��2��m]��3��7��Ɩ�WBG�S�&6�V6�&��"�C�&�v�W"�6��r�6�7B#����&V���F�b�C�&�v�W"�&�w2#���F�c��'WGF��G�S�&'WGF��"�C�&�v�W"�WFFR"6�73�&�v�W"�'F�#�	���-�-�����m]��S��'WGF����6�73�&�v�W"ֆ��B"�C�&�v�W"�WFFR���FR#�����6�73�&�v�W"ֆ��B#���&Vc�"�ֶƲ�6�76�2�F��#�	�-��-��]m�������=��-�������s��f"&W3�B�v6�2�&W7V�Br���&W2bg&W2�&V�D��FS�&W3�f�V�B�6��6W7B�vf�&�r���f�V�B��&Vf�&R��V��B�v�v�W"�6��r�6�7Br��6�V6�VC�6��t6�7C��B�v�v�W"�6��r�6�7Br��FDWfV�DƗ7FV�W"�v6��vRr�gV�7F��ₗ�6��t6�7C�F��2�6�V6�VC�G'����6�7F�&vR�6WD�FV҂v�5�6��t6�7Br�6��t6�7C�ss�sr���6F6��R���&V�FW$�v�W"���7G&�T���B���ғ���	���-�]��S�����m]��R�-��-]-��r�]�����������������}�-]"-]m=�-]����]]}�=�]"�������gV�7F��ₗ��f"'F��B�v�v�W"�WFFRr����FS�B�v�v�W"�WFFR���FRr��7s��f�vF�"�6W'f�6Uv�&�W#��f"7F���V�÷G'��7F����6�7F�&vR�vWD�FV҂v�5�WFFVBr���6F6��R��Т��FR�FW�D6��FV�C�7F��}	���]M�]R���-�]��S�r�7F��r�s�rs���b�7r��'F��FDWfV�DƗ7FV�W"�v6Ɩ6�r�gV�7F��ₗ���6F����&V��B���ғ�&WGW&�Т7r�FDWfV�DƗ7FV�W"�v�W76vRr�gV�7F���R����b�R�FF��R�FF�G�R��w&Vg&W6�VBr�&WGW&㰢�b�R�FF���bbR�FF�f��G'����6�7F�&vR�6WD�FV҂v�5�WFFVBr��WrFFR���F���6�U7G&��r�w'R�%RrǶF��s"�F�v�Br����F��s"�F�v�BrƆ�W#�s"�F�v�Br�֖�WFS�s"�F�v�BwҒ���6F6��������6F����&V��B���ТV�6W�'F��F�6&�VC�f�6S���FR�FW�D6��FV�C�R�FF����}	���-�����R-��]"-�}��-��M��r�R�FF�f�²rM���"�	����m]��R�-]"��]���������������=�-R]�r��}mR�s�}	�]"-�}��-���	����m]��R�-]"��]���������������=�-R��}mR�s�Тғ��'F��FDWfV�DƗ7FV�W"�v6Ɩ6�r�gV�7F��ₗ��'F��F�6&�VC�G'VS���FR�FW�D6��FV�C�}	���-���(
+bs��7r�&VG��F�V�gV�7F���&Vr���b�&Vr�WFFR�&Vr�WFFR���6F6��gV�7F��ₗ�ғ�f"s�&Vr�7F�fW��7r�6��G&���W#��b�r�r��7D�W76vR��G�S�w&Vg&W6�wғ�V�6R��6F����&V��B���Ґ��6F6��gV�7F��ₗ�'F��F�6&�VC�f�6S���FR�FW�D6��FV�C�}	�R=M������-�-��s�ғ��6WEF��V�WB�gV�7F��ₗ��b�'F��F�6&�VB��'F��F�6&�VC�f�6S���FR�FW�D6��FV�C�}
+�"�R�--]-���	����m]��R�-]"��]���������������=�-R��}mR�s����C���ғ��Ғ����f"7W'&V�C��V�ð�gV�7F����&�r��"�2��&WGW&�s�F�b6�73�&�&�rr��3�rr�3�rr��r#��7��r��s��7���7��r�"�s��7����F�c�s�ТgV�7F���&V�FW$�v�W"����f"&���B�v�v�W"�&�w2r���b�6��t6�7G��7W'&V�G��7W'&V�B�֗'&�'���7B����7B��6�7C���V��&�����W$�D���6��t6�7C�s�6�73�&�v�W"ֆ��B#�	�m��-R*�
+}�--�-����-�+�����s�rs�&WGW&�Тf"��7W'&V�B�֗'&�"�ֳ���&�W���Ɩv�B���6�R��'W���7B��6�7B��7B�f6WB��7B�6�B�G&�����7W'&V�B�&�w7�ŵҒ�f�$V6��gV�7F���"���b�"�W����wW&6�6R�G&�r�G&��"�6�W���ғ��f"3��&�r�}	}�=������-��������
+	�		��r����W���7B��6�7B�����b��7B�f6WB�2���&�r�}	}�=��Mm]-r����W���7B�f6WB�����b��7B�6�B�2���&�r�}	}�=���]��-=�r����W���7B�6�B����2���&�r�}	}�=��-]=�r����W��'W���wF�F�r���&�r�}	�m]�������-�����-�29rr��ֲ���F�f��VB���rRr����W��'W��ֲ��w7V"r����b�G&��2���&�r�}	��]}M�}����-���r����W��G&���w7V"r���f"&V#��&V%&�f��R��V�����6�R���v�GF����V�v�B���V�v�C"����V�G3��&V$��V�G2���6�R���v�GF����V�v�B���V�v�C"���2���&�r�}	��}-]����R=��]��R+rr�&V"��WG&W2�F�f��VB�"��r�r����W��&V"�6�7B��w7V"r���2���&�r�}	�]��]���+rr���V�G2�6�V�B�r�"�r����W����V�G2�6�7B��w7V"r���2���&�r�}	��]}M�}==�����r����W��S��w7V"r����b���f6Tg&�Rbf��f6Tg&�R��v���Rr���f"g&�S��f6Tg&�R���6�R���v�GF����V�v�B���V�v�C"���f6Tg&�R���2���&�r�}
+����]�-2+rr�g&�R��WG&W2�F�f��VB�"��r�r����W��g&�R�6�7B��w7V"r���2���&�r�}	}�=����M���+r�������"�r�r�g&�R�7F�6��&'2�r�"�r�w7V"r���Т&�����W$�D���3��Тf"&��#�v��F�r���W'6���6�7V�F��㰢v��F�r���W'6���6�7V�F����gV�7F���FF��7W'&V�C�FF��b�&��"�&��"�FF��&V�FW$�v�W"���7G&�T���B���G&u7G&�W2���Ӱ��gV�7F���7G&�T���B����f"V��B�v�v�W"�7G&�Rֆ��Br���b�6�D��r����w7G&�W2r��V��FW�D6��FV�C�rs�&WGW&�Тf"����&VB���C�rs��G'���b��7B�F��2bf�7B�bf�7B��&V��f"�v��7G&�T�v����7B�F��2���C�}	������r�c"��v⒲r�+"�	-}]���r�c"��7B��&V��r�+"�s���b�6��t6�7B�B��}	}�=��2
+	�		���(+���+"������=�S(+ғ�}�������r����W���F�����S��v�����r�}-}]���r����W���F�����S��7B��&V�����r�	"}�}R(IbsS�
+	�		�}�-�}-}]����s���6F6��R��Тf"Ɩv�C�F�7V�V�B�VW'�6V�V7F�"�v��WE���S�&Ɩv�B%Ӧ6�V6�VBr��&�c�F�7V�V�B�VW'�6V�V7F�"�v��WE���S�&�F���%շf�VS�&�VB�&�f��R%�r����b��Ɩv�BbfƖv�B�f�VR��v��r��&�bbb&�b�6�V6�VB��B��}
+}-�������-]-�����-���}�-R��M-]-�2�*�
+-]-�M��M���]�-"��M��\+��s��V��FW�D6��FV�C�C��Р�������������-���R}]��������f"7fs�B�v֗'&�%7frr��G&v��s�f�6S��f"7FvS�7frbb�7fr�6��6W7B�r�7FvRr���7fr�&V�DV�V�V�B���f"&#�F�7V�V�B�7&VFTV�V�V�B�vF�br��&"�C�v�v�W"�6�B�&"s�&"�6�74��S�v�v�W"�&"s��f"c�7frbg7fr�6��6W7B�r�6�2�&Wf�Wrr���b�b�b��6W'D&Vf�&R�&"�b�f�'7D6���B���gV�7F���WFFT&"����f"��6�D��r���C���b�����v���Rr�C�}	�]��-=��]#�}]���=�M��Rs��V�6R�b�����v�GFRr��f"�B�v֗'&�"�6�B�&Vr��f�VS�C�}
+�������-��-��-�����M�}]��r���r(	Br��r�+"s�rr��ТV�6R�b�����wGFW&�r��f"s�B�v�v�W"�B�rr��f�VR���B�v�v�W"�Bւr��f�VS�C�rbg��}	�]��-=�����=����r�r�r9rr���r�s�}	�]��-=�����=����--]M�-R����2�-��-2��mRs�ТV�6RC�}
+-]-�-�R������r�6�FT��W2�6�FW2������b�&"�FW�D6��FV�B��B�&"�FW�D6��FV�C�C��ТgV�7F���G&u7G&�W2����WFFT&"�����b�7fw��G&v��r�&WGW&�G&v��s�G'VS��G'���f"��C�7fr�VW'�6V�V7F�"�r6�v�W"�7G&�W2r���b���B���B�&V��fR����f"��FS�6�D��r�����b����FS���w7G&�W2w����FS���v�GFRw����FS���wGFW&�r�bf�7B�F��2���f"&�F�W3�7fr�VW'�6V�V7F�$�u�7G&��S�"3svsB%�r�ǃ�S�Ǔ�S�ǃ��S�Ǔ��S���&�F�W2�f�$V6��gV�7F���"��f"&#�"�vWD$&��������F��֖⇃�&"炓����F��֖⇓�&"璓����F�������&"炶&"�v�GF������F�������&"璶&"�V�v�B��ғ��f"Gs׃׃�F�דד���b�&�F�W2��V�wF�bfGs�bfF�����f"����&VB��Ƴ�Gr��7B�F��2�r�s�rr�Ɩv�D��҆F�7V�V�B�VW'�6V�V7F�"�v��WE���S�&Ɩv�B%Ӧ6�V6�VBr��ǷҒ�f�VS���v��r�6�#҆F�7V�V�B�VW'�6V�V7F�"�v��WE���S�&6�"%Ӧ6�V6�VBr��ǷҒ�f�VS��f"6���Ɩv�D���v&Ӣr6ffS&br��WWG&âr6ffcfSbr�6��C�r6F6V6fbwն6�%���r6ffS&br��r6VVV6Sbs��f"&V7C�gV�7F���'��'��'r�&��f����W�G&��&WGW&�s�&V7B��"r�'��F�f��VB�"��r"��"r�'��F�f��VB�"��r"v�GF��"r��F������'r��F�f��VB�"��r"�V�v�C�"r��F������&���F�f��VB�"��r"f����"r�f��²r"r��W�G&��rr��r��s�Ӱ��b���FS���w7G&�W2r���f"7s��V҆��7G&�Ur��C��F������7r����Ɩ�3��F��֖�3����F��֖�Gr�F����6C���6�FW7�ǷӰ��b�7s�����b�6B�r��&V7B�����2Ǔ���2�B�F��"���2�6����b�6B�"�r��&V7B��֖�2�BǓ���2�B�F��"���2�6����b�6B�B�r��&V7B�����2Ǔ���2�Gr�"���2�B�6����b�6B�"�r��&V7B�����2Ǔ֖�2�B�Gr�"���2�B�6���Т�V�6R�b���FS���v�GFRr���s�&V7B��Ǔ�Gr�F��w&v&�#SR�#SR�#SR��c"�r�r7G&��S�"63��sb"7G&��R�v�GF��#�R"7G&��R�F6�'&��#bB"r��s�FW�B��"r����Gr�"��F�f��VB�"��r"��"r����F��"��F�f��VB�"��r"f����"3FC3b"f��B�6��S�"r��Gr��r��F�f��VB�"��r"FW�B��6��#�&֖FF�R"f��B�f֖Ǔ�'6�2�6W&�b#��-�-�S��FW�C�s���V�6W��f"s��V҂B�v�v�W"�B�rr��f�VR�����V҂B�v�v�W"�Bւr��f�VR����b�s�bg����f"'s��F��֖�Gr�r�����&���F��֖�F��������s�&V7B����Gr�'r��"Ǔ��F��&���"�'r�&��w&v&�#�c�����CR�r�r7G&��S�"63��sb"7G&��R�v�GF��#�R"7G&��R�F6�'&��#B2"r��ТV�6Rs�s�FW�B��"r����Gr�"��F�f��VB�"��r"��"r����F��"��F�f��VB�"��r"f����"6cSfC""f��B�6��S�"r��Gr��b��F�f��VB�"��r"FW�B��6��#�&֖FF�R"f��B�f֖Ǔ�'6�2�6W&�b#�--]M�-R}�]�=����FW�C�s��Т�b�r�7fr��6W'DF�6V�D�D�v&Vf�&VV�Br�s�r�C�&�v�W"�7G&�W2"6Ɨ�F��'W&7&V�֗'&�$6Ɨ�"r����FS���w7G&�W2rbfƖv�D���r7G��S�&f��FW#�G&��6�F�r��W�r�6�²r�"s�rr��s�r�r�s��s�r���ТТ�6F6��R��ТG&v��s�f�6S��Т�b�7frbgv��F�r��WFF����'6W'fW"��Wr�WFF����'6W'fW"�gV�7F��ₗ��b�G&v��rbb7fr�VW'�6V�V7F�"�r6�v�W"�7G&�W2r��6WEF��V�WB�G&u7G&�W2���Ғ��'6W'fR�7frǶ6���DƗ7C�G'VWғ���gV�7F���&V6�2����&�����b�v��F�r�6�7V�FT֗'&�$���6R�v��F�r�6�7V�FT֗'&�$���6R���7G&�T���B���G&u7G&�W2���Тf�V�B�FDWfV�DƗ7FV�W"�v6��vRr�gV�7F���R���&�����b�R�F&vWBbfR�F&vWB���S���v֗'&�"�6�Brbf&"�&V�D��FR�&"�67&��Ė�F�f�Wr��&V�f��#�w6���F�r�&��6��w7F'Bwғ�6WEF��V�WB�gV�7F��ₗ�7G&�T���B���G&u7G&�W2�������ғ��B�v�v�W"�7G&�R�rr��FDWfV�DƗ7FV�W"�v��WBr�&V6�2���B�v�v�W"�6�FR�&W6WBr��FDWfV�DƗ7FV�W"�v6��vRr�gV�7F��ₗ�f"���F��2�f�VS���ws�B�v�v�W"�6�FR��r��6�V6�VC�G'VS�B�v�v�W"�6�FR�"r��6�V6�VC�G'VS�B�v�v�W"�6�FR�Br��6�V6�VC��òB�v�v�W"�6�FR�"r��6�V6�VC��÷&V6�2���ғ���v�v�W"�6�FR��r�v�v�W"�6�FR�"r�v�v�W"�6�FR�Br�v�v�W"�6�FR�"u��f�$V6��gV�7F��↖B��B��B��FDWfV�DƗ7FV�W"�v6��vRr�&V6�2��ғ��B�v�v�W"�B�rr��FDWfV�DƗ7FV�W"�v��WBr�&V6�2��B�v�v�W"�Bւr��FDWfV�DƗ7FV�W"�v��WBr�&V6�2���F�7V�V�B�FDWfV�DƗ7FV�W"�v6��vRr�gV�7F���R���b�R�F&vWBbb�R�F&vWB���S���vƖv�Bw��R�F&vWB���S���v6�"w��R�F&vWB���S���v�F���r��6WEF��V�WB�gV�7F��ₗ�7G&�T���B���G&u7G&�W2�������ғ���&����&V�FW$�v�W"����Ц�b�F�7V�V�B�&VG�7FFS���v6���WFRr�7F'B���V�6Rv��F�r�FDWfV�DƗ7FV�W"�v��Br�7F'B���F�7V�V�B�FDWfV�DƗ7FV�W"�tD��6��FV�D��FVBr�gV�7F��ₗ�6WEF��V�WB�7F'B���ғ��Ғ�������67&�C���&�G�����F���

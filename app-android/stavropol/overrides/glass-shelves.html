@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151c"><title>Зеркало Pro — Стеклянные полки</title>
+<style>
+:root{color-scheme:light;--bg:#faf8f4;--panel:#fff;--line:#e7e0d5;--muted:#797268;--gold:#b3915c;--red:#a64639}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#211b16;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:12px 14px 36px}.brand{display:none}h1{display:none}h2{font-size:17px;margin:0 0 13px}.hint,.muted{color:var(--muted);font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:12px;box-shadow:0 6px 24px #2b211008}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;color:#655d52;font-size:13px;margin:12px 0 6px}input,select,button,textarea{width:100%;font:inherit;border:1px solid #d6cec1;border-radius:11px;padding:12px;background:#fff;color:#211b16}input:focus,select:focus{outline:2px solid #c9a87655;border-color:var(--gold)}button{cursor:pointer;font-weight:650}button.primary{background:#211b16;color:#fff;border-color:#211b16;margin-top:15px}button.secondary{background:#f2eee7;margin-top:10px}.price{font-size:28px;font-weight:750;color:#987b4d;margin:5px 0}.error{color:var(--red);font-size:13px;min-height:20px;margin-top:8px}.item{border-top:1px solid var(--line);padding:14px 0}.item:first-of-type{border-top:0}.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.item-title{font-weight:650}.item-actions{display:flex;gap:8px;margin-top:10px}.item-actions button{padding:9px;font-size:14px}.item-actions .remove{color:#a64639}.total{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}.total strong{color:#987b4d;font-size:24px}textarea{min-height:140px;resize:vertical;font-size:14px}.empty{color:var(--muted);padding:6px 0}.note{font-size:12px;color:var(--muted);margin-top:12px}@media(max-width:390px){main{padding:9px 10px 28px}.grid{gap:9px}.card{padding:14px}}
+</style></head>
+<body><main>
+<div class="brand">ZERKALO PRO</div><h1>Стеклянные полки</h1><div class="hint">Калькулятор работает без интернета. Корзина хранится на этом устройстве.</div>
+<section class="card" aria-labelledby="form-title"><h2 id="form-title">Новая полка</h2>
+<div class="grid"><div><label for="width">Ширина, см</label><input id="width" type="number" min="0.1" step="any" inputmode="decimal" value="60"></div><div><label for="depth">Глубина, см</label><input id="depth" type="number" min="0.1" step="any" inputmode="decimal" value="20"></div></div>
+<label for="thickness">Толщина стекла</label><select id="thickness"><option value="4">4 мм</option><option value="6">6 мм</option><option value="8">8 мм</option></select>
+<div class="grid"><div><label for="quantity">Количество, шт.</label><input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric"></div><div><label for="markup">Наценка, %</label><input id="markup" type="number" min="0" step="any" value="100" inputmode="decimal"></div></div>
+<div class="hint" style="margin-top:12px">Полировка всего периметра включена автоматически.</div><div id="form-error" class="error" role="alert"></div><div class="hint">Цена одной полки</div><div id="unit-price" class="price">—</div><button id="add" class="primary">Добавить в корзину</button><button id="cancel-edit" class="secondary" hidden>Отменить редактирование</button></section>
+<section class="card"><div class="row"><h2 style="margin:0">Корзина</h2><span id="count" class="hint">0 позиций</span></div><div id="cart"></div><button id="copy" class="secondary">Скопировать расчёт для клиента</button><button id="clear" class="secondary">Очистить корзину</button></section>
+<section class="card"><label for="quote" style="margin-top:0">Расчёт для клиента</label><textarea id="quote" readonly placeholder="Добавьте полки в корзину, чтобы сформировать расчёт."></textarea><div id="copy-status" class="hint" aria-live="polite"></div></section>
+<div class="note">Расчёт ориентировочный. Максимальный габарит листа: 200 × 170 см, размер можно повернуть.</div>
+</main>
+<script>
+(()=>{
+ 'use strict';
+ const PRICE={4:{glass:700,polish:100},6:{glass:1400,polish:150},8:{glass:2200,polish:200}};
+ const $=id=>document.getElementById(id), fields=['width','depth','thickness','quantity','markup'];
+ const rub=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Math.round(n))+' ₽';
+ const num=id=>Number(String($(id).value).replace(',','.'));
+ const validSize=(w,d)=>(w<=200&&d<=170)||(w<=170&&d<=200);
+ function calculate(w,d,t,m){const p=PRICE[t];const area=w*d/10000;const perimeter=2*(w+d)/100;const cost=area*p.glass+perimeter*p.polish;return {area,perimeter,cost,unit:Math.round(cost*(1+m/100))};}
+ function readForm(){const w=num('width'),d=num('depth'),t=Number($('thickness').value),q=num('quantity'),m=num('markup');if(!Number.isFinite(w)||!Number.isFinite(d)||w<=0||d<=0)return {error:'Введите ширину и глубину больше нуля.'};if(!validSize(w,d))return {error:'Размер превышает лист 200 × 170 см, даже с поворотом.'};if(!Number.isInteger(q)||q<1)return {error:'Количество должно быть целым числом от 1.'};if(!Number.isFinite(m)||m<0)return {error:'Наценка должна быть неотрицательным числом.'};return {w,d,t,q,m,...calculate(w,d,t,m)};}
+ let cart=[];try{const saved=JSON.parse(localStorage.getItem('zerkalo-pro-shelves-cart-v1')||'[]');if(Array.isArray(saved))cart=saved;}catch(_){cart=[]}let editing=null;
+ function persist(){try{localStorage.setItem('zerkalo-pro-shelves-cart-v1',JSON.stringify(cart));}catch(_){}}
+ function updatePreview(){const x=readForm();$('form-error').textContent=x.error||'';$('unit-price').textContent=x.error?'—':rub(x.unit);$('add').textContent=editing===null?'Добавить в корзину':'Сохранить изменения';}
+ function clientText(){if(!cart.length)return '';const lines=['Расчёт стеклянных полок',''];cart.forEach((x,i)=>{lines.push(`${i+1}. Полка ${fmt(x.w)} × ${fmt(x.d)} см, стекло ${x.t} мм`,`Количество: ${x.q} шт.`,`Цена за штуку: ${rub(x.unit)}`,`Стоимость позиции: ${rub(x.unit*x.q)}`,'');});lines.push(`Итого за заказ: ${rub(cart.reduce((s,x)=>s+x.unit*x.q,0))}`);return lines.join('\n');}
+ function fmt(n){return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)}
+ function render(){const root=$('cart');$('count').textContent=`${cart.length} ${cart.length===1?'позиция':cart.length>1&&cart.length<5?'позиции':'позиций'}`;root.innerHTML='';if(!cart.length){root.innerHTML='<div class="empty">Корзина пока пуста.</div>';}$('copy').disabled=!cart.length;$('clear').disabled=!cart.length;cart.forEach((x,i)=>{const el=document.createElement('article');el.className='item';el.innerHTML=`<div class="row"><span class="item-title">${fmt(x.w)} × ${fmt(x.d)} см · ${x.t} мм</span><strong>${rub(x.unit*x.q)}</strong></div><div class="row muted"><span>${x.q} шт. · ${rub(x.unit)} / шт.</span><span></span></div><div class="item-actions"><button class="secondary" data-edit="${i}">Редактировать</button><button class="secondary remove" data-remove="${i}">Удалить</button></div>`;root.appendChild(el);});$('quote').value=clientText();}
+ function resetForm(){editing=null;fields.forEach(id=>{if(id==='width')$(id).value='60';else if(id==='depth')$(id).value='20';else if(id==='thickness')$(id).value='4';else if(id==='quantity')$(id).value='1';else $(id).value='100';});$('cancel-edit').hidden=true;updatePreview();}
+ fields.forEach(id=>$(id).addEventListener('input',updatePreview));$('thickness').addEventListener('change',updatePreview);
+ $('add').addEventListener('click',()=>{const x=readForm();if(x.error){updatePreview();return;}const item={w:x.w,d:x.d,t:x.t,q:x.q,m:x.m,unit:x.unit};if(editing===null)cart.push(item);else cart[editing]=item;persist();render();resetForm();});
+ $('cancel-edit').addEventListener('click',resetForm);
+ $('cart').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-remove]');if(edit){editing=Number(edit.dataset.edit);const x=cart[editing];$('width').value=x.w;$('depth').value=x.d;$('thickness').value=x.t;$('quantity').value=x.q;$('markup').value=x.m??100;$('cancel-edit').hidden=false;updatePreview();window.scrollTo({top:0,behavior:'smooth'});}if(del){cart.splice(Number(del.dataset.remove),1);if(editing!==null){if(!cart.length||editing>=cart.length)resetForm();else if(Number(del.dataset.remove)<editing)editing--;}persist();render();}});
+ $('clear').addEventListener('click',()=>{cart=[];persist();resetForm();render();});
+ $('copy').addEventListener('click',async()=>{const text=clientText();try{await navigator.clipboard.writeText(text);$('copy-status').textContent='Расчёт скопирован.';}catch(_){$('quote').focus();$('quote').select();try{document.execCommand('copy');$('copy-status').textContent='Расчёт скопирован.';}catch(__){$('copy-status').textContent='Выделите текст и скопируйте вручную.';}}});
+ render();updatePreview();
+ // Exposed only for local formula verification from a developer console.
+ window.shelfCalculator={calculate,validSize,PRICE};
+})();
+</script></body></html>

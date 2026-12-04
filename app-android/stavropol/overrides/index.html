@@ -1,1112 +1,77 @@
-<!DOCTYPE html>
-
-<html lang="ru">
-<head>
-<script id="page-entry-position">
-(function () {
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  // The Android app intentionally opens the calculator with this parameter.
-  var calculatorEntry = new URLSearchParams(location.search).get('calculator') === '1';
-  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-  var userNavigated = false;
-  var timers = [];
-  function stopEntryCorrection() {
-    userNavigated = true;
-    timers.forEach(clearTimeout);
-    timers = [];
-    document.documentElement.classList.remove('page-entry-top');
-  }
-  function startAtTop() {
-    if (userNavigated) return;
-    if (calculatorEntry) {
-      var target = document.getElementById('quote-form');
-      if (target) target.scrollIntoView({behavior:'instant',block:'start'});
-      return;
-    }
-    window.scrollTo({top:0,left:0,behavior:'instant'});
-  }
-  function settleEntry() {
-    if (userNavigated) return;
-    timers.forEach(clearTimeout);
-    timers = [];
-    document.documentElement.classList.add('page-entry-top');
-    startAtTop();
-    requestAnimationFrame(function () {
-      startAtTop();
-      requestAnimationFrame(startAtTop);
-    });
-    // Some mobile browsers restore the old position after pageshow.
-    [0,150,500,1200].forEach(function (delay) {
-      timers.push(setTimeout(startAtTop,delay));
-    });
-    timers.push(setTimeout(function () {
-      document.documentElement.classList.remove('page-entry-top');
-      timers = [];
-    },1400));
-  }
-  ['pointerdown','touchstart','wheel','keydown'].forEach(function (name) {
-    window.addEventListener(name,stopEntryCorrection,{capture:true,passive:true});
-  });
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest('a[href="#quote-form"], a[href="#calculator"]');
-    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    var form = document.getElementById('quote-form');
-    if (!form) return;
-    event.preventDefault();
-    stopEntryCorrection();
-    form.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
-  });
-  document.addEventListener('DOMContentLoaded',settleEntry);
-  window.addEventListener('load',settleEntry);
-  window.addEventListener('pageshow',settleEntry);
-  window.addEventListener('pagehide',function () {
-    stopEntryCorrection();
-    userNavigated = false;
-  });
-  settleEntry();
-})();
-</script>
-<style id="page-entry-anchor">html.page-entry-top,html.page-entry-top body{overflow-anchor:none!important;scroll-behavior:auto!important}</style>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, interactive-widget=resizes-content" name="viewport"/>
-<meta content="Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð² Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ Ð¸ ÐœÑƒÑ€Ð¸Ð½Ð¾ Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼: Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹, Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ð¸ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚. Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ð¹Ñ‚Ðµ Ñ†ÐµÐ½Ñƒ Ð¾Ð½Ð»Ð°Ð¹Ð½ â€” Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ°." name="description"/>
-<meta content="Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð½Ð° Ð·Ð°ÐºÐ°Ð· ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³, Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¡ÐŸÐ±, Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Ð¡ÐŸÐ±, Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð‘ÑƒÐ³Ñ€Ñ‹, Ð·ÐµÑ€ÐºÐ°Ð»Ð° ÐÐ¾Ð²Ð¾Ðµ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾" name="keywords"/>
-<meta content="#1f1a16" name="theme-color"/>
-<meta content="index,follow" name="robots"/>
-<title>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro â€” ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€ Ð¡Ñ‚Ð°Ð²Ñ€Ð¾Ð¿Ð¾Ð»ÑŒ</title>
-<!-- Open Graph -->
-<meta content="website" property="og:type"/>
-<meta content="ru_RU" property="og:locale"/>
-<meta content="Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð² Ð¡ÐŸÐ± Ð¸ ÐœÑƒÑ€Ð¸Ð½Ð¾ | Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro" property="og:title"/>
-<meta content="Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼, Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð±ÐµÐ·. Ð—Ð°Ð¼ÐµÑ€, Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶ Ð² ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð‘ÑƒÐ³Ñ€Ð°Ñ…, ÐÐ¾Ð²Ð¾Ð¼ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾ Ð¸ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ." property="og:description"/>
-<link href="https://zerkalo-pro-stavropol.ru/" rel="canonical"/>
-<meta content="https://zerkalo-pro-stavropol.ru/" property="og:url"/>
-<meta content="https://zerkalo-pro-stavropol.ru/assets/hero.jpg" property="og:image"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='21' font-weight='bold' letter-spacing='0' fill='%23a99d8b' text-anchor='middle'%3E%D0%97%D0%9F%3C/text%3E%3C/svg%3E" rel="icon"/>
-<link href="css/site.min.css?v=demo1" rel="stylesheet"/><link href="css/polish.css?v=1" rel="stylesheet"/>
-
-<!-- Structured data -->
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro",
-    "url": "https://zerkalo-pro-stavropol.ru/",
-    "image": "https://zerkalo-pro-stavropol.ru/assets/hero.jpg",
-    "description": "Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð¸ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼: Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹, Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ð¸ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚. Ð˜Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶ Ð² Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ Ð¸ ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð²Ñ‹ÐµÐ·Ð´ Ð² Ð‘ÑƒÐ³Ñ€Ñ‹ Ð¸ ÐÐ¾Ð²Ð¾Ðµ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾.",
-    "telephone": ["+79340298528", "+79268677809"],
-    "address": {"@type": "PostalAddress", "addressLocality": "ÐœÑƒÑ€Ð¸Ð½Ð¾", "addressRegion": "Ð›ÐµÐ½Ð¸Ð½Ð³Ñ€Ð°Ð´ÑÐºÐ°Ñ Ð¾Ð±Ð»Ð°ÑÑ‚ÑŒ", "addressCountry": "RU"},
-    "areaServed": ["Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³", "ÐœÑƒÑ€Ð¸Ð½Ð¾", "Ð‘ÑƒÐ³Ñ€Ñ‹", "ÐÐ¾Ð²Ð¾Ðµ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾"],
-    "openingHours": "Mo-Su 08:00-22:00",
-    "priceRange": "â‚½â‚½",
-    "makesOffer": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð·"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð½Ð° Ð·Ð°ÐºÐ°Ð·"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹"}}
-    ],
-    "sameAs": ["https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760"]
-  }
-  </script>
-<style id="direct-calculator-brightness">
-/* Direct calculator entry and clearer light surfaces, 2026-10-15. */
-:root{--paper:#ffffff;--ink:#241e15;--graphite:#484034;--line:#d1ccc5;--brand:#3d3323;--brand-hover:#58462c;--accent:#91612e;--surface:#ffffff;--surface-soft:#f7f5f2}
-html{scroll-padding-top:16px}#quote-form{scroll-margin-top:0}body{background:#fff;color:var(--ink)}
-.section-copy,.hero p,.hero-note,.intro .lead,.product p,.projects-action p,.story-copy p,.benefit p,.step p,.faq-answer,.contact-card .lead{color:#4a4235}
-.eyebrow,.hero .eyebrow,.form-hint,.form-disclaimer,.calc-call-line,.nav-contact span,.field>label{color:#50483c}
-.topline span,.topline a{color:#fff;opacity:1}.button{background:var(--brand);color:#fff}.button:hover{background:var(--brand-hover)}
-.button--light,.hero .button--light{background:#fff;border-color:#8d816e;color:#3d3323}.button--light:hover,.hero .button--light:hover{background:var(--brand);color:#fff}
-.hero-tag{background:#fff;color:#241e15;backdrop-filter:none;box-shadow:none}.hero-bg,.product img,.product:hover img,.projects-grid .project img,.projects-grid .project:hover img,.quote-aside img,.story-layout>img,.about-image img{filter:none}
-.calculator,.about,.avito-reviews,.contact{background:#f7f5f2}.calc-form{background:#fff;border-color:#cbc3b8;box-shadow:none}
-.options label{background:#f8f6f3;color:#3b3121;border-color:#bdb4a7}.calculator .options label:has(input:checked),.calculator .options label.is-selected{background:#3d3323;color:#fff;border-color:#3d3323}
-.stepper{background:#f8f6f3}.stepper input,.stepper-btn{color:#362d1f}.calc-result{background:#f5f1ec;border-color:#b8ac9b}.calc-result strong{color:#3d3323}
-.region-delivery-note{background:#faf8f6;border-color:#c9c0b3;color:#4a4235}.region-delivery-options p{color:#4a4235}.region-delivery-options b{color:#3d3323}
-.quote .eyebrow,.quote-attribution,.quote .caption,.numbers p{color:#fff;opacity:1}.footer a,.footer p{color:#f7f5f2}
-.action-bar{background:#fff;backdrop-filter:none;border-top-color:#cbc3b8}.action-bar .button--bar-call{background:#fff;color:#3d3323;border-color:#7e6c52}.action-bar .button--bar-calc{background:#3d3323;color:#fff;border-color:#3d3323}.action-bar .button--bar-calc:hover{background:#58462c}
-.calc-btn-call{background:#3d3323;color:#fff}.calc-btn-max{color:#3d3323;border-color:#7e6c52}.projects-grid .project-info span{color:#fff}.calc-preview::before{color:#f3efe9}.project-filters .filter{color:#3d3323;border-color:#8d816e}.project-filters .filter.active{background:#3d3323;color:#fff}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#curved-note[hidden],#deliveryRegionField[hidden]{display:none!important}
-</style>
-<style>html.size-input-editing,html.size-input-editing body{scroll-behavior:auto!important;overflow-anchor:none!important}html.size-input-editing .action-bar,html.size-input-editing #return-to-calculator,html.size-input-editing #example-return{display:none!important}#width,#height,#height2{scroll-margin-top:40px;scroll-margin-bottom:40px}</style><style>html.size-input-editing,html.size-input-editing body{scroll-behavior:auto!important;overflow-anchor:none!important}html.size-input-editing .action-bar,html.size-input-editing #return-to-calculator,html.size-input-editing #example-return{display:none!important}#width,#height,#height2{scroll-margin-top:24px;scroll-margin-bottom:12px}</style><style id="mirror-options-style">#mirror-decor-field[hidden]{display:none!important}.mirror-option-select{display:block;width:100%;min-height:46px;box-sizing:border-box;padding:11px 12px;border:1px solid #bdb4a7;border-radius:10px;background:#fff;color:#3b3121;font:inherit}.mirror-edge-method{margin-top:12px}#mirror-facet-field{margin-top:16px}.mirror-choice-field{border:0;padding:0;min-width:0}.mirror-choice-field legend{font-size:13px!important;font-weight:550!important;color:#d8d4ce!important;letter-spacing:normal!important;line-height:1.3;margin-bottom:6px;padding:0}.mirror-choice-field [hidden]{display:none!important}.mirror-choice-field .form-hint{margin:0 0 10px}.mirror-choice-field #mirror-sand-details{margin-top:12px}.mirror-choice-field #mirror-sand-complexity-field{margin-top:12px}</style>
-<style>#r-price-breakdown[hidden]{display:none}</style>
- 
-
-<style id="header-bot-contact">
-.header-contacts{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line,#d8d8d8)}.header-owner-phone{display:flex;flex-direction:column;gap:2px;text-decoration:none;min-height:44px;justify-content:center;color:var(--ink,#1f1a16)}.header-owner-phone span{font-size:13px;line-height:1.3}.header-owner-phone strong{font-size:clamp(15px,2vw,19px);line-height:1.35;white-space:nowrap}.header-max-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--brand,#3d3323);color:#fff!important;text-decoration:none;font-size:14px;font-weight:600;line-height:1.2;text-align:center}.header-max-link:hover{filter:brightness(1.12)}.header-max-link:focus-visible,.header-owner-phone:focus-visible{outline:3px solid var(--accent,#c9a876);outline-offset:4px}@media(max-width:420px){.header-contacts{gap:8px}.header-max-link{padding:10px 12px;font-size:12px;max-width:145px}.header-owner-phone strong{font-size:15px}}
-</style>
-
-<style id="seo-hero-kicker">.hero h1 .hero-kicker{display:block;max-width:34em;margin:0 0 18px;font-family:inherit;font-size:clamp(14px,1.25vw,17px);font-style:normal;font-weight:600;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;color:inherit;opacity:.8}</style>
-<style>.header-owner-phone,.header-owner-phone span,.header-owner-phone strong{color:#ece4d6!important}.header-owner-phone span{opacity:.7}.header-owner-phone strong{font-weight:700}</style><style id="gallery-specs">.projects-grid .project-info,.masonry .project-info{opacity:1!important;transform:none!important;flex-wrap:wrap;row-gap:4px}.project-spec{flex:1 0 100%;font-size:14px;line-height:1.3;color:#fff!important;margin-top:2px}.project-spec b{font-weight:700}.projects-note{margin:14px 0 0;font-size:12px;color:#86868b}.project:after{height:65%!important}</style><style>/* ÐŸÑ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ð²Ð»Ð°Ð´ÐµÐ»ÑŒÑ†Ð°: Ð½Ð° ÑÐºÑ€Ð°Ð½Ðµ Ð¾ÑÑ‚Ð°Ñ‘Ñ‚ÑÑ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€ ÑÐ°Ð¹Ñ‚Ð°. */
-.skip-link,.topline,.header-contacts,body>header,footer.contact,.action-bar,.quickbar{display:none!important}
-main>*:not(#calculator):not(#mirror-order){display:none!important}
-body{padding-bottom:0!important}
-#calculator{padding-top:10px!important}
-#calculator .eyebrow,#calculator #calculator-title,#calculator .section-copy{display:none!important}
-#mirror-sand-field[data-owner-sand="stripes"] #mirror-sand-details{display:none!important}
-#mirror-sand-field:not([data-owner-sand="pattern"]) .owner-pattern-only{display:none!important}
-#mirror-sand-field:not([data-owner-sand="stripes"]) #owner-stripe-box{display:none!important}
-#owner-stripe-box label,.owner-pattern-only label{display:block;margin-top:10px}
-.owner-hint{font-size:13px;line-height:1.45;color:#b9ae9d;margin:8px 0 0}
-#owner-panel{margin:16px 0 0;padding:14px 16px;border:1px solid #6b5a3c;border-radius:14px;background:#2a231c;color:#ece4d6}
-#owner-panel h3{margin:0 0 8px;font:600 13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a876}
-#owner-panel .orow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #3d342a;font-size:15px}
-#owner-panel .orow.total{font-weight:700}
-#owner-panel .orow.sub{color:#b9ae9d;font-size:14px}
-#owner-panel label.otoggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}
-#owner-panel input[type=checkbox]{width:22px;height:22px}
-#owner-panel a{color:#c9a876}
-.owner-btn{display:block;width:100%;min-height:46px;margin-top:12px;border:0;border-radius:12px;background:#c9a876;color:#211b16;font:600 15px system-ui,sans-serif;cursor:pointer}
-.owner-btn:disabled{opacity:.6}
-
-#mirror-sand-details>label[for="mirror-sand-area"],#mirror-sand-area{display:none!important}
-.owner-guide{font-size:14px;line-height:1.45;color:#ddd3c3;margin:8px 0 12px;padding:10px 12px;border:1px solid #3d342a;border-radius:10px;background:#241e18}
-.owner-guide ul{margin:6px 0 0;padding-left:18px}
-.owner-guide li{margin:4px 0}
-.owner-sides{margin-top:10px}
-.owner-sides>span{display:block;font-size:13px;color:#b9ae9d;margin-bottom:6px}
-.owner-sides label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
-.owner-sides input{width:22px;height:22px}
-</style>
-<link rel="stylesheet" href="css/supplier-choice.css"><link rel="stylesheet" href="css/sand-preview.css"><link rel="stylesheet" href="css/calculator-clarity.css?v=20261120-2">
-</head>
-<body>
-<a class="skip-link" href="#main">Ðš ÑÐ¾Ð´ÐµÑ€Ð¶Ð¸Ð¼Ð¾Ð¼Ñƒ</a>
-<div class="topline">
-<div class="container">
-<span>Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼ Â· ÐœÑƒÑ€Ð¸Ð½Ð¾ Ð¸ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³</span>
-<a href="#quote-form">Ð˜Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¹ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚ Ð¾Ð½Ð»Ð°Ð¹Ð½ â†’</a>
-</div>
-</div>
-<div class="container header-contacts" aria-label="Ð¡Ð²ÑÐ·Ð°Ñ‚ÑŒÑÑ Ñ Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro">
-<a class="header-owner-phone" href="tel:+79340298528" aria-label="ÐŸÐ¾Ð·Ð²Ð¾Ð½Ð¸Ñ‚ÑŒ Ð’Ð°ÑÐ¸Ð»Ð¸ÑŽ: +7 934 029-85-28"><span>Ð’Ð°ÑÐ¸Ð»Ð¸Ð¹</span><strong>+7 (934) 029-85-28</strong></a>
-<a class="header-max-link" href="https://max.ru/id262308371005_bot?start=site_spb" target="_blank" rel="noopener noreferrer">ÐÐ°Ð¿Ð¸ÑÐ°Ñ‚ÑŒ Ð±Ð¾Ñ‚Ñƒ MAX <span aria-hidden="true">â†—</span></a>
-</div>
-<header class="container">
-<nav aria-label="ÐžÑÐ½Ð¾Ð²Ð½Ð°Ñ Ð½Ð°Ð²Ð¸Ð³Ð°Ñ†Ð¸Ñ" class="nav">
-<a aria-label="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro â€” Ð½Ð° Ð³Ð»Ð°Ð²Ð½ÑƒÑŽ" class="logo" href="#top">Ð—Ð•Ð ÐšÐÐ›Ðž PRO</a>
-<div class="nav-links" id="site-menu">
-<a href="#products">Ð—ÐµÑ€ÐºÐ°Ð»Ð°</a>
-<a href="zerkala-s-podsvetkoy-murino.html">Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</a>
-<a href="#projects">ÐŸÑ€Ð¾ÐµÐºÑ‚Ñ‹</a>
-<a href="#about">Ðž Ð½Ð°Ñ</a>
-<a href="#avito-reviews">ÐžÑ‚Ð·Ñ‹Ð²Ñ‹</a>
-<a href="#process">ÐŸÑ€Ð¾Ñ†ÐµÑÑ</a>
-<a href="#faq">Ð’Ð¾Ð¿Ñ€Ð¾ÑÑ‹</a>
-<a href="#contacts">ÐšÐ¾Ð½Ñ‚Ð°ÐºÑ‚Ñ‹</a>
-</div>
-
-<button aria-controls="site-menu" aria-expanded="false" aria-label="ÐžÑ‚ÐºÑ€Ñ‹Ñ‚ÑŒ Ð¼ÐµÐ½ÑŽ" class="menu-button" type="button">
-<svg aria-hidden="true" fill="none" height="20" viewbox="0 0 25 20" width="25"><path d="M1 1h23M1 10h23M1 19h23" stroke="currentColor" stroke-width="1.5"></path></svg>
-</button>
-</nav>
-</header>
-<main id="main">
-<!-- ============ HERO ============ -->
-<section aria-labelledby="hero-title" class="hero" id="top"><div class="hero-copy"><h1 id="hero-title"><span class="hero-kicker">Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð² Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ</span>Ð‘Ð¾Ð»ÑŒÑˆÐµ ÑÐ²ÐµÑ‚Ð°.<br/>Ð‘Ð¾Ð»ÑŒÑˆÐµ <em>Ð²Ð°ÑˆÐµÐ³Ð¾</em><br/>Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð²Ð°.</h1><p class="lead">Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼. ÐžÑ‚ Ð¿ÐµÑ€Ð²Ð¾Ð³Ð¾ ÑÑÐºÐ¸Ð·Ð° Ð´Ð¾ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸ Ð² Ð²Ð°ÑˆÐµÐ¼ Ð´Ð¾Ð¼Ðµ.</p><div><a class="cta" href="#calculator">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ ÑÐ²Ð¾Ñ‘ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ <svg class="arrow" viewbox="0 0 24 18"><path d="M1 9h21M15 2l7 7-7 7"></path></svg></a><a class="secondary-link" href="#projects">ÐŸÐ¾ÑÐ¼Ð¾Ñ‚Ñ€ÐµÑ‚ÑŒ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹</a></div><p class="hero-note"><i class="dot"></i>Ð˜Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ð°Ñ Ñ„Ð¾Ñ€Ð¼Ð°. Ð’Ð°Ñˆ Ñ€Ð°Ð·Ð¼ÐµÑ€. Ð’Ð°Ñˆ ÑÐ²ÐµÑ‚.</p></div><div aria-label="Ð”ÐµÐ¼Ð¾Ð½ÑÑ‚Ñ€Ð°Ñ†Ð¸Ñ Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¾Ð³Ð¾ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ðµ" class="room lit" id="heroRoom" role="img"><div class="scene-evening"></div><div class="light-spill"></div><div class="scene-flare"></div><div class="hero-mirror"><span class="mirror-sheen"></span></div><div class="room-caption"><span>ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¸Ðº Â· Ð¼ÑÐ³ÐºÐ°Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ°</span><button aria-label="Ð’ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ Ð¸Ð»Ð¸ Ð²Ñ‹ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ Ð² Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ðµ" aria-pressed="true" class="light-toggle" id="heroLight"><span>Ð¡Ð²ÐµÑ‚</span><i class="switch"></i></button></div></div></section>
-<section class="stats" aria-label="ÐšÐ¾Ñ€Ð¾Ñ‚ÐºÐ¾ Ð¾ Ð½Ð°Ñ"><div class="grid">
-<div class="stat"><b >40â€“320 ÑÐ¼</b><span>Ð»ÑŽÐ±Ð¾Ð¹ Ñ€Ð°Ð·Ð¼ÐµÑ€ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾Ð´ Ð²Ð°ÑˆÑƒ ÑÑ‚ÐµÐ½Ñƒ</span></div>
-<div class="stat"><b>COB</b><span>Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ° Ð±ÐµÐ· Ñ‚Ð¾Ñ‡ÐµÐº, Ñ€Ð¾Ð²Ð½Ð¾Ðµ ÑÐ²ÐµÑ‡ÐµÐ½Ð¸Ðµ</span></div>
-<div class="stat"><b>ÐžÐ½Ð»Ð°Ð¹Ð½</b><span>Ñ€Ð°ÑÑ‡Ñ‘Ñ‚ Ñ†ÐµÐ½Ñ‹ Ð±ÐµÐ· Ð·Ð²Ð¾Ð½ÐºÐ¾Ð²</span></div>
-<div class="stat"><b>Ð¡ÐŸÐ± + ÐœÑƒÑ€Ð¸Ð½Ð¾</b><span>Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶ Ð¿Ð¾Ð´ ÐºÐ»ÑŽÑ‡</span></div>
-</div></section>
-<section class="ba" id="before-after"><div class="ba-wrap"><h2>ÐžÐ´Ð¸Ð½ ÑÐ²ÐµÑ‚ Ð¼ÐµÐ½ÑÐµÑ‚ Ð²ÑÑŽ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñƒ</h2><p class="ba-sub">ÐŸÐ¾Ñ‚ÑÐ½Ð¸Ñ‚Ðµ Ð¿Ð¾Ð»Ð·ÑƒÐ½Ð¾Ðº: ÑÐ»ÐµÐ²Ð° ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ð° Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸, ÑÐ¿Ñ€Ð°Ð²Ð° Ñ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾Ð¼ Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro.</p>
-<div class="ba-box" id="baBox"><img class="ba-off" src="assets/projects/hallway-full-height-led-20261106.webp" alt="ÐŸÑ€Ð¸Ñ…Ð¾Ð¶Ð°Ñ Ñ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾Ð¼, Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ° Ð²Ñ‹ÐºÐ»ÑŽÑ‡ÐµÐ½Ð°" loading="lazy"><div class="ba-top"><img src="assets/projects/hallway-full-height-led-20261106.webp" alt="ÐŸÑ€Ð¸Ñ…Ð¾Ð¶Ð°Ñ Ñ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾Ð¼, Ñ‚Ñ‘Ð¿Ð»Ð°Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ° Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð°" loading="lazy"></div><span class="ba-tag l">Ð¡Ð²ÐµÑ‚ Ð²Ñ‹ÐºÐ»</span><span class="ba-tag r">Ð¡Ð²ÐµÑ‚ Ð²ÐºÐ»</span><div class="ba-handle"><i>â†”</i></div><input id="baRange" type="range" min="0" max="100" value="50" aria-label="Ð¡Ñ€Ð°Ð²Ð½Ð¸Ñ‚ÑŒ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ñƒ ÑÐ¾ ÑÐ²ÐµÑ‚Ð¾Ð¼ Ð¸ Ð±ÐµÐ·"></div></div></section>
-<section aria-labelledby="projects-title" class="section projects-showcase" id="projects">
-<div class="container">
-<div class="section-head projects-head">
-<div>
-<p class="eyebrow">ÐŸÑ€Ð¸Ð¼ÐµÑ€Ñ‹ Ñ€Ð°Ð±Ð¾Ñ‚</p>
-<h2 class="display" id="projects-title">Ð’Ð°ÑˆÐµ Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð²Ð¾.<br/>ÐÐ°ÑˆÐ¸ Ð·ÐµÑ€ÐºÐ°Ð»Ð°.</h2>
-</div>
-<p class="section-copy">Ð‘Ð¾Ð»ÑŒÑˆÐ¸Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚, Ñ€ÐµÑˆÐµÐ½Ð¸Ñ Ð´Ð»Ñ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ð¸ ÐºÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ñ‹Ðµ Ð¼Ð¾Ð´ÐµÐ»Ð¸ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹. Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð±Ð»Ð¸Ð·ÐºÐ¸Ð¹ Ð²Ð°Ð¼ Ð²Ð°Ñ€Ð¸Ð°Ð½Ñ‚. ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ Ð½Ð° Ñ„Ð¾Ñ‚Ð¾Ð³Ñ€Ð°Ñ„Ð¸ÑŽ, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ñ€Ð°ÑÑÐ¼Ð¾Ñ‚Ñ€ÐµÑ‚ÑŒ Ð´ÐµÑ‚Ð°Ð»Ð¸.</p>
-</div>
-<div aria-label="ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»Ñ‘Ð½Ð½Ñ‹Ð¹ Ð²Ð¸Ð´ Ð·ÐµÑ€ÐºÐ°Ð»" class="filters project-filters">
-<button class="filter active" data-filter="all" type="button">Ð’ÑÐµ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹</button>
-<button class="filter" data-filter="light" type="button">Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</button>
-<button class="filter" data-filter="no-light" type="button">Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸</button>
-<button class="filter" data-filter="full-height" type="button">Ð’ Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</button>
-<button class="filter" data-filter="bathroom" type="button">Ð”Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</button>
-<button class="filter" data-filter="compact" type="button">ÐšÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ñ‹Ðµ</button>
-<button class="filter" data-filter="gold-frame" type="button">Ð’ Ð·Ð¾Ð»Ð¾Ñ‚Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ</button>
-</div>
-<div class="projects-grid" id="work-gallery"><button class="project project--tall-photo" data-caption="Ð¤Ð¸Ð³ÑƒÑ€Ð½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾-Ð¾Ð±Ð»Ð°ÐºÐ¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ñƒ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" data-category="light hallway" type="button">
-<img alt="Ð¤Ð¸Ð³ÑƒÑ€Ð½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ñƒ Ð½Ð°Ð´ Ñ‚ÑƒÐ¼Ð±Ð¾Ð¹ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" height="512" loading="lazy" src="assets/projects/hallway-cloud-led-20261112.webp" width="382"/>
-<span class="project-info"><strong>Ð¤Ð¸Ð³ÑƒÑ€Ð½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· ÑÐ²Ð¾Ñ Ñ„Ð¾Ñ€Ð¼Ð°</span></span>
-</button><button class="project project--tall-photo" data-caption="ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ñƒ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð²Ð°Ð½Ð½Ð¾Ð¹" data-category="light bathroom" type="button">
-<img alt="ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ñƒ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð²Ð°Ð½Ð½Ð¾Ð¹ Ñ Ð¿Ð¾Ð»Ð¾Ñ‚ÐµÐ½Ñ†ÐµÑÑƒÑˆÐ¸Ñ‚ÐµÐ»ÐµÐ¼" height="512" loading="lazy" src="assets/projects/bathroom-rect-led-towel-rail-20261112.webp" width="382"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</span></span>
-</button><button class="project project--tall-photo" data-caption="ÐšÑ€ÑƒÐ³Ð»Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ñƒ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹" data-category="light bathroom" type="button">
-<img alt="ÐšÑ€ÑƒÐ³Ð»Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ñƒ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð½ÐµÐ±Ð¾Ð»ÑŒÑˆÐ¾Ð¹ Ð²Ð°Ð½Ð½Ð¾Ð¹" height="512" loading="lazy" src="assets/projects/bathroom-round-led-20261112.webp" width="382"/>
-<span class="project-info"><strong>ÐšÑ€ÑƒÐ³Ð»Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· ÐºÑ€ÑƒÐ³Ð»Ð¾Ðµ</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ ÑÐ¾ ÑÐºÑ€ÑƒÐ³Ð»Ñ‘Ð½Ð½Ñ‹Ð¼Ð¸ ÑƒÐ³Ð»Ð°Ð¼Ð¸ Ð¸ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·ÐµÐ»Ñ‘Ð½Ð¾Ð¹ ÑÑ‚ÐµÐ½Ðµ" data-category="light hallway" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ ÑÐ¾ ÑÐºÑ€ÑƒÐ³Ð»Ñ‘Ð½Ð½Ñ‹Ð¼Ð¸ ÑƒÐ³Ð»Ð°Ð¼Ð¸ Ð¸ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·ÐµÐ»Ñ‘Ð½Ð¾Ð¹ Ñ€ÐµÐµÑ‡Ð½Ð¾Ð¹ ÑÑ‚ÐµÐ½Ðµ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" height="1024" loading="lazy" src="assets/projects/hallway-rounded-rect-green-led-20261112.webp" width="765"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ ÑÐ¾ ÑÐºÑ€ÑƒÐ³Ð»Ñ‘Ð½Ð½Ñ‹Ð¼Ð¸ ÑƒÐ³Ð»Ð°Ð¼Ð¸</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶Ð°Ñ</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ Ð¿ÐµÑ€Ð¸Ð¼ÐµÑ‚Ñ€Ñƒ Ð¸ ÑÐµÐ½ÑÐ¾Ñ€Ð½Ð¾Ð¹ ÐºÐ½Ð¾Ð¿ÐºÐ¾Ð¹ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" data-category="light full-height hallway" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð±ÐµÐ· Ñ€Ð°Ð¼Ñ‹ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ Ð¿ÐµÑ€Ð¸Ð¼ÐµÑ‚Ñ€Ñƒ Ð¸ ÑÐµÐ½ÑÐ¾Ñ€Ð½Ð¾Ð¹ ÐºÐ½Ð¾Ð¿ÐºÐ¾Ð¹ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" height="1448" loading="lazy" src="assets/projects/hallway-full-height-led-20261106.webp" width="1086"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>80Ã—200 ÑÐ¼</b> Â· 10 938 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ð½Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð²Ð°Ð½Ð½Ð¾Ð¹ Ñ ÑÐµÑ€Ñ‹Ð¼ Ð¼Ñ€Ð°Ð¼Ð¾Ñ€Ð¾Ð¼" data-category="light bathroom" type="button">
-<img alt="ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ñƒ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð²Ð°Ð½Ð½Ð¾Ð¹ Ñ ÑÐµÑ€Ð¾Ð¹ Ð¼Ñ€Ð°Ð¼Ð¾Ñ€Ð½Ð¾Ð¹ Ð¿Ð»Ð¸Ñ‚ÐºÐ¾Ð¹" height="1448" loading="lazy" src="assets/projects/bathroom-backlit-marble-20261106.webp" width="1086"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</span><span class="project-spec"><b>60Ã—90 ÑÐ¼</b> Â· 5 124 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð±ÐµÐ· Ñ€Ð°Ð¼Ñ‹ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ ÑÐµÐ½ÑÐ¾Ñ€Ð½Ð¾Ð¹ ÐºÐ½Ð¾Ð¿ÐºÐ¾Ð¹ Ð² ÑÐ¿Ð°Ð»ÑŒÐ½Ðµ" data-category="light full-height bedroom" type="button">
-<img alt="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² ÑÐ¿Ð°Ð»ÑŒÐ½Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ Ð¿ÐµÑ€Ð¸Ð¼ÐµÑ‚Ñ€Ñƒ Ð¸ Ð½ÐµÐ±Ð¾Ð»ÑŒÑˆÐ¾Ð¹ ÑÐµÐ½ÑÐ¾Ñ€Ð½Ð¾Ð¹ ÐºÐ½Ð¾Ð¿ÐºÐ¾Ð¹ ÑÐ¿Ñ€Ð°Ð²Ð° Ñ‡ÑƒÑ‚ÑŒ Ð½Ð¸Ð¶Ðµ ÑÐµÑ€ÐµÐ´Ð¸Ð½Ñ‹" height="1448" loading="lazy" src="assets/projects/bedroom-led-touch-20261014.webp" width="1086"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² ÑÐ¿Ð°Ð»ÑŒÐ½Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>70Ã—250 ÑÐ¼</b> Â· 12 122 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" data-category="light full-height black-frame hallway" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" height="1536" loading="lazy" src="assets/projects/hallway-black-frame-lived-20261014.webp" width="864"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>110Ã—240 ÑÐ¼</b> Â· 15 682 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð±ÐµÐ· Ñ€Ð°Ð¼Ñ‹ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð¾Ð±ÑƒÑÑ‚Ñ€Ð¾ÐµÐ½Ð½Ð¾Ð¼ ÑÐ°Ð½ÑƒÐ·Ð»Ðµ" data-category="no-light bathroom" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð±ÐµÐ· Ñ€Ð°Ð¼Ñ‹ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð¾Ð±ÑƒÑÑ‚Ñ€Ð¾ÐµÐ½Ð½Ð¾Ð¼ ÑÐ°Ð½ÑƒÐ·Ð»Ðµ" height="1536" loading="lazy" src="assets/projects/bathroom-frameless-lived-20261014.webp" width="1152"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</strong><span>Ð”Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹ Â· Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸</span><span class="project-spec"><b>45Ã—100 ÑÐ¼</b> Â· 2 191 â‚½</span></span>
-</button><button class="project project--feature" data-caption="ÐšÑ€ÑƒÐ³Ð»Ð°Ñ Ð·ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÐºÐ¾Ð¼Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ñ Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Ñ ÐºÐ¾Ð½ÑÐ¾Ð»ÑŒÑŽ" data-category="no-light compact decor" type="button">
-<img alt="Ð‘Ð¾Ð»ÑŒÑˆÐ°Ñ ÐºÑ€ÑƒÐ³Ð»Ð°Ñ Ð·ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÐºÐ¾Ð¼Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ñ Ñ ÐºÐ¾Ð½ÑÐ¾Ð»ÑŒÑŽ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ðµ" height="1000" loading="lazy" src="assets/projects/round-composition.webp" width="1000"/>
-<span class="project-info"><strong>ÐšÑ€ÑƒÐ³Ð»Ð°Ñ ÐºÐ¾Ð¼Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ñ</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸</span><span class="project-spec"><b>Ã˜200 ÑÐ¼</b> Â· 25 746 â‚½</span></span>
-</button><button class="project" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð±ÐµÐ»Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ" data-category="light white-frame" type="button"><img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð±ÐµÐ»Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹" loading="lazy" src="assets/projects/white-frame-led-20261015.webp"/><span class="project-info"><strong>Ð’ Ð±ÐµÐ»Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ</span><span class="project-spec"><b>120Ã—100 ÑÐ¼</b> Â· 8 278 â‚½</span></span></button><button class="project" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ" data-category="light black-frame" type="button"><img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹" loading="lazy" src="assets/projects/black-frame-led-20261015.webp"/><span class="project-info"><strong>Ð’ Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ</span><span class="project-spec"><b>120Ã—230 ÑÐ¼</b> Â· 16 152 â‚½</span></span></button><button class="project" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð·Ð¾Ð»Ð¾Ñ‚Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ" data-category="light gold-frame" type="button"><img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð·Ð¾Ð»Ð¾Ñ‚Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹" loading="lazy" src="assets/projects/gold-frame-led-20261015.webp"/><span class="project-info"><strong>Ð’ Ð·Ð¾Ð»Ð¾Ñ‚Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ñ</span><span class="project-spec"><b>60Ã—240 ÑÐ¼</b> Â· 10 659 â‚½</span></span></button><button class="project" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸" data-category="no-light black-frame full-height" type="button"><img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸" height="1448" loading="lazy" src="assets/projects/black-frame-full-height.webp" width="1086"/><span class="project-info"><strong>Ð’ Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸</span><span class="project-spec"><b>120Ã—230 ÑÐ¼</b> Â· 10 525 â‚½</span></span></button><button class="project project--tall-photo" data-caption="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñƒ Ð´ÑƒÑˆÐµÐ²Ð¾Ð¹ Ñ Ð±Ð°ÑÑÐµÐ¹Ð½Ð¾Ð¼ Ð² Ð¾Ñ‚Ñ€Ð°Ð¶ÐµÐ½Ð¸Ð¸" data-category="no-light full-height bathroom pool" type="button">
-<img alt="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñƒ Ð´ÑƒÑˆÐµÐ²Ð¾Ð¹ Ñ Ð±Ð°ÑÑÐµÐ¹Ð½Ð¾Ð¼ Ð² Ð¾Ñ‚Ñ€Ð°Ð¶ÐµÐ½Ð¸Ð¸" height="1536" loading="lazy" src="assets/projects/pool-frameless-lived-20261014.webp" width="1152"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñƒ Ð±Ð°ÑÑÐµÐ¹Ð½Ð°</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>85Ã—230 ÑÐ¼</b> Â· 8 001 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð² Ð¾Ð±ÑƒÑÑ‚Ñ€Ð¾ÐµÐ½Ð½Ð¾Ð¹ Ð³Ð°Ñ€Ð´ÐµÑ€Ð¾Ð±Ð½Ð¾Ð¹" data-category="no-light full-height wardrobe" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð² Ð¾Ð±ÑƒÑÑ‚Ñ€Ð¾ÐµÐ½Ð½Ð¾Ð¹ Ð³Ð°Ñ€Ð´ÐµÑ€Ð¾Ð±Ð½Ð¾Ð¹" height="1536" loading="lazy" src="assets/projects/wardrobe-frameless-lived-20261014.webp" width="1152"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð³Ð°Ñ€Ð´ÐµÑ€Ð¾Ð±Ð½Ð¾Ð¹</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>60Ã—180 ÑÐ¼</b> Â· 4 487 â‚½</span></span>
-</button><button class="project project--landscape" data-caption="ÐŸÐ¾Ð»ÑƒÐºÑ€ÑƒÐ³Ð»Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¸Ð· Ð´Ð²ÑƒÑ… Ñ‡Ð°ÑÑ‚ÐµÐ¹ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð¿Ð¾Ð»ÐºÐ¾Ð¹ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" data-category="light hallway" type="button">
-<img alt="ÐŸÐ¾Ð»ÑƒÐºÑ€ÑƒÐ³Ð»Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¸Ð· Ð´Ð²ÑƒÑ… Ñ‡Ð°ÑÑ‚ÐµÐ¹ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð¿Ð¾Ð»ÐºÐ¾Ð¹ Ð² ÑÐµÑ€Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" height="1086" loading="lazy" src="assets/projects/hallway-semicircle-two-parts-led-20261011.webp" width="1448"/>
-<span class="project-info"><strong>ÐŸÐ¾Ð»ÑƒÐºÑ€ÑƒÐ³ Ñ Ð¿Ð¾Ð»ÐºÐ¾Ð¹</strong><span>Ð˜Ð· Ð´Ð²ÑƒÑ… Ñ‡Ð°ÑÑ‚ÐµÐ¹ Â· Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</span><span class="project-spec"><b>80Ã—100 ÑÐ¼</b> Â· 10 529 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÑÑ‚ÐµÐ½Ð° Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ â€” Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸" data-category="no-light full-height hallway" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÑÑ‚ÐµÐ½Ð° Ð¾Ñ‚ Ð¿Ð¾Ð»Ð° Ð´Ð¾ Ð¿Ð¾Ñ‚Ð¾Ð»ÐºÐ° Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸" height="1448" loading="lazy" src="assets/projects/hallway-mirror-wall-finished-20261014.webp" width="1086"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÑÑ‚ÐµÐ½Ð°</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>225Ã—250 ÑÐ¼</b> Â· 19 990 â‚½</span></span>
-</button><button class="project project--landscape" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð±ÐµÐ»Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹ â€” Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸" data-category="no-light bathroom white-frame" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð±ÐµÐ»Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ Ð½Ð°Ð´ Ð²Ð°Ð½Ð½Ð¾Ð¹, Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸" height="1086" loading="lazy" src="assets/projects/bathroom-white-frame.webp" width="1448"/>
-<span class="project-info"><strong>Ð’ Ð±ÐµÐ»Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Â· Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</span><span class="project-spec"><b>120Ã—100 ÑÐ¼</b> Â· 4 863 â‚½</span></span>
-</button><button class="project project--gold-portrait" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ð»ÐµÐ½Ð¾ Ð²Ñ€Ð¾Ð²ÐµÐ½ÑŒ Ñ Ð¿Ð¾Ð»ÐºÐ¾Ð¹ ÑÐ¿Ñ€Ð°Ð²Ð° â€” Ð¿Ð¾ Ð²Ñ‹ÑÐ¾Ñ‚Ðµ Ð¸ Ð³Ð»ÑƒÐ±Ð¸Ð½Ðµ" data-category="no-light full-height hallway" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹, Ð²Ñ€Ð¾Ð²ÐµÐ½ÑŒ Ñ Ð¿Ð¾Ð»ÐºÐ¾Ð¹ ÑÐ¿Ñ€Ð°Ð²Ð°" height="1448" loading="lazy" src="assets/projects/hallway-flush-mirror.webp" width="1086"/>
-<span class="project-info"><strong>Ð’Ñ€Ð¾Ð²ÐµÐ½ÑŒ Ñ Ð¿Ð¾Ð»ÐºÐ¾Ð¹</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>110Ã—250 ÑÐ¼</b> Â· 10 654 â‚½</span></span>
-</button><button class="project project--portrait" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹" data-category="light full-height hallway" type="button">
-<img alt="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹" height="1400" loading="lazy" src="assets/projects/hallway-warm.webp" width="1400"/>
-<span class="project-info"><strong>Ð’ Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</span><span class="project-spec"><b>80Ã—210 ÑÐ¼</b> Â· 11 576 â‚½</span></span>
-</button><button class="project project--gold-portrait" data-caption="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð² Ñ‚Ð¾Ð½ÐºÐ¾Ð¹ Ð·Ð¾Ð»Ð¾Ñ‚Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ" data-category="no-light full-height gold-frame hallway" type="button">
-<img alt="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð² Ñ‚Ð¾Ð½ÐºÐ¾Ð¹ Ð·Ð¾Ð»Ð¾Ñ‚Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ" height="1920" loading="lazy" src="assets/projects/gold-frame-portrait.webp" width="1440"/>
-<span class="project-info"><strong>Ð—Ð¾Ð»Ð¾Ñ‚Ð°Ñ Ñ€Ð°Ð¼Ð°</strong><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>60Ã—240 ÑÐ¼</b> Â· 6 226 â‚½</span></span>
-</button><button class="project project--compact-photo" data-caption="ÐšÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹" data-category="light compact bathroom" type="button">
-<img alt="ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð² Ð²Ð°Ð½Ð½Ð¾Ð¹" height="500" loading="lazy" src="assets/projects/bathroom-compact.webp" width="500"/>
-<span class="project-info"><strong>Ð”Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· ÐºÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ð¾Ðµ</span><span class="project-spec"><b>70Ã—50 ÑÐ¼</b> Â· 4 308 â‚½</span></span>
-</button><button class="project project--landscape" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ñ‚Ñ‘Ð¼Ð½Ð¾Ð¹ ÑÑ‚ÐµÐ½Ðµ" data-category="light compact bathroom" type="button">
-<img alt="ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ñ‚Ñ‘Ð¼Ð½Ð¾Ð¹ Ð¼Ñ€Ð°Ð¼Ð¾Ñ€Ð½Ð¾Ð¹ ÑÑ‚ÐµÐ½Ðµ" height="444" loading="lazy" src="assets/projects/bathroom-dark.webp" width="666"/>
-<span class="project-info"><strong>ÐšÐ¾Ð½Ñ‚Ñ€Ð°ÑÑ‚Ð½Ñ‹Ð¹ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· ÐºÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ð¾Ðµ</span><span class="project-spec"><b>70Ã—60 ÑÐ¼</b> Â· 4 606 â‚½</span></span>
-</button><button class="project project--wide-photo" data-caption="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¶Ð¸Ð»Ð¾Ð¹ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ðµ" data-category="light full-height" type="button">
-<img alt="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾Ñ‡Ñ‚Ð¸ Ð¾Ñ‚ Ð¿Ð¾Ð»Ð° Ð´Ð¾ Ð¿Ð¾Ñ‚Ð¾Ð»ÐºÐ° Ð² Ð¶Ð¸Ð»Ð¾Ð¹ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ðµ" height="1440" loading="lazy" src="assets/projects/living-room-full-height.webp" width="1920"/>
-<span class="project-info"><strong>ÐžÑ‚ Ð¿Ð¾Ð»Ð° Ð´Ð¾ Ð¿Ð¾Ñ‚Ð¾Ð»ÐºÐ°</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</span><span class="project-spec"><b>60Ã—170 ÑÐ¼</b> Â· 7 596 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¼ÑÐ³ÐºÐ¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" data-category="light full-height hallway" type="button">
-<img alt="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¼ÑÐ³ÐºÐ¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" height="1448" loading="lazy" src="assets/projects/hallway-light.webp" width="1086"/>
-<span class="project-info"><strong>Ð¡Ð²ÐµÑ‚Ð»Ð°Ñ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶Ð°Ñ</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>120Ã—240 ÑÐ¼</b> Â· 16 846 â‚½</span></span>
-</button><button class="project project--tall-photo" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð² Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ðµ Ð² ÑÑ‚Ð¸Ð»Ðµ Ð»Ð¾Ñ„Ñ‚" data-category="light full-height hallway" type="button">
-<img alt="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ð² ÑÑ‚Ð¸Ð»Ðµ Ð»Ð¾Ñ„Ñ‚" height="1448" loading="lazy" src="assets/projects/hallway-loft.webp" width="1086"/>
-<span class="project-info"><strong>Ð˜Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€ Ð² ÑÑ‚Ð¸Ð»Ðµ Ð»Ð¾Ñ„Ñ‚</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>100Ã—240 ÑÐ¼</b> Â· 14 717 â‚½</span></span>
-</button><button class="project project--third" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð´Ð»Ñ Ð±ÑƒÑ‚Ð¸ÐºÐ°" data-category="light full-height commercial" type="button">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ð² ÐºÑ€Ð°ÑÐ½Ð¾Ð¼ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ðµ Ð±ÑƒÑ‚Ð¸ÐºÐ°" height="1448" loading="lazy" src="assets/projects/boutique-full-height.webp" width="1086"/>
-<span class="project-info"><strong>Ð”Ð»Ñ Ð±ÑƒÑ‚Ð¸ÐºÐ°</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>120Ã—240 ÑÐ¼</b> Â· 16 846 â‚½</span></span>
-</button><button class="project project--third" data-caption="Ð—ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÑÑ‚ÐµÐ½Ð° Ñ Ð±Ð¾ÐºÐ¾Ð²Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" data-category="light full-height hallway" type="button">
-<img alt="Ð‘Ð¾Ð»ÑŒÑˆÐ°Ñ Ð·ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÑÑ‚ÐµÐ½Ð° Ñ Ð±Ð¾ÐºÐ¾Ð²Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" height="960" loading="lazy" src="assets/projects/mirror-wall-side-light.webp" width="720"/>
-<span class="project-info"><strong>Ð—ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÑÑ‚ÐµÐ½Ð°</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð±Ð¾Ð»ÑŒÑˆÐ°Ñ</span><span class="project-spec"><b>200Ã—250 ÑÐ¼</b> Â· 25 571 â‚½</span></span>
-</button><button class="project project--third" data-caption="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ñ Ð¼ÑÐ³ÐºÐ¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹" data-category="light full-height hallway" type="button">
-<img alt="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ Ñ Ð¼ÑÐ³ÐºÐ¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð±ÐµÐ»Ð¾Ð¼ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ðµ" height="1920" loading="lazy" src="assets/projects/full-height-white-room.webp" width="1440"/>
-<span class="project-info"><strong>Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾</strong><span>Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Â· Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</span><span class="project-spec"><b>120Ã—250 ÑÐ¼</b> Â· 17 341 â‚½</span></span>
-</button>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</div>
-<p class="projects-note">Ð Ð°Ð·Ð¼ÐµÑ€ Ð¾Ñ†ÐµÐ½Ñ‘Ð½ Ð¿Ð¾ Ñ„Ð¾Ñ‚Ð¾ (Ð¿Ð¾Ñ‚Ð¾Ð»Ð¾Ðº Ð¾ÐºÐ¾Ð»Ð¾ 2,7 Ð¼, Ð´Ð²ÐµÑ€ÑŒ Ð¾ÐºÐ¾Ð»Ð¾ 2 Ð¼). Ð¦ÐµÐ½Ð° Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ð½Ð° Ð¿Ð¾ ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ñƒ ÑÐ°Ð¹Ñ‚Ð°: ÑÐ°Ð¼Ð¾ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾, Ð±ÐµÐ· Ñ€Ð°Ð¼Ñ‹, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸.</p><div class="gallery-controls"><button type="button" class="gallery-more" aria-controls="work-gallery" aria-expanded="false" hidden>ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð²ÑÐµ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹</button></div><div class="projects-action">
-<p>Ð›ÑŽÐ±ÑƒÑŽ Ð¸Ð´ÐµÑŽ Ð°Ð´Ð°Ð¿Ñ‚Ð¸Ñ€ÑƒÐµÐ¼ Ð¿Ð¾Ð´ Ð½ÑƒÐ¶Ð½Ñ‹Ð¹ Ñ€Ð°Ð·Ð¼ÐµÑ€, Ñ„Ð¾Ñ€Ð¼Ñƒ Ð¸ Ñ†Ð²ÐµÑ‚ ÑÐ²ÐµÑ‚Ð°.</p>
-<a class="button" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ ÑÐ²Ð¾Ñ‘ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾</a>
-</div>
-</div>
-</section>
-<section aria-labelledby="calculator-title" class="section calculator" id="calculator">
-<div class="container calc-grid">
-<div>
-<p class="eyebrow">ÐŸÐµÑ€ÑÐ¾Ð½Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚</p>
-<h2 class="display" id="calculator-title">ÐšÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚Ð¸<br/>Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð½Ð° Ð·Ð°ÐºÐ°Ð·.</h2>
-<p class="section-copy">Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ„Ð¾Ñ€Ð¼Ñƒ, Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹, Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ Ð¸ Ð´Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ðµ Ð¾Ð¿Ñ†Ð¸Ð¸, Ð·Ð°Ñ‚ÐµÐ¼ Ð½Ð°Ð¶Ð¼Ð¸Ñ‚Ðµ Â«Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒÂ». ÐšÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€ Ð¿Ð¾ÐºÐ°Ð¶ÐµÑ‚ Ð¸Ñ‚Ð¾Ð³Ð¾Ð²ÑƒÑŽ Ñ†ÐµÐ½Ñƒ Ð´Ð»Ñ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð¹ ÐºÐ¾Ð¼Ð¿Ð»ÐµÐºÑ‚Ð°Ñ†Ð¸Ð¸.</p>
-<ul class="calc-points">
-<li><span>01</span>Ð¢Ð¾Ñ‡Ð½Ñ‹Ð¹ Ð°Ð»Ð³Ð¾Ñ€Ð¸Ñ‚Ð¼ Ð½Ð° Ð¾ÑÐ½Ð¾Ð²Ðµ Ð²Ð°ÑˆÐ¸Ñ… Ñ€Ð°Ð·Ð¼ÐµÑ€Ð¾Ð²</li>
-<li><span>02</span>Ð¤Ð¾Ñ€Ð¼Ñ‹ Ð½Ð° Ð²Ñ‹Ð±Ð¾Ñ€, Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ° ÐºÑ€Ð¾Ð¼ÐºÐ¸, Ð±Ñ€Ð¾Ð½ÐµÐ¿Ð»Ñ‘Ð½ÐºÐ°, Ð¿Ð¾Ð´Ð¾Ð³Ñ€ÐµÐ²</li>
-<li><span>03</span>ÐŸÐ¾Ð·Ð²Ð¾Ð½Ð¸Ñ‚Ðµ Ð½Ð°Ð¼ â€” Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ð¼ Ð² Ñ‚ÐµÑ‡ÐµÐ½Ð¸Ðµ 15 Ð¼Ð¸Ð½ÑƒÑ‚</li>
-</ul>
-</div>
-<div class="calc-form">
-<div class="calc-preview"><div class="stage lit" id="stage"><div class="scene-evening"></div><div class="light-spill"></div><div class="scene-flare"></div><div class="mirror" data-material="silver" id="motion-mirror"><span class="mirror-sheen"></span></div><div class="stage-label"><span id="motion-caption">ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¸Ðº Â· ÑÐµÑ€ÐµÐ±Ñ€Ð¾ Â· Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</span><span id="motion-dimensions">80 Ã— 180 ÑÐ¼</span></div></div><div class="motion-light-settings"><label for="brightness">Ð¯Ñ€ÐºÐ¾ÑÑ‚ÑŒ Ð²Ð¸Ð·ÑƒÐ°Ð»Ð¸Ð·Ð°Ñ†Ð¸Ð¸ <output id="brightnessValue">100%</output></label><input id="brightness" max="100" min="35" type="range" value="100"/><button id="replayLight" type="button">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚ÑŒ Ð²ÐºÐ»ÑŽÑ‡ÐµÐ½Ð¸Ðµ ÑÐ²ÐµÑ‚Ð°</button></div>
-<div class="mirror-wrap has-light warm" id="mirrorWrap">
-<svg aria-label="ÐŸÑ€ÐµÐ´Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€ Ð·ÐµÑ€ÐºÐ°Ð»Ð°" class="mirror-svg" id="mirrorSvg" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 170 240">
-<defs>
-<lineargradient id="glassGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#2d261b;stop-opacity:1"></stop>
-<stop offset="30%" style="stop-color:#1d1811;stop-opacity:1"></stop>
-<stop offset="60%" style="stop-color:#16120c;stop-opacity:1"></stop>
-<stop offset="100%" style="stop-color:#201b13;stop-opacity:1"></stop>
-</lineargradient>
-<lineargradient id="windowGrad" x1="0%" x2="0%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#5a4d3a;stop-opacity:0.35"></stop>
-<stop offset="40%" style="stop-color:#483d2c;stop-opacity:0.15"></stop>
-<stop offset="100%" style="stop-color:#362c1e;stop-opacity:0"></stop>
-</lineargradient>
-<lineargradient id="glareGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-<stop offset="45%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-<stop offset="50%" style="stop-color:#fff;stop-opacity:0.12"></stop>
-<stop offset="55%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-<stop offset="100%" style="stop-color:#fff;stop-opacity:0.0"></stop>
-</lineargradient>
-<radialgradient cx="80%" cy="20%" id="cornerGlow" r="60%">
-<stop offset="0%" style="stop-color:#fff;stop-opacity:0.08"></stop>
-<stop offset="100%" style="stop-color:#fff;stop-opacity:0"></stop>
-</radialgradient>
-<filter height="200%" id="ledGlow" width="200%" x="-50%" y="-50%">
-<fegaussianblur result="blur" stddeviation="8"></fegaussianblur>
-<femerge>
-<femergenode in="blur"></femergenode>
-<femergenode in="blur"></femergenode>
-<femergenode in="SourceGraphic"></femergenode>
-</femerge>
-</filter>
-<lineargradient id="bevelGrad" x1="0%" x2="100%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#7a6d5a;stop-opacity:0.6"></stop>
-<stop offset="50%" style="stop-color:#5a4d3a;stop-opacity:0.3"></stop>
-<stop offset="100%" style="stop-color:#362c1e;stop-opacity:0.6"></stop>
-</lineargradient>
-<lineargradient id="floorGrad" x1="0%" x2="0%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#2e271c;stop-opacity:0.6"></stop>
-<stop offset="100%" style="stop-color:#120f0b;stop-opacity:0"></stop>
-</lineargradient>
-</defs>
-</svg>
-</div>
-<div class="dim-labels" id="dimLabels">
-<span id="lblH">180 ÑÐ¼</span>
-<span id="lblW">80 ÑÐ¼</span>
-</div>
-</div>
-<form aria-label="ÐšÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚Ð¸ Ð·ÐµÑ€ÐºÐ°Ð»Ð°" id="quote-form">
-<div class="field">
-<label>ÐŸÐ¾Ð»Ð¾Ñ‚Ð½Ð¾, 4 Ð¼Ð¼</label>
-<div class="options">
-<label><input checked="" name="material" type="radio" value="silver"/><span>Ð¡ÐµÑ€ÐµÐ±Ñ€Ð¾</span></label>
-<label><input name="material" type="radio" value="graphite"/><span>Ð“Ñ€Ð°Ñ„Ð¸Ñ‚</span></label>
-<label><input name="material" type="radio" value="bronze"/><span>Ð‘Ñ€Ð¾Ð½Ð·Ð°</span></label>
-<label><input name="material" type="radio" value="crystal"/><span>ÐžÑÐ²ÐµÑ‚Ð»Ñ‘Ð½Ð½Ð¾Ðµ Crystalvision</span></label><label><input name="material" type="radio" value="antique"/><span>Ð¡Ð¾ÑÑ‚Ð°Ñ€ÐµÐ½Ð½Ð¾Ðµ</span></label><label><input name="material" type="radio" value="satinSilver"/><span>Ð¡Ð°Ñ‚Ð¸Ð½Ð°Ñ‚ ÑÐµÑ€ÐµÐ±Ñ€Ð¾</span></label><label><input name="material" type="radio" value="satinBronze"/><span>Ð¡Ð°Ñ‚Ð¸Ð½Ð°Ñ‚ Ð±Ñ€Ð¾Ð½Ð·Ð°</span></label><label><input name="material" type="radio" value="satinGraphite"/><span>Ð¡Ð°Ñ‚Ð¸Ð½Ð°Ñ‚ Ð³Ñ€Ð°Ñ„Ð¸Ñ‚</span></label><label><input name="material" type="radio" value="decorative"/><span>Ð”ÐµÐºÐ¾Ñ€Ð°Ñ‚Ð¸Ð²Ð½Ð¾Ðµ</span></label>
-</div><p class="form-hint">ÐžÑ‚Ñ‚ÐµÐ½ÐºÐ¸ Ð¿Ð¾ÐºÐ°Ð·Ð°Ð½Ñ‹ ÑƒÑÐ»Ð¾Ð²Ð½Ð¾. Ð¡Ð¾ÑÑ‚Ð°Ñ€ÐµÐ½Ð½Ð¾Ðµ Ð¸ Ð´ÐµÐºÐ¾Ñ€Ð°Ñ‚Ð¸Ð²Ð½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ â€” Ð¿Ð¾ Ð¾Ð±Ñ€Ð°Ð·Ñ†Ñƒ.</p>
-</div>
-<div class="field">
-<label>Ð¤Ð¾Ñ€Ð¼Ð° Ð·ÐµÑ€ÐºÐ°Ð»Ð°</label>
-<div class="options options--grid">
-<label><input checked="" name="shape" type="radio" value="rect"/><span>ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¸Ðº</span></label>
-<label><input name="shape" type="radio" value="arch"/><span>ÐÑ€Ð¾Ñ‡Ð½Ð¾Ðµ</span></label>
-<label><input name="shape" type="radio" value="rounded"/><span>Ð¡ÐºÑ€ÑƒÐ³Ð»Ñ‘Ð½Ð½Ñ‹Ðµ ÑƒÐ³Ð»Ñ‹</span></label>
-<label><input name="shape" type="radio" value="circle"/><span>ÐšÑ€ÑƒÐ³</span></label>
-<label><input name="shape" type="radio" value="oval"/><span>ÐžÐ²Ð°Ð»</span></label>
-<label><input name="shape" type="radio" value="curved"/><span>Ð¤Ð¸Ð³ÑƒÑ€Ð½Ð¾Ðµ â€” Ð²Ð¾Ð»Ð½Ð°</span></label>
-<label><input name="shape" type="radio" value="semicircle"/><span>ÐŸÐ¾Ð»ÑƒÐºÑ€ÑƒÐ³</span></label>
-<label><input name="shape" type="radio" value="double"/><span>Ð˜Ð· Ð´Ð²ÑƒÑ… Ñ‡Ð°ÑÑ‚ÐµÐ¹</span></label>
-<label class="semidouble-choice"><input name="shape" type="radio" value="semidouble"/><span><i aria-hidden="true" class="calc-shape-icon calc-shape-icon--semidouble"></i>ÐŸÐ¾Ð»ÑƒÐºÑ€ÑƒÐ³ Ð¸Ð· 2 Ñ‡Ð°ÑÑ‚ÐµÐ¹</span></label>
-</div>
-<p class="form-hint" hidden="" id="curved-note">ÐšÐ¾Ð½Ñ‚ÑƒÑ€ ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÑ‚ÑÑ Ð¿Ð¾ ÑÑÐºÐ¸Ð·Ñƒ. Ð¡Ñ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ ÑÐ»Ð¾Ð¶Ð½Ð¾Ð¹ Ñ„Ð¾Ñ€Ð¼Ñ‹ ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÑ‚ÑÑ Ñƒ Ð¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´Ð¸Ñ‚ÐµÐ»Ñ.</p>
-</div>
-<div class="form-row">
-<div class="field" id="fieldH">
-<label for="height" id="labelH">Ð’Ñ‹ÑÐ¾Ñ‚Ð°, ÑÐ¼</label>
-<div class="stepper">
-<button aria-label="Ð£Ð¼ÐµÐ½ÑŒÑˆÐ¸Ñ‚ÑŒ Ð½Ð° 1 ÑÐ¼" class="stepper-btn" data-adj="height" data-delta="-10" type="button">âˆ’</button>
-<input id="height" inputmode="decimal" min="30" name="height" pattern="[0-9]+([.,][0-9])?" step="0.1" type="text" value="180"/>
-<button aria-label="Ð£Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ñ‚ÑŒ Ð½Ð° 1 ÑÐ¼" class="stepper-btn" data-adj="height" data-delta="10" type="button">+</button>
-</div>
-</div>
-<div class="field" id="fieldW">
-<label for="width" id="labelW">Ð¨Ð¸Ñ€Ð¸Ð½Ð°, ÑÐ¼</label>
-<div class="stepper">
-<button aria-label="Ð£Ð¼ÐµÐ½ÑŒÑˆÐ¸Ñ‚ÑŒ Ð½Ð° 1 ÑÐ¼" class="stepper-btn" data-adj="width" data-delta="-10" type="button">âˆ’</button>
-<input id="width" inputmode="decimal" min="30" name="width" pattern="[0-9]+([.,][0-9])?" step="0.1" type="text" value="80"/>
-<button aria-label="Ð£Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ñ‚ÑŒ Ð½Ð° 1 ÑÐ¼" class="stepper-btn" data-adj="width" data-delta="10" type="button">+</button>
-</div>
-</div>
-</div>
-<div class="field hidden" id="rowH2">
-<label for="height2">Ð’Ñ‹ÑÐ¾Ñ‚Ð° Ð½Ð¸Ð¶Ð½ÐµÐ¹ Ñ‡Ð°ÑÑ‚Ð¸, ÑÐ¼</label>
-<div class="stepper">
-<button aria-label="Ð£Ð¼ÐµÐ½ÑŒÑˆÐ¸Ñ‚ÑŒ Ð½Ð° 1 ÑÐ¼" class="stepper-btn" data-adj="height2" data-delta="-10" type="button">âˆ’</button>
-<input id="height2" inputmode="decimal" min="1" name="height2" pattern="[0-9]+([.,][0-9])?" step="0.1" type="text" value="60"/>
-<button aria-label="Ð£Ð²ÐµÐ»Ð¸Ñ‡Ð¸Ñ‚ÑŒ Ð½Ð° 1 ÑÐ¼" class="stepper-btn" data-adj="height2" data-delta="10" type="button">+</button>
-</div>
-<p class="form-hint" id="w2hint">Ð¨Ð¸Ñ€Ð¸Ð½Ð° Ð½Ð¸Ð¶Ð½ÐµÐ¹ Ñ‡Ð°ÑÑ‚Ð¸ = ÑˆÐ¸Ñ€Ð¸Ð½Ðµ Ð²ÐµÑ€Ñ…Ð½ÐµÐ¹</p>
-</div>
-<div class="field">
-<label>ÐŸÐ¾Ð´ÑÐ²ÐµÑ‚ÐºÐ°</label>
-<div class="options">
-<label><input checked="" name="light" type="radio" value="on"/><span>Ð¡ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹</span></label>
-<label><input name="light" type="radio" value="off"/><span>Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸</span></label>
-</div>
-</div>
-<div class="field" id="blockLight">
-<label>Ð£Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ</label>
-<div class="options">
-<label><input checked="" name="ctrl" type="radio" value="wave"/><span>Ð’Ð·Ð¼Ð°Ñ…</span></label>
-<label><input name="ctrl" type="radio" value="touch"/><span>Ð¡ÐµÐ½ÑÐ¾Ñ€</span></label>
-<label><input name="ctrl" type="radio" value="remote"/><span>ÐŸÑƒÐ»ÑŒÑ‚</span></label>
-<label><input name="ctrl" type="radio" value="smart"/><span>Ð£Ð¼Ð½Ñ‹Ð¹ Ð´Ð¾Ð¼</span></label>
-</div>
-</div>
-<div class="field" id="blockColor">
-<label>Ð¦Ð²ÐµÑ‚ ÑÐ²ÐµÑ‚Ð°</label>
-<div class="options">
-<label><input checked="" name="clr" type="radio" value="warm"/><span>Ð¢Ñ‘Ð¿Ð»Ñ‹Ð¹</span></label>
-<label><input name="clr" type="radio" value="cold"/><span>Ð¥Ð¾Ð»Ð¾Ð´Ð½Ñ‹Ð¹</span></label>
-<label><input name="clr" type="radio" value="neutral"/><span>ÐÐµÐ¹Ñ‚Ñ€Ð°Ð»ÑŒÐ½Ñ‹Ð¹</span></label>
-</div>
-</div>
-<div class="field">
-<label>ÐšÑ€Ð¾Ð¼ÐºÐ°</label>
-<div class="options">
-<label><input name="edge" type="radio" value="grind"/><span>ÐžÐ±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ° Ð¾Ñ‚ Ð¿Ð¾Ñ€ÐµÐ·Ð¾Ð²</span></label>
-<label><input checked="" name="edge" type="radio" value="polish"/><span>ÐŸÐ¾Ð»Ð¸Ñ€Ð¾Ð²ÐºÐ°</span></label>
-</div>
-</div>
-<div class="field">
-<label>Ð”Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾</label>
-<div class="options options--checks">
-<label id="installOpt"><input name="option" type="checkbox" value="install"/><span>Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ°</span></label>
-<div class="install-info hidden" id="installInfo">Ð¡ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ â€” ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð½Ð° ÐºÑ€ÐµÐ¿Ñ‘Ð¶. Ð‘ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ â€” Ð½Ð° ÐºÑ€ÐµÐ¿Ñ‘Ð¶ Ð¸Ð»Ð¸ Ð¿Ñ€Ð¸ÐºÐ»ÐµÐ¸Ð²Ð°Ð½Ð¸Ðµ. Ð’Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð°Ñ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° ÑƒÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð² Ð¸Ñ‚Ð¾Ð³Ð¾Ð²Ð¾Ð¹ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚Ð¸.</div>
-<label id="deliveryOpt"><input name="option" type="checkbox" value="delivery"/><span>Ð”Ð¾ÑÑ‚Ð°Ð²ÐºÐ°</span></label><div class="field" hidden="" id="deliveryRegionField"><label for="delivery-region">ÐšÑƒÐ´Ð° Ð´Ð¾ÑÑ‚Ð°Ð²Ð¸Ñ‚ÑŒ?</label><select id="delivery-region" style="width:100%;padding:12px;font:inherit"><option value="stavropol">Ð¡Ñ‚Ð°Ð²Ñ€Ð¾Ð¿Ð¾Ð»ÑŒ</option><option value="region">ÐŸÐ¾ Ð¡Ñ‚Ð°Ð²Ñ€Ð¾Ð¿Ð¾Ð»ÑŒÑÐºÐ¾Ð¼Ñƒ ÐºÑ€Ð°ÑŽ</option><option value="other">Ð”Ñ€ÑƒÐ³Ð¾Ð¹ Ð°Ð´Ñ€ÐµÑ â€” Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾</option></select></div>
-<label id="filmOpt"><input name="option" type="checkbox" value="film"/><span>Ð‘Ñ€Ð¾Ð½ÐµÐ¿Ð»Ñ‘Ð½ÐºÐ°</span></label>
-<label id="ledProfileOpt"><input name="option" type="checkbox" value="led-profile"/><span>Ð¡Ð²ÐµÑ‚Ð¾Ð´Ð¸Ð¾Ð´Ð½Ð°Ñ Ð»ÐµÐ½Ñ‚Ð° Ð² Ð¿Ñ€Ð¾Ñ„Ð¸Ð»Ðµ</span></label>
-<label><input name="option" type="checkbox" value="heat"/><span>ÐŸÐ¾Ð´Ð¾Ð³Ñ€ÐµÐ² 400Ã—600 Ð¼Ð¼</span></label>
-</div>
-</div>
-<div class="field" id="reinfOpt">
-<label for="reinf">Ð£ÑÐ¸Ð»ÐµÐ½Ð¸Ðµ ÑÐ·Ð°Ð´Ð¸</label>
-<select id="reinf" disabled aria-label="ÐžÐ±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ðµ ÑƒÑÐ¸Ð»ÐµÐ½Ð¸Ðµ ÑÐ·Ð°Ð´Ð¸"><option value="auto">ÐŸÐ¾ Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð°Ð¼ ÑÑ‚Ð°Ð²Ñ€Ð¾Ð¿Ð¾Ð»ÑŒÑÐºÐ¾Ð³Ð¾ Ð¿Ñ€Ð°Ð¹ÑÐ°</option></select>
-<p class="form-hint">ÐÐ»ÑŽÐ¼Ð¸Ð½Ð¸ÐµÐ²Ñ‹Ð¹ ÐºÐ°Ñ€ÐºÐ°Ñ ÑƒÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð¿Ð¾ ÑÑ‚Ð°Ð²Ñ€Ð¾Ð¿Ð¾Ð»ÑŒÑÐºÐ¾Ð¼Ñƒ Ð¿Ñ€Ð°Ð¹ÑÑƒ, ÐºÐ¾Ð³Ð´Ð° Ñ‚Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ Ð¿Ð¾ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñƒ.</p>
-</div>
-<div class="field" id="faceFrameOpt">
-<label>ÐÐ»ÑŽÐ¼Ð¸Ð½Ð¸ÐµÐ²Ð°Ñ Ñ€Ð°Ð¼Ð°</label>
-<div class="options">
-<label><input checked="" name="face-frame" type="radio" value="none"/><span>Ð‘ÐµÐ· Ñ€Ð°Ð¼Ñ‹</span></label>
-<label><input name="face-frame" type="radio" value="white"/><span>Ð‘ÐµÐ»Ð°Ñ</span></label>
-<label><input name="face-frame" type="radio" value="black"/><span>Ð§Ñ‘Ñ€Ð½Ð°Ñ</span></label>
-<label><input name="face-frame" type="radio" value="gold"/><span>Ð—Ð¾Ð»Ð¾Ñ‚Ð°Ñ</span></label>
-</div>
-<p class="form-hint">Ð Ð°Ð¼Ð° Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð° Ð´Ð»Ñ Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¸ÐºÐ° Ð¸ Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¸ÐºÐ° Ð¸Ð· Ð´Ð²ÑƒÑ… Ñ‡Ð°ÑÑ‚ÐµÐ¹. ÐŸÑ€Ð¸ÐºÐ»ÐµÐ¸Ð²Ð°ÐµÑ‚ÑÑ Ð¿Ð¾ Ð¿ÐµÑ€Ð¸Ð¼ÐµÑ‚Ñ€Ñƒ Ñ Ð»Ð¸Ñ†ÐµÐ²Ð¾Ð¹ ÑÑ‚Ð¾Ñ€Ð¾Ð½Ñ‹.</p>
-</div>
-<div aria-live="polite" class="calc-result" id="calc-result">
-<div>
-<span class="calc-result-label">Ð˜Ñ‚Ð¾Ð³Ð¾Ð²Ð°Ñ Ñ†ÐµÐ½Ð° Ð·ÐµÑ€ÐºÐ°Ð»Ð°</span>
-<div class="calc-result-size" id="r-size"></div>
-</div>
-<strong id="r-sum">â€”</strong>
-<div class="calc-included" id="r-inc"></div>
-<div class="calc-cta">
-<a class="calc-btn calc-btn-max" href="#" id="r-cta" rel="noopener" target="_blank">Ð—Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð² MAX</a>
-<a class="calc-btn calc-btn-call" href="tel:+79340298528">ÐŸÐ¾Ð·Ð²Ð¾Ð½Ð¸Ñ‚ÑŒ</a>
-</div>
-</div>
-<button class="button" type="submit">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ
-              <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</button>
-<a class="calc-avito" href="https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760" rel="noopener" target="_blank">
-<svg aria-hidden="true" fill="none" viewbox="0 0 20 20"><path d="M10 2c-3 0-5 2-5 5 0 2.3 1.5 4.3 3.5 5l-.7 4.5L10 15.5l2.2 1-1-4.5C13.5 11.3 15 9.3 15 7c0-3-2-5-5-5zm-2 5a2 2 0 1 1 4 0 2 2 0 0 1-4 0z" fill="currentColor"></path></svg>
-              ÐÐ°ÑˆÐµ Ð¾Ð±ÑŠÑÐ²Ð»ÐµÐ½Ð¸Ðµ Ð½Ð° ÐÐ²Ð¸Ñ‚Ð¾
-            </a>
-<p class="form-disclaimer">Ð¡Ñ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð·ÐµÑ€ÐºÐ°Ð»Ð°, ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸ Ð¸ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð¿Ð¾ÐºÐ°Ð·Ð°Ð½Ð° Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾. ÐžÑ€Ð¸ÐµÐ½Ñ‚Ð¸Ñ€Ð¾Ð²Ð¾Ñ‡Ð½Ð°Ñ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð¿Ð¾ Ð°Ð´Ñ€ÐµÑÑƒ. Ð¤Ð°ÐºÑ‚Ð¸Ñ‡ÐµÑÐºÑƒÑŽ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ð¿Ñ€Ð¸ Ð·Ð°ÐºÐ°Ð·Ðµ.</p>
-<p class="calc-call-line">ÐÐµ ÑƒÐ²ÐµÑ€ÐµÐ½Ñ‹ Ð² Ñ€Ð°ÑÑ‡Ñ‘Ñ‚Ðµ? <a href="tel:+79340298528">ÐŸÐ¾Ð·Ð²Ð¾Ð½Ð¸Ñ‚Ðµ: +7 (934) 029-85-28</a></p>
-</form>
-</div>
-</div>
-</section>
-
-<!-- ============ INTRO ============ -->
-<section aria-label="Ðž Ð¿Ð¾Ð´Ñ…Ð¾Ð´Ðµ" class="container intro">
-<h2>Ð˜Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð·ÐµÑ€ÐºÐ°Ð»<br/>Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼.</h2>
-<div>
-<p class="lead">ÐžÑ‚ ÐºÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ð¾Ð³Ð¾ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð² Ð²Ð°Ð½Ð½ÑƒÑŽ Ð´Ð¾ Ð±Ð¾Ð»ÑŒÑˆÐ¾Ð³Ð¾ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ð½Ð¾Ð³Ð¾ Ð°ÐºÑ†ÐµÐ½Ñ‚Ð°. ÐŸÐ¾Ð¼Ð¾Ð¶ÐµÐ¼ Ð²Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ñ„Ð¾Ñ€Ð¼Ñƒ, Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ Ð¸ ÐºÑ€ÐµÐ¿Ð»ÐµÐ½Ð¸Ðµ â€” Ð¸ Ð±ÐµÑ€ÐµÐ¶Ð½Ð¾ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ð¼.</p>
-<p>ÐžÑÐ½Ð¾Ð²Ð½Ð°Ñ Ð·Ð¾Ð½Ð° Ð²Ñ‹ÐµÐ·Ð´Ð° â€” ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð‘ÑƒÐ³Ñ€Ñ‹, ÐÐ¾Ð²Ð¾Ðµ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾ Ð¸ ÑÐµÐ²ÐµÑ€ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ð°. Ð”Ð»Ñ Ð·Ð°ÐºÐ°Ð·Ð° ÑƒÐºÐ°Ð¶Ð¸Ñ‚Ðµ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð¸ Ð°Ð´Ñ€ÐµÑ: Ð·Ð°Ñ€Ð°Ð½ÐµÐµ ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ð·Ð°Ð¼ÐµÑ€, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÑƒ Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶. Ð’Ñ‹ÐµÐ·Ð´ Ð² Ð´Ñ€ÑƒÐ³Ð¸Ðµ Ñ€Ð°Ð¹Ð¾Ð½Ñ‹ ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ð° Ð¾Ð±ÑÑƒÐ¶Ð´Ð°ÐµÐ¼ Ð¸Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ð¾.</p>
-<a class="text-link" href="#about">Ðž Ð½Ð°ÑˆÐµÐ¼ Ð¿Ð¾Ð´Ñ…Ð¾Ð´Ðµ
-          <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-</section>
-<!-- ============ PRODUCTS ============ -->
-<section aria-labelledby="products-title" class="section products" id="products">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">ÐšÐ¾Ð»Ð»ÐµÐºÑ†Ð¸Ð¸ Ð¸ Ð¸Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ðµ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ñ‹</p>
-<h2 class="display" id="products-title">Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð´Ð»Ñ Ð²Ð°ÑˆÐµÐ³Ð¾ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ð°</h2>
-</div>
-<p class="section-copy">ÐžÑ‚ Ð»Ð°ÐºÐ¾Ð½Ð¸Ñ‡Ð½Ñ‹Ñ… Ñ€ÐµÑˆÐµÐ½Ð¸Ð¹ Ð´Ð¾ ÑÐ»Ð¾Ð¶Ð½Ñ‹Ñ… Ñ„Ð¾Ñ€Ð¼. Ð Ð°ÑÐºÑ€Ð¾Ð¹, Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ° ÐºÑ€Ð¾Ð¼ÐºÐ¸ Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ â€” Ð² ÑÐ¾Ð±ÑÑ‚Ð²ÐµÐ½Ð½Ð¾Ð¹ Ð¼Ð°ÑÑ‚ÐµÑ€ÑÐºÐ¾Ð¹.</p>
-</div>
-<div class="product-grid">
-<article class="product">
-<img alt="ÐŸÑ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ñ‚Ñ‘Ð¼Ð½Ð¾Ð¹ ÑÑ‚ÐµÐ½Ðµ" loading="lazy" src="assets/projects/bathroom-dark.webp"/>
-<div class="product-copy">
-<h3><a href="zerkala-s-podsvetkoy-murino.html">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð·</a></h3>
-<p>COB-Ð»ÐµÐ½Ñ‚Ð° 320 LED/Ð¼ â€” Ñ€Ð¾Ð²Ð½Ñ‹Ð¹ ÑÐ²ÐµÑ‚ Ð±ÐµÐ· Ñ‚Ð¾Ñ‡ÐµÐº Ð¸ Ñ‚Ñ‘Ð¼Ð½Ñ‹Ñ… Ð·Ð¾Ð½.</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ ÐºÑ€ÑƒÐ³Ð»Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ ÐºÐ¾Ð½ÑÐ¾Ð»ÑŒÑŽ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¼ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ðµ" loading="lazy" src="assets/projects/round-composition.webp"/>
-<div class="product-copy">
-<h3>Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸</h3>
-<p>ÐÐ°ÑÑ‚ÐµÐ½Ð½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ Ð¿Ð¾ Ð¸Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼: Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ñ‹Ðµ, ÐºÑ€ÑƒÐ³Ð»Ñ‹Ðµ Ð¸ Ð¾Ð²Ð°Ð»ÑŒÐ½Ñ‹Ðµ.</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² ÑÐ²ÐµÑ‚Ð»Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" loading="lazy" src="assets/projects/hallway-light.webp"/>
-<div class="product-copy">
-<h3>Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</h3>
-<p>Ð Ð¾ÑÑ‚Ð¾Ð²Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð´Ð»Ñ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹, ÑÐ¿Ð°Ð»ÑŒÐ½Ð¸ Ð¸ Ð³Ð°Ñ€Ð´ÐµÑ€Ð¾Ð±Ð½Ð¾Ð¹. Ð Ð°Ð·Ð¼ÐµÑ€, Ñ„Ð¾Ñ€Ð¼Ñƒ Ð¸ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ Ð¿Ð¾Ð´Ð±Ð¸Ñ€Ð°ÐµÐ¼ Ð¿Ð¾Ð´ Ð¼ÐµÑÑ‚Ð¾ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸.</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="ÐšÐ¾Ð¼Ð¿Ð°ÐºÑ‚Ð½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹" loading="lazy" src="assets/projects/bathroom-compact.webp"/>
-<div class="product-copy">
-<h3>Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹</h3>
-<p>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð²Ð°Ð½Ð½ÑƒÑŽ Ð¿Ð¾ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼ ÑÑ‚ÐµÐ½Ñ‹ Ð¸Ð»Ð¸ Ñ‚ÑƒÐ¼Ð±Ñ‹: Ñ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸Ð»Ð¸ Ð±ÐµÐ·. ÐŸÐ¾Ð´Ð¾Ð³Ñ€ÐµÐ² Ð¾Ñ‚ Ð·Ð°Ð¿Ð¾Ñ‚ÐµÐ²Ð°Ð½Ð¸Ñ â€” Ð´Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð°Ñ Ð¾Ð¿Ñ†Ð¸Ñ.</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² ÑÐ¾Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½Ð¾Ð¹ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹" loading="lazy" src="assets/projects/hallway-loft.webp"/>
-<div class="product-copy">
-<h3>Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð´Ð»Ñ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹</h3>
-<p>Ð‘Ð¾Ð»ÑŒÑˆÐ¸Ðµ Ð½Ð°ÑÑ‚ÐµÐ½Ð½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð² ÐºÐ¾Ñ€Ð¸Ð´Ð¾Ñ€ Ð¸ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÑƒÑŽ, Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð±ÐµÐ·. Ð¡Ð¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¸ ÑÐ¿Ð¾ÑÐ¾Ð± ÐºÑ€ÐµÐ¿Ð»ÐµÐ½Ð¸Ñ.</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¾Ñ‚ Ð¿Ð¾Ð»Ð° Ð¿Ð¾Ñ‡Ñ‚Ð¸ Ð´Ð¾ Ð¿Ð¾Ñ‚Ð¾Ð»ÐºÐ° Ð² Ð¶Ð¸Ð»Ð¾Ð¹ ÐºÐ¾Ð¼Ð½Ð°Ñ‚Ðµ" loading="lazy" src="assets/projects/living-room-full-height.webp"/>
-<div class="product-copy">
-<h3>Ð˜Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€Ð½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð°</h3>
-<p>Ð’Ñ‹Ñ€Ð°Ð·Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ðµ ÐºÐ¾Ð¼Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ð¸ Ð´Ð»Ñ Ð¶Ð¸Ð»Ñ‹Ñ… Ð¸ Ð¾Ð±Ñ‰ÐµÑÑ‚Ð²ÐµÐ½Ð½Ñ‹Ñ… Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð².</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="ÐšÑ€ÑƒÐ³Ð»Ð°Ñ Ð·ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ ÐºÐ¾Ð¼Ð¿Ð¾Ð·Ð¸Ñ†Ð¸Ñ Ð½ÐµÑÑ‚Ð°Ð½Ð´Ð°Ñ€Ñ‚Ð½Ð¾Ð¹ Ñ„Ð¾Ñ€Ð¼Ñ‹" loading="lazy" src="assets/projects/round-composition.webp"/>
-<div class="product-copy">
-<h3>ÐšÑ€ÑƒÐ³Ð»Ñ‹Ðµ, Ð¾Ð²Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ð¸ Ñ„Ð¸Ð³ÑƒÑ€Ð½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð°</h3>
-<p>ÐšÑ€ÑƒÐ³Ð»Ñ‹Ðµ Ð¸ Ð¾Ð²Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð°, Ð°Ñ€ÐºÐ¸, Ð¿Ð¾Ð»ÑƒÐºÑ€ÑƒÐ³Ð¸ Ð¸ Ñ„Ð¸Ð³ÑƒÑ€Ð½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾ ÑÑÐºÐ¸Ð·Ñƒ. Ð’Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ÑÑ‚ÑŒ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ ÑÐ»Ð¾Ð¶Ð½Ð¾Ð³Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ð° ÑƒÑ‚Ð¾Ñ‡Ð½ÑÐµÐ¼ Ð¿Ñ€Ð¸ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚Ðµ.</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-<article class="product">
-<img alt="Ð’Ñ‹ÑÐ¾ÐºÐ¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ñ‚Ñ‘Ð¿Ð»Ð¾Ð¹ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¿Ð¾ Ð¸Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ñ‹Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼" loading="lazy" src="assets/projects/hallway-warm.webp"/>
-<div class="product-copy">
-<h3>ÐŸÐ¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼</h3>
-<p>ÐšÐ°Ð¶Ð´Ñ‹Ð¹ Ð¼Ð¸Ð»Ð»Ð¸Ð¼ÐµÑ‚Ñ€ Ð¿Ð¾Ð´ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»ÐµÐ¼: Ð¾Ñ‚ Ð·Ð°Ð¼ÐµÑ€Ð° Ð´Ð¾ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶Ð°.</p>
-<a class="text-link" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg></a>
-</div>
-</article>
-</div>
-</div>
-</section>
-
-<!-- ============ NUMBERS ============ -->
-<section class="numbers">
-<div class="container numbers-grid">
-<div class="numbers-label">ÐÐµ Ñ‚Ð¸Ñ€Ð°Ð¶Ð¸Ñ€ÑƒÐµÐ¼. <strong>Ð¡Ð¾Ð±Ð¸Ñ€Ð°ÐµÐ¼ Ð¿Ð¾Ð´ Ð²Ð°Ñˆ Ð¿Ñ€Ð¾ÐµÐºÑ‚.</strong></div>
-<div><p class="display">320</p><p>LED Ð½Ð° Ð¼ÐµÑ‚Ñ€ COB-Ð»ÐµÐ½Ñ‚Ñ‹</p></div>
-<div><p class="display">2 Ð´Ð½Ñ</p><p>Ð¼Ð¸Ð½Ð¸Ð¼Ð°Ð»ÑŒÐ½Ñ‹Ð¹ ÑÑ€Ð¾Ðº Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ</p></div>
-<div><p class="display">2 Ð³Ð¾Ð´Ð°</p><p>Ð³Ð°Ñ€Ð°Ð½Ñ‚Ð¸Ñ Ð½Ð° Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ</p></div>
-</div>
-</section>
-<!-- ============ BENEFITS ============ -->
-<section aria-labelledby="benefits-title" class="section">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Ð”ÐµÑ‚Ð°Ð»Ð¸, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ðµ Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»ÑÑŽÑ‚ ÐºÐ°Ñ‡ÐµÑÑ‚Ð²Ð¾</p>
-<h2 class="display" id="benefits-title">ÐŸÐ¾Ñ‡ÐµÐ¼Ñƒ Ð²Ñ‹Ð±Ð¸Ñ€Ð°ÑŽÑ‚ Ð½Ð°Ñ</h2>
-</div>
-<p class="section-copy">Ð’Ð¸Ð´Ð¸Ð¼ Ð¿Ñ€Ð¾ÐµÐºÑ‚ Ñ†ÐµÐ»Ð¸ÐºÐ¾Ð¼ Ð¸ Ð¾Ñ‚Ð²ÐµÑ‡Ð°ÐµÐ¼ Ð·Ð° Ñ€ÐµÐ·ÑƒÐ»ÑŒÑ‚Ð°Ñ‚: Ð¾Ñ‚ Ð¿ÐµÑ€Ð²Ð¾Ð¹ Ð¸Ð´ÐµÐ¸ Ð´Ð¾ Ñ‚Ð¾Ñ‡Ð½Ð¾Ð¹ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ¸.</p>
-</div>
-<div class="benefits-grid">
-<article class="benefit"><span class="number">01</span><h3>Ð›ÑŽÐ±Ñ‹Ðµ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¾Ñ‚ 30 ÑÐ¼ Ð´Ð¾ 3,2 Ð¼</h3></article>
-<article class="benefit"><span class="number">02</span><h3>LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ° COB Ð±ÐµÐ· Ñ‚Ð¾Ñ‡ÐµÐº</h3></article>
-<article class="benefit"><span class="number">03</span><h3>Ð¨Ð»Ð¸Ñ„Ð¾Ð²ÐºÐ° Ð¸ Ð¿Ð¾Ð»Ð¸Ñ€Ð¾Ð²ÐºÐ°</h3></article>
-<article class="benefit"><span class="number">04</span><h3>Ð‘Ñ€Ð¾Ð½ÐµÐ¿Ð»Ñ‘Ð½ÐºÐ° Ð¾Ñ‚ Ð¾ÑÐºÐ¾Ð»ÐºÐ¾Ð²</h3></article>
-<article class="benefit"><span class="number">05</span><h3>ÐŸÐ¾Ð´Ð¾Ð³Ñ€ÐµÐ² â€” Ð½Ðµ Ð·Ð°Ð¿Ð¾Ñ‚ÐµÐ²Ð°ÐµÑ‚</h3></article>
-<article class="benefit"><span class="number">06</span><h3>Ð—Ð°Ð¼ÐµÑ€ Ð¸ ÐºÐ¾Ð½ÑÑƒÐ»ÑŒÑ‚Ð°Ñ†Ð¸Ñ</h3></article>
-<article class="benefit"><span class="number">07</span><h3>Ð”Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¿Ð¾ ÐœÑƒÑ€Ð¸Ð½Ð¾</h3></article>
-<article class="benefit"><span class="number">08</span><h3>Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ° Ð¿Ð¾Ð´ ÐºÐ»ÑŽÑ‡</h3></article>
-</div>
-</div>
-</section>
-
-<!-- ============ REVIEWS ============ -->
-<section aria-labelledby="avito-reviews-title" class="section avito-reviews" id="avito-reviews">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">ÐžÑ‚Ð·Ñ‹Ð²Ñ‹ Ð¿Ð¾ÐºÑƒÐ¿Ð°Ñ‚ÐµÐ»ÐµÐ¹</p>
-<h2 class="display" id="avito-reviews-title">ÐžÑ‚Ð·Ñ‹Ð²Ñ‹ ÐºÐ»Ð¸ÐµÐ½Ñ‚Ð¾Ð² Ñ ÐÐ²Ð¸Ñ‚Ð¾</h2>
-</div>
-<p class="section-copy">Ð ÐµÐ°Ð»ÑŒÐ½Ñ‹Ðµ Ð¾Ñ‚Ð·Ñ‹Ð²Ñ‹ Ð½Ð°ÑˆÐ¸Ñ… ÐºÐ»Ð¸ÐµÐ½Ñ‚Ð¾Ð² Ñ Ð¾Ð±ÑŠÑÐ²Ð»ÐµÐ½Ð¸Ñ Ð½Ð° ÐÐ²Ð¸Ñ‚Ð¾. Ð ÐµÐ¹Ñ‚Ð¸Ð½Ð³ 5.0 Ð¸Ð· 5.</p>
-</div>
-<div class="avito-reviews-grid">
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð’Ð¿ÐµÑ‡Ð°Ñ‚Ð»ÐµÐ½Ð¸Ñ Ð¾ÑÑ‚Ð°Ð»Ð¸ÑÑŒ Ð¾Ñ‚Ð»Ð¸Ñ‡Ð½Ñ‹Ðµ! Ð¡Ð¿Ð¸ÑÐ°Ð»Ð¸ÑÑŒ, Ð¿Ð¾ Ð¾Ð¿Ð¸ÑÐ°Ð½Ð¸ÑŽ Ñ‚Ð¾Ð³Ð¾, Ñ‡Ñ‚Ð¾ Ñ Ñ…Ð¾Ñ‡Ñƒ, Ð²ÑÑ‘ ÑÐ´ÐµÐ»Ð°Ð»Ð¸ Ñ‚Ð¾Ñ‡Ð½Ð¾ Ð¸ Ð² ÑÑ€Ð¾Ðº.</blockquote>
-<figcaption>ÐÐ½Ñ‚Ð¾Ð½ Â· 19 Ð°Ð¿Ñ€ÐµÐ»Ñ</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð¥Ð¾Ñ€Ð¾ÑˆÐ¸Ð¹ Ð¾Ñ‚Ð²ÐµÑ‚ÑÑ‚Ð²ÐµÐ½Ð½Ñ‹Ð¹ Ð¼Ð°ÑÑ‚ÐµÑ€. Ð—Ð°ÐºÐ°Ð· Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÐµÐ½. Ð¯ Ð´Ð¾Ð²Ð¾Ð»ÑŒÐ½Ð°.</blockquote>
-<figcaption>Ð•ÐºÐ°Ñ‚ÐµÑ€Ð¸Ð½Ð° Â· 15 Ð°Ð¿Ñ€ÐµÐ»Ñ</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð’ÑÐµ Ð¾Ñ‡ÐµÐ½ÑŒ Ð¿Ð¾Ð½Ñ€Ð°Ð²Ð¸Ð»Ð¾ÑÑŒ. Ð¡Ð¿Ð°ÑÐ¸Ð±Ð¾ Ð·Ð° Ð²Ð°ÑˆÑƒ Ñ€Ð°Ð±Ð¾Ñ‚Ñƒ. Ð’ÑÑ‘ Ð±Ñ‹ÑÑ‚Ñ€Ð¾, ÐºÐ°Ñ‡ÐµÑÑ‚Ð²ÐµÐ½Ð½Ð¾ Ð¸ Ð² ÑÑ€Ð¾Ðº.</blockquote>
-<figcaption>Ð­Ð»ÑŒÐ¼Ð°Ñ€ Â· 27 Ð½Ð¾ÑÐ±Ñ€Ñ</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð—Ð°ÐºÐ°Ð·Ð°Ð» 2-Ñ… ÐºÐ¾Ð¼Ð¿Ð¾Ð½ÐµÐ½Ñ‚Ð½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¿Ð¾ ÑÐ²Ð¾ÐµÐ¼Ñƒ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñƒ. Ð’ÑÑ‘ ÑÐ´ÐµÐ»Ð°Ð»Ð¸, Ð¿Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ ÑƒÑÑ‚Ñ€Ð¾Ð¸Ð»Ð¾ Ð¸ Ð¿Ð¾ Ñ†ÐµÐ½Ðµ Ñ‚Ð¾Ð¶Ðµ. Ð¡Ð¿Ð°ÑÐ¸Ð±Ð¾, Ñ€ÐµÐºÐ¾Ð¼ÐµÐ½Ð´ÑƒÑŽ.</blockquote>
-<figcaption>Ð¡ÐµÑ€Ð³ÐµÐ¹ Â· 23 Ð½Ð¾ÑÐ±Ñ€Ñ</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>ÐžÑ‡ÐµÐ½ÑŒ Ð´Ð¾Ð²Ð¾Ð»ÑŒÐ½Ñ‹ Ð·Ð°ÐºÐ°Ð·Ð¾Ð¼. Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð¸Ð»Ð¸ Ð¾Ñ‡ÐµÐ½ÑŒ Ð±Ñ‹ÑÑ‚Ñ€Ð¾ Ð¸ ÐºÐ°Ñ‡ÐµÑÑ‚Ð²ÐµÐ½Ð½Ð¾. Ð¤Ð¾Ñ€Ð¼Ñƒ ÑÐ´ÐµÐ»Ð°Ð»Ð¸ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ð»Ð¸ Ð¿Ð¾ Ð½Ð°ÑˆÐµÐ¼Ñƒ Ñ„Ð¾Ñ‚Ð¾ Ð·Ð° 4 Ð´Ð½Ñ. Ð¦ÐµÐ½Ð¾Ð¹ Ð¾ÑÑ‚Ð°Ð»Ð¸ÑÑŒ Ð´Ð¾Ð²Ð¾Ð»ÑŒÐ½Ñ‹. Ð ÐµÐºÐ¾Ð¼ÐµÐ½Ð´ÑƒÑŽ.</blockquote>
-<figcaption>ÐšÐ»Ð¸ÐµÐ½Ñ‚ Â· ÐÐ²Ð¸Ñ‚Ð¾</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð¡Ð¿Ð°ÑÐ¸Ð±Ð¾, Ð²ÑÑ‘ ÐºÐ°Ðº Ð¾Ð³Ð¾Ð²Ð°Ñ€Ð¸Ð²Ð°Ð»Ð¾ÑÑŒ.</blockquote>
-<figcaption>ÐšÑ€Ð¸ÑÑ‚Ð¸Ð½Ð° Â· 22 Ð°Ð¿Ñ€ÐµÐ»Ñ</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð ÐµÐ±ÑÑ‚Ð° ÑÑƒÐ¿ÐµÑ€. Ð¡Ð¾Ð²ÐµÑ‚ÑƒÑŽ.</blockquote>
-<figcaption>ÐžÐ³Ð°Ð½Ð½ÐµÑ Â· 20 Ð°Ð¿Ñ€ÐµÐ»Ñ</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð‘Ð¾Ð»ÑŒÑˆÐ¾Ðµ ÑÐ¿Ð°ÑÐ¸Ð±Ð¾! Ð’ÑÑ‘ Ð¾Ñ‚Ð»Ð¸Ñ‡Ð½Ð¾ Ð¸ ÐºÐ°Ñ‡ÐµÑÑ‚Ð²ÐµÐ½Ð½Ð¾. Ð Ð³Ð»Ð°Ð²Ð½Ð¾Ðµ â€” Ð¾Ñ‡ÐµÐ½ÑŒ Ð±Ñ‹ÑÑ‚Ñ€Ð¾! Ð ÐµÐºÐ¾Ð¼ÐµÐ½Ð´ÑƒÑŽ.</blockquote>
-<figcaption>ÐœÐ°Ðº Â· 14 Ð¸ÑŽÐ½Ñ</figcaption>
-</figure>
-<figure class="avito-review">
-<div aria-label="ÐžÑ†ÐµÐ½ÐºÐ° 5 Ð¸Ð· 5" class="avito-review-stars">â˜…â˜…â˜…â˜…â˜…</div>
-<blockquote>Ð’ÑÐµ Ð¾Ñ‚Ð»Ð¸Ñ‡Ð½Ð¾, Ð²Ñ‹Ð¿Ð¾Ð»Ð½Ð¸Ð»Ð¸ ÐºÐ°Ñ‡ÐµÑÑ‚Ð²ÐµÐ½Ð½Ð¾, ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð¿Ñ€Ð¸ÑÑ‚Ð½Ð°Ñ. Ð ÐµÐºÐ¾Ð¼ÐµÐ½Ð´ÑƒÑŽ.</blockquote>
-<figcaption>Alina Â· 14 Ð¸ÑŽÐ½Ñ</figcaption>
-</figure>
-</div>
-<div class="avito-reviews-foot">
-<a class="button button--light" href="https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760" rel="noopener" target="_blank">Ð§Ð¸Ñ‚Ð°Ñ‚ÑŒ Ð²ÑÐµ Ð¾Ñ‚Ð·Ñ‹Ð²Ñ‹ Ð½Ð° ÐÐ²Ð¸Ñ‚Ð¾
-            <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-</div>
-</section>
-<!-- ============ QUOTE ============ -->
-<section class="quote">
-<div class="container quote-grid">
-<div>
-<p class="eyebrow">ÐÐ°Ñˆ Ð¿Ñ€Ð¸Ð½Ñ†Ð¸Ð¿</p>
-<p class="quote-mark">â€œ</p>
-<blockquote>Ð’ Ñ…Ð¾Ñ€Ð¾ÑˆÐµÐ¼ Ð·ÐµÑ€ÐºÐ°Ð»Ðµ Ð½ÐµÑ‚ ÐºÐ¾Ð¼Ð¿Ñ€Ð¾Ð¼Ð¸ÑÑÐ° Ð¼ÐµÐ¶Ð´Ñƒ Ñ‚ÐµÑ…Ð½Ð¾Ð»Ð¾Ð³Ð¸ÐµÐ¹ Ð¸ ÐºÑ€Ð°ÑÐ¾Ñ‚Ð¾Ð¹.</blockquote>
-<p class="quote-attribution">ÐšÐ¾Ð¼Ð°Ð½Ð´Ð° Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro Â· Ð¾Ñ‚ ÑÑÐºÐ¸Ð·Ð° Ð´Ð¾ Ð¸Ð´ÐµÐ°Ð»ÑŒÐ½Ð¾ Ñ‡Ð¸ÑÑ‚Ð¾Ð³Ð¾ Ð¾Ñ‚Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ</p>
-</div>
-<div class="quote-aside">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ñ‚Ñ‘Ð¼Ð½Ð¾Ð¹ ÑÑ‚ÐµÐ½Ðµ" loading="lazy" src="assets/projects/bathroom-dark.webp"/>
-<p class="caption"><strong>Ð ÑƒÑ‡Ð½Ð¾Ð¹ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»ÑŒ</strong>ÐšÐ°Ð¶Ð´Ð°Ñ ÐºÑ€Ð¾Ð¼ÐºÐ° Ð¿Ñ€Ð¾Ñ…Ð¾Ð´Ð¸Ñ‚ Ð½ÐµÑÐºÐ¾Ð»ÑŒÐºÐ¾ ÑÑ‚Ð°Ð¿Ð¾Ð² Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸.</p>
-</div>
-</div>
-</section>
-<!-- ============ CALCULATOR ============ -->
-
-<section aria-labelledby="mirrors-to-order-title" class="section" id="mirrors-to-order">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro Â· Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³ Ð¸ ÐœÑƒÑ€Ð¸Ð½Ð¾</p>
-<h2 class="display" id="mirrors-to-order-title">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼: Ñ„Ð¾Ñ€Ð¼Ð°, ÑÐ²ÐµÑ‚ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ°</h2>
-</div>
-<p class="section-copy">Ð˜Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð·ÐµÑ€ÐºÐ°Ð» Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð´Ð»Ñ ÐºÐ²Ð°Ñ€Ñ‚Ð¸Ñ€Ñ‹ Ð¸ Ð´Ð¾Ð¼Ð°. Ð¡Ñ€Ð°Ð²Ð½Ð¸Ñ‚Ðµ Ð²Ð°Ñ€Ð¸Ð°Ð½Ñ‚Ñ‹ Ð¸ Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ð¹Ñ‚Ðµ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð² Ð¾Ð½Ð»Ð°Ð¹Ð½-ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ðµ.</p>
-</div>
-<div class="steps">
-<article class="step"><h3>Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð·</h3><p>LED-Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¼Ð¾Ð¶Ð½Ð¾ Ð¿Ð¾Ð´Ð¾Ð±Ñ€Ð°Ñ‚ÑŒ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹, Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ð¸Ð»Ð¸ ÑÐ¿Ð°Ð»ÑŒÐ½Ð¸. Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ‚Ñ‘Ð¿Ð»Ñ‹Ð¹, Ð½ÐµÐ¹Ñ‚Ñ€Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ð¸Ð»Ð¸ Ñ…Ð¾Ð»Ð¾Ð´Ð½Ñ‹Ð¹ ÑÐ²ÐµÑ‚ Ð¸ ÑƒÐ´Ð¾Ð±Ð½Ð¾Ðµ ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ. Ð’ ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ðµ Ð¼Ð¾Ð¶Ð½Ð¾ ÑÑ€Ð°Ð²Ð½Ð¸Ñ‚ÑŒ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð±ÐµÐ· Ð½ÐµÑ‘.</p><p><a class="text-link" href="zerkala-s-podsvetkoy-murino.html">Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² ÐœÑƒÑ€Ð¸Ð½Ð¾ â€” Ð²Ð°Ñ€Ð¸Ð°Ð½Ñ‚Ñ‹ Ð¸ Ð·Ð°ÐºÐ°Ð· â†’</a></p></article>
-<article class="step"><h3>ÐÐ°ÑÑ‚ÐµÐ½Ð½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚</h3><p>Ð”Ð»Ñ Ð³Ð°Ñ€Ð´ÐµÑ€Ð¾Ð±Ð½Ð¾Ð¹ Ð¸ Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÐµÐ¹ Ð¸Ð·Ð³Ð¾Ñ‚Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð²Ñ‹ÑÐ¾ÐºÐ¸Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼ ÑÐ²Ð¾Ð±Ð¾Ð´Ð½Ð¾Ð³Ð¾ ÑƒÑ‡Ð°ÑÑ‚ÐºÐ° ÑÑ‚ÐµÐ½Ñ‹. Ð”Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹ â€” Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð½Ð°Ð´ Ñ€Ð°ÐºÐ¾Ð²Ð¸Ð½Ð¾Ð¹ Ð¸Ð»Ð¸ Ñ‚ÑƒÐ¼Ð±Ð¾Ð¹. Ð”Ð¾ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ð¾Ñ€Ð¸ÐµÐ½Ñ‚Ð°Ñ†Ð¸ÑŽ, Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÑƒ ÐºÑ€Ð¾Ð¼ÐºÐ¸ Ð¸ ÐºÑ€ÐµÐ¿Ð»ÐµÐ½Ð¸Ðµ.</p><p><a class="text-link" href="zerkalo-v-polnyy-rost-s-podsvetkoy.html">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚ â†’</a><br/><a class="text-link" href="zerkalo-dlya-vannoy-s-podsvetkoy.html">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð´Ð»Ñ Ð²Ð°Ð½Ð½Ð¾Ð¹ â†’</a><br/><a class="text-link" href="zerkalo-v-prihozhuyu-s-podsvetkoy.html">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² Ð¿Ñ€Ð¸Ñ…Ð¾Ð¶ÑƒÑŽ â†’</a></p></article>
-<article class="step"><h3>Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð² Ð°Ð»ÑŽÐ¼Ð¸Ð½Ð¸ÐµÐ²Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ</h3><p>Ð”Ð»Ñ Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ñ‹Ñ… Ð·ÐµÑ€ÐºÐ°Ð» Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ñ‹ Ñ‡Ñ‘Ñ€Ð½Ð°Ñ, Ð±ÐµÐ»Ð°Ñ Ð¸ Ð·Ð¾Ð»Ð¾Ñ‚Ð°Ñ Ð°Ð»ÑŽÐ¼Ð¸Ð½Ð¸ÐµÐ²Ñ‹Ðµ Ñ€Ð°Ð¼Ñ‹. Ð¤Ð¾Ñ€Ð¼Ñƒ Ð¸ Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸Ðµ Ð¼Ð¾Ð¶Ð½Ð¾ ÑÑ€Ð°Ð²Ð½Ð¸Ñ‚ÑŒ Ð² ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ðµ; ÑÐ¾Ð²Ð¼ÐµÑÑ‚Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ñ€Ð°Ð¼Ñ‹, Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸ ÐºÑ€Ð¾Ð¼ÐºÐ¸ Ð¸ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ ÑƒÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð¿Ñ€Ð¸ Ð²Ñ‹Ð±Ð¾Ñ€Ðµ Ð¾Ð¿Ñ†Ð¸Ð¹.</p></article>
-<article class="step"><h3>Ð—Ð°ÐºÐ°Ð·, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ° Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶</h3><p>ÐŸÑ€Ð¸Ð½Ð¸Ð¼Ð°ÐµÐ¼ Ð·Ð°ÐºÐ°Ð·Ñ‹ Ð² ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð‘ÑƒÐ³Ñ€Ð°Ñ…, ÐÐ¾Ð²Ð¾Ð¼ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾ Ð¸ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ (Ð¡ÐŸÐ±). ÐžÑ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ ÑˆÐ¸Ñ€Ð¸Ð½Ñƒ, Ð²Ñ‹ÑÐ¾Ñ‚Ñƒ Ð¸ Ð°Ð´Ñ€ÐµÑ: ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÑƒ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÑƒ Ð·ÐµÑ€ÐºÐ°Ð»Ð°. Ð’Ñ‹ÐµÐ·Ð´ Ð² Ð´Ñ€ÑƒÐ³Ð¸Ðµ Ñ€Ð°Ð¹Ð¾Ð½Ñ‹ ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ð° Ð¾Ð±ÑÑƒÐ¶Ð´Ð°ÐµÐ¼ Ð¸Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ð¾.</p></article>
-</div>
-<a class="button" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¿Ð¾ ÑÐ²Ð¾Ð¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼</a>
-</div>
-</section>
-<!-- ============ PROCESS ============ -->
-<section aria-labelledby="process-title" class="section process" id="process">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">ÐŸÑ€Ð¾Ð·Ñ€Ð°Ñ‡Ð½Ñ‹Ð¹ Ð¿Ñ€Ð¾Ñ†ÐµÑÑ</p>
-<h2 class="display" id="process-title">ÐšÐ°Ðº Ð¼Ñ‹ Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÐ¼</h2>
-</div>
-<p class="section-copy">Ð§Ñ‘Ñ‚ÐºÐ°Ñ Ð¿Ð¾ÑÐ»ÐµÐ´Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾ÑÑ‚ÑŒ Ð±ÐµÐ· Ð»Ð¸ÑˆÐ½Ð¸Ñ… ÑÐ¾Ð³Ð»Ð°ÑÐ¾Ð²Ð°Ð½Ð¸Ð¹ Ð¸ Ð½ÐµÐ¿Ñ€ÐµÐ´ÑÐºÐ°Ð·ÑƒÐµÐ¼Ñ‹Ñ… ÑÑ€Ð¾ÐºÐ¾Ð².</p>
-</div>
-<div class="steps">
-<article class="step"><div class="step-num">01</div><h3>Ð—Ð°ÑÐ²ÐºÐ°</h3><p>Ð Ð°Ð·Ð¼ÐµÑ€Ñ‹, Ñ„Ð¾Ñ€Ð¼Ð° Ð¸ Ð¿Ð¾Ð¶ÐµÐ»Ð°Ð½Ð¸Ñ â€” Ñ‡ÐµÑ€ÐµÐ· ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€ Ð¸Ð»Ð¸ Ð¿Ð¾ Ñ‚ÐµÐ»ÐµÑ„Ð¾Ð½Ñƒ.</p></article>
-<article class="step"><div class="step-num">02</div><h3>ÐžÐ±ÑÑƒÐ¶Ð´ÐµÐ½Ð¸Ðµ Ð¸ Ð·Ð°Ð¼ÐµÑ€</h3><p>Ð£Ñ‚Ð¾Ñ‡Ð½ÑÐµÐ¼ Ð´ÐµÑ‚Ð°Ð»Ð¸, Ð¿Ñ€Ð¸ Ð½ÐµÐ¾Ð±Ñ…Ð¾Ð´Ð¸Ð¼Ð¾ÑÑ‚Ð¸ Ð²Ñ‹ÐµÐ·Ð¶Ð°ÐµÐ¼ Ð½Ð° Ð·Ð°Ð¼ÐµÑ€.</p></article>
-<article class="step"><div class="step-num">03</div><h3>Ð Ð°ÑÑ‡Ñ‘Ñ‚ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚Ð¸</h3><p>Ð¤Ð¸ÐºÑÐ¸Ñ€ÑƒÐµÐ¼ Ñ‚Ð¾Ñ‡Ð½ÑƒÑŽ Ñ†ÐµÐ½Ñƒ Ð¸ ÑÑ€Ð¾ÐºÐ¸ Ð² ÑÐ¼ÐµÑ‚Ðµ. Ð‘ÐµÐ· ÑÐºÑ€Ñ‹Ñ‚Ñ‹Ñ… Ð´Ð¾Ð¿Ð»Ð°Ñ‚.</p></article>
-<article class="step"><div class="step-num">04</div><h3>Ð˜Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ</h3><p>Ð Ð°ÑÐºÑ€Ð¾Ð¹, Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ° ÐºÑ€Ð¾Ð¼ÐºÐ¸, ÑÐ±Ð¾Ñ€ÐºÐ° Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ â€” Ð² ÑÐ²Ð¾ÐµÐ¹ Ð¼Ð°ÑÑ‚ÐµÑ€ÑÐºÐ¾Ð¹. ÐžÑ‚ 2 Ð´Ð½ÐµÐ¹.</p></article>
-<article class="step"><div class="step-num">05</div><h3>ÐŸÐ¾Ð»ÑƒÑ‡ÐµÐ½Ð¸Ðµ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ°</h3><p>Ð’ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ Ð¿Ñ€Ð¸Ð²Ð¾Ð·Ð¸Ð¼ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼. Ð—Ð° Ð³Ð¾Ñ€Ð¾Ð´Ð¾Ð¼ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²Ð»ÑÐµÐ¼ Ñ‚Ñ€Ð°Ð½ÑÐ¿Ð¾Ñ€Ñ‚Ð½Ð¾Ð¹ ÑÐ»ÑƒÐ¶Ð±Ð¾Ð¹ Ð»Ð¸Ð±Ð¾ Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾ Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð²Ñ‹ÐµÐ·Ð´ Ð¼Ð°ÑÑ‚ÐµÑ€Ð° Ñ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶Ð¾Ð¼.</p></article>
-</div>
-</div>
-</section>
-<!-- ============ ABOUT ============ -->
-<section aria-labelledby="about-title" class="section about" id="about">
-<div class="container about-grid">
-<div class="about-image">
-<img alt="Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð² Ð¿Ð¾Ð»Ð½Ñ‹Ð¹ Ñ€Ð¾ÑÑ‚" loading="lazy" src="assets/projects/hallway-light.webp"/>
-<span class="about-stamp">Ð¡Ð´ÐµÐ»Ð°Ð½Ð¾<br/>Ñ‚Ð¾Ñ‡Ð½Ð¾<br/>Ð´Ð»Ñ Ð²Ð°Ñ</span>
-</div>
-<div>
-<p class="eyebrow">Ðž ÐºÐ¾Ð¼Ð¿Ð°Ð½Ð¸Ð¸</p>
-<h2 class="display" id="about-title">Ð§ÐµÑÑ‚Ð½Ð°Ñ Ñ‚ÐµÑ…Ð½Ð¾Ð»Ð¾Ð³Ð¸Ñ. Ð¢Ð¾Ñ‡Ð½Ð°Ñ ÑÑÑ‚ÐµÑ‚Ð¸ÐºÐ°.</h2>
-<p class="lead">Ð˜Ð·Ð³Ð¾Ñ‚Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð¸Ð½Ð´Ð¸Ð²Ð¸Ð´ÑƒÐ°Ð»ÑŒÐ½Ð¾ Ð¿Ð¾Ð´ Ð²Ð°Ñˆ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€, Ñ€Ð°Ð·Ð¼ÐµÑ€ Ð¸ Ð´Ð¸Ð·Ð°Ð¹Ð½ Ð² Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ.</p>
-<p>Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro â€” Ð¼Ð°ÑÑ‚ÐµÑ€ÑÐºÐ°Ñ Ð¿Ð¾ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸ÑŽ Ð·ÐµÑ€ÐºÐ°Ð» Ð½Ð° Ð·Ð°ÐºÐ°Ð·. ÐŸÐ¾Ð´Ð±Ð¸Ñ€Ð°ÐµÐ¼ Ñ„Ð¾Ñ€Ð¼Ñƒ Ð¸ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¿Ð¾Ð´ Ð²Ð°Ñˆ Ð¸Ð½Ñ‚ÐµÑ€ÑŒÐµÑ€: ÐºÑ€ÑƒÐ³Ð»Ñ‹Ðµ, Ð¾Ð²Ð°Ð»ÑŒÐ½Ñ‹Ðµ, Ð°Ñ€Ð¾Ñ‡Ð½Ñ‹Ðµ Ð¸ Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð°, Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸Ð»Ð¸ Ð±ÐµÐ·. ÐŸÑ€Ð¸Ð½Ð¸Ð¼Ð°ÐµÐ¼ Ð·Ð°ÐºÐ°Ð·Ñ‹ Ð² ÐœÑƒÑ€Ð¸Ð½Ð¾ Ð¸ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ; Ð·Ð°Ð¼ÐµÑ€, Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÑƒ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÑƒ ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ð¿Ð¾ Ð°Ð´Ñ€ÐµÑÑƒ.</p>
-<p>Ð˜ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÐµÐ¼ Ð¿Ñ€Ð¾Ñ„ÐµÑÑÐ¸Ð¾Ð½Ð°Ð»ÑŒÐ½ÑƒÑŽ COB-Ð»ÐµÐ½Ñ‚Ñƒ 320 LED/Ð¼ â€” Ð°Ð±ÑÐ¾Ð»ÑŽÑ‚Ð½Ð¾ Ñ€Ð°Ð²Ð½Ð¾Ð¼ÐµÑ€Ð½Ð¾Ðµ ÑÐ²ÐµÑ‡ÐµÐ½Ð¸Ðµ Ð±ÐµÐ· Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ñ‹Ñ… Ñ‚Ð¾Ñ‡ÐµÐº. Ð‘Ð»Ð¾Ðº Ð¿Ð¸Ñ‚Ð°Ð½Ð¸Ñ 12V Ð²ÑÑ‚Ñ€Ð¾ÐµÐ½ Ð² ÐºÐ°Ñ€ÐºÐ°Ñ, Ð° Ð´Ð¸Ð¼Ð¼ÐµÑ€ â€” Ð²Ð¾ Ð²ÑÐµ Ñ‚Ð¸Ð¿Ñ‹ ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ñ.</p>
-<ul class="checks">
-<li>Ð¡Ð¾Ð±ÑÑ‚Ð²ÐµÐ½Ð½Ð°Ñ Ð¼Ð°ÑÑ‚ÐµÑ€ÑÐºÐ°Ñ Ð¸ ÐºÐ¾Ð½Ñ‚Ñ€Ð¾Ð»ÑŒ ÐºÐ°Ð¶Ð´Ð¾Ð³Ð¾ ÑÑ‚Ð°Ð¿Ð°</li>
-<li>Ð›ÑŽÐ±Ñ‹Ðµ Ñ„Ð¾Ñ€Ð¼Ñ‹ Ð¸ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¾Ñ‚ 30 ÑÐ¼ Ð´Ð¾ 3,2 Ð¼</li>
-<li>Ð—Ð°Ð¼ÐµÑ€ Ð¿Ð¾ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ñƒ; Ð²Ñ‹ÐµÐ·Ð´ Ð·Ð° Ð³Ð¾Ñ€Ð¾Ð´ â€” Ð¿Ð¾ Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾Ð¼Ñƒ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚Ñƒ</li>
-</ul>
-<a class="text-link" href="#contacts">ÐžÐ±ÑÑƒÐ´Ð¸Ñ‚ÑŒ Ð¿Ñ€Ð¾ÐµÐºÑ‚
-            <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-</div>
-</section>
-<!-- ============ REVIEWS ============ -->
-<!-- ============ VIDEO ============ -->
-<section aria-labelledby="video-title" class="section video-section" id="video">
-<div class="container">
-<div class="section-head">
-<div>
-<p class="eyebrow">Ð’Ð¸Ð´ÐµÐ¾ Ð½Ð°ÑˆÐµÐ¹ Ð¼Ð°ÑÑ‚ÐµÑ€ÑÐºÐ¾Ð¹</p>
-<h2 class="display" id="video-title">Ð£Ð²Ð¸Ð´ÑŒÑ‚Ðµ, ÐºÐ°Ðº Ñ€Ð¾Ð¶Ð´Ð°ÐµÑ‚ÑÑ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾</h2>
-</div>
-<p class="section-copy">ÐŸÐ¾ÑÐ¼Ð¾Ñ‚Ñ€Ð¸Ñ‚Ðµ, ÐºÐ°Ðº Ð² Ð½Ð°ÑˆÐµÐ¹ Ð¼Ð°ÑÑ‚ÐµÑ€ÑÐºÐ¾Ð¹ Ð·ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ð°Ñ Ð·Ð°Ð³Ð¾Ñ‚Ð¾Ð²ÐºÐ° Ð¿Ñ€ÐµÐ²Ñ€Ð°Ñ‰Ð°ÐµÑ‚ÑÑ Ð² Ð³Ð¾Ñ‚Ð¾Ð²Ð¾Ðµ Ð¸Ð·Ð´ÐµÐ»Ð¸Ðµ â€” Ð¾Ñ‚ Ñ€Ð°ÑÐºÑ€Ð¾Ñ Ð´Ð¾ Ð¸Ð´ÐµÐ°Ð»ÑŒÐ½Ð¾ Ñ‡Ð¸ÑÑ‚Ð¾Ð¹ ÐºÑ€Ð¾Ð¼ÐºÐ¸.</p>
-</div>
-<figure class="video-frame">
-<video class="video-player" controls="" poster="assets/hero.jpg" preload="metadata">
-<source src="assets/video-showcase.mp4" type="video/mp4"/>
-            Ð’Ð°Ñˆ Ð±Ñ€Ð°ÑƒÐ·ÐµÑ€ Ð½Ðµ Ð¿Ð¾Ð´Ð´ÐµÑ€Ð¶Ð¸Ð²Ð°ÐµÑ‚ Ð²Ð¸Ð´ÐµÐ¾.
-          </video>
-<figcaption class="video-caption">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro Â· Ð¿Ñ€Ð¾Ñ†ÐµÑÑ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð½Ð° Ð·Ð°ÐºÐ°Ð·</figcaption>
-</figure>
-</div>
-</section>
-<!-- ============ FAQ ============ -->
-<section aria-labelledby="faq-title" class="section" id="faq">
-<div class="container faq-grid">
-<div>
-<p class="eyebrow">Ð’Ð°Ð¶Ð½Ð¾Ðµ Ð´Ð¾ ÑÑ‚Ð°Ñ€Ñ‚Ð°</p>
-<h2 class="display" id="faq-title">Ð§Ð°ÑÑ‚Ñ‹Ðµ Ð²Ð¾Ð¿Ñ€Ð¾ÑÑ‹</h2>
-</div>
-<div>
-<div class="faq-list">
-<details class="faq-item"><summary>ÐšÐ°Ðº ÑƒÐ·Ð½Ð°Ñ‚ÑŒ Ñ†ÐµÐ½Ñƒ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð² Ð¡ÐŸÐ±?</summary><p>ÐžÑ‚ÐºÑ€Ð¾Ð¹Ñ‚Ðµ ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€, Ð²Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ„Ð¾Ñ€Ð¼Ñƒ, Ð·Ð°Ð´Ð°Ð¹Ñ‚Ðµ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¸ Ð½ÑƒÐ¶Ð½Ñ‹Ðµ Ð¾Ð¿Ñ†Ð¸Ð¸: Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ, Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÑƒ ÐºÑ€Ð¾Ð¼ÐºÐ¸, Ñ€Ð°Ð¼Ñƒ Ð¸ ÑƒÑÑ‚Ð°Ð½Ð¾Ð²ÐºÑƒ. Ð¡Ñ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð·Ð°Ð²Ð¸ÑÐ¸Ñ‚ Ð¾Ñ‚ ÑÑ‚Ð¸Ñ… Ð¿Ð°Ñ€Ð°Ð¼ÐµÑ‚Ñ€Ð¾Ð². Ð£ÑÐ»Ð¾Ð²Ð¸Ñ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ ÑƒÐºÐ°Ð·Ð°Ð½Ñ‹ Ñ€ÑÐ´Ð¾Ð¼ Ñ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚Ð¾Ð¼; Ð´Ð»Ñ Ð°Ð´Ñ€ÐµÑÐ¾Ð² Ð·Ð° Ð¿Ñ€ÐµÐ´ÐµÐ»Ð°Ð¼Ð¸ ÐœÑƒÑ€Ð¸Ð½Ð¾ ÐµÑ‘ Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÐ¼ Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾.</p></details>
-<details class="faq-item"><summary>ÐœÐ¾Ð¶Ð½Ð¾ Ð»Ð¸ Ð·Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ ÐºÑ€ÑƒÐ³Ð»Ð¾Ðµ Ð¸Ð»Ð¸ Ð¾Ð²Ð°Ð»ÑŒÐ½Ð¾Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹?</summary><p>Ð”Ð°. Ð’ ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ðµ Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ñ‹ ÐºÑ€ÑƒÐ³Ð»Ñ‹Ðµ Ð¸ Ð¾Ð²Ð°Ð»ÑŒÐ½Ñ‹Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð±ÐµÐ·. Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ñ„Ð¾Ñ€Ð¼Ñƒ Ð¸ ÑƒÐºÐ°Ð¶Ð¸Ñ‚Ðµ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹. Ð”Ð»Ñ Ñ„Ð¸Ð³ÑƒÑ€Ð½Ð¾Ð³Ð¾ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾ ÑÐ²Ð¾ÐµÐ¼Ñƒ ÑÑÐºÐ¸Ð·Ñƒ Ð¾Ñ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ Ñ€Ð¸ÑÑƒÐ½Ð¾Ðº Ð¸ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ â€” Ð²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ÑÑ‚ÑŒ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ Ð¸ Ñ†ÐµÐ½Ñƒ ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ð¾Ñ‚Ð´ÐµÐ»ÑŒÐ½Ð¾.</p></details>
-<details class="faq-item"><summary>Ð•ÑÑ‚ÑŒ Ð»Ð¸ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð² Ñ‡Ñ‘Ñ€Ð½Ð¾Ð¹, Ð±ÐµÐ»Ð¾Ð¹ Ð¸Ð»Ð¸ Ð·Ð¾Ð»Ð¾Ñ‚Ð¾Ð¹ Ñ€Ð°Ð¼Ðµ?</summary><p>Ð”Ð°, Ð°Ð»ÑŽÐ¼Ð¸Ð½Ð¸ÐµÐ²Ð°Ñ Ñ€Ð°Ð¼Ð° Ð´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð° Ð´Ð»Ñ Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ñ‹Ñ… Ð·ÐµÑ€ÐºÐ°Ð». Ð’ ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ðµ Ð¼Ð¾Ð¶Ð½Ð¾ Ð²Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ Ñ†Ð²ÐµÑ‚ Ð¸ ÑÑ€Ð°Ð²Ð½Ð¸Ñ‚ÑŒ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ. Ð”Ð¾ÑÑ‚ÑƒÐ¿Ð½Ñ‹Ðµ ÑÐ¾Ñ‡ÐµÑ‚Ð°Ð½Ð¸Ñ Ñ€Ð°Ð¼Ñ‹ Ñ Ð´Ñ€ÑƒÐ³Ð¸Ð¼Ð¸ Ð¾Ð¿Ñ†Ð¸ÑÐ¼Ð¸ Ð·Ð°Ð²Ð¸ÑÑÑ‚ Ð¾Ñ‚ Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ð¾Ð¹ ÐºÐ¾Ð½Ñ„Ð¸Ð³ÑƒÑ€Ð°Ñ†Ð¸Ð¸.</p></details>
-<details class="faq-item"><summary>ÐœÐ¾Ð¶Ð½Ð¾ Ð»Ð¸ Ð·Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð² ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð‘ÑƒÐ³Ñ€Ð°Ñ… Ð¸Ð»Ð¸ ÐÐ¾Ð²Ð¾Ð¼ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾?</summary><p>Ð”Ð°. Ð˜Ð·Ð³Ð¾Ñ‚Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð·ÐµÑ€ÐºÐ°Ð»Ð° Ð¿Ð¾ Ð²Ð°ÑˆÐ¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼, Ñ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð±ÐµÐ·. ÐžÑÐ½Ð¾Ð²Ð½Ð°Ñ Ð·Ð¾Ð½Ð° Ð²Ñ‹ÐµÐ·Ð´Ð° â€” ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð‘ÑƒÐ³Ñ€Ñ‹, ÐÐ¾Ð²Ð¾Ðµ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾ Ð¸ ÑÐµÐ²ÐµÑ€ Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ð°. ÐžÑ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¸ Ð°Ð´Ñ€ÐµÑ â€” ÑÐ¾Ð³Ð»Ð°ÑÑƒÐµÐ¼ Ð·Ð°Ð¼ÐµÑ€, ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶Ð° Ð´Ð¾ Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÐµÐ½Ð¸Ñ Ð·Ð°ÐºÐ°Ð·Ð°.</p></details>
-<details class="faq-item"><summary>Ð¡ÐºÐ¾Ð»ÑŒÐºÐ¾ Ð¸Ð·Ð³Ð¾Ñ‚Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÑ‚ÑÑ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾?</summary><p>ÐžÑ‚ 2 Ð´Ð½ÐµÐ¹ Ð´Ð¾ Ð½ÐµÐ´ÐµÐ»Ð¸ Ð² Ð·Ð°Ð²Ð¸ÑÐ¸Ð¼Ð¾ÑÑ‚Ð¸ Ð¾Ñ‚ ÑÐ»Ð¾Ð¶Ð½Ð¾ÑÑ‚Ð¸. Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸ â€” Ð±Ñ‹ÑÑ‚Ñ€ÐµÐµ, Ñ LED-Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð¸ Ð½ÐµÑÑ‚Ð°Ð½Ð´Ð°Ñ€Ñ‚Ð½Ð¾Ð¹ Ñ„Ð¾Ñ€Ð¼Ð¾Ð¹ â€” Ð´Ð¾ Ð½ÐµÐ´ÐµÐ»Ð¸. Ð¢Ð¾Ñ‡Ð½Ñ‹Ð¹ ÑÑ€Ð¾Ðº Ñ„Ð¸ÐºÑÐ¸Ñ€ÑƒÐµÐ¼ Ð² ÑÐ¼ÐµÑ‚Ðµ Ð´Ð¾ Ð½Ð°Ñ‡Ð°Ð»Ð° Ð¿Ñ€Ð¾Ð¸Ð·Ð²Ð¾Ð´ÑÑ‚Ð²Ð°.</p></details>
-<details class="faq-item"><summary>ÐšÐ°Ðº Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ°?</summary><p>Ð£ÐºÐ°Ð¶Ð¸Ñ‚Ðµ Ð°Ð´Ñ€ÐµÑ Ð´Ð¾ÑÑ‚Ð°Ð²ÐºÐ¸ Ð² ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ðµ Ð¸ Ð²Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½Ð½Ñ‹Ð¹ Ð´Ð¾Ð¼ â€” ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ð°ÐµÑ‚ÑÑ Ð°Ð²Ñ‚Ð¾Ð¼Ð°Ñ‚Ð¸Ñ‡ÐµÑÐºÐ¸ Ð½Ð° Ð²ÐµÑÑŒ Ð·Ð°ÐºÐ°Ð·.</p></details>
-<details class="faq-item"><summary>Ð’Ñ‹Ð¿Ð¾Ð»Ð½ÑÐµÑ‚Ðµ Ð»Ð¸ Ð¼Ð¾Ð½Ñ‚Ð°Ð¶?</summary><p>Ð”Ð°, ÑƒÑÑ‚Ð°Ð½Ð°Ð²Ð»Ð¸Ð²Ð°ÐµÐ¼ Ð¿Ð¾Ð´ ÐºÐ»ÑŽÑ‡: Ð½Ð° ÐºÑ€ÐµÐ¿Ñ‘Ð¶Ð°Ñ… Ð¸Ð»Ð¸ Ñ Ð¿Ñ€Ð¸ÐºÐ»ÐµÐ¸Ð²Ð°Ð½Ð¸ÐµÐ¼ (Ð¿Ñ€Ð¸ÐºÐ»ÐµÐ¸Ñ‚ÑŒ Ð¼Ð¾Ð¶Ð½Ð¾ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð±ÐµÐ· Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¸). Ð”Ð»Ñ Ð·ÐµÑ€ÐºÐ°Ð» Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ â€” ÐºÑ€ÐµÐ¿Ñ‘Ð¶ Ñ Ð²ÐµÐ½Ñ‚Ð¸Ð»ÑÑ†Ð¸Ð¾Ð½Ð½Ñ‹Ð¼ Ð·Ð°Ð·Ð¾Ñ€Ð¾Ð¼ Ð¿Ð¾Ð´ Ð±Ð»Ð¾Ðº Ð¿Ð¸Ñ‚Ð°Ð½Ð¸Ñ Ð¸ LED-Ð»ÐµÐ½Ñ‚Ñƒ.</p></details>
-<details class="faq-item"><summary>ÐšÐ°Ðº ÑƒÐ¿Ñ€Ð°Ð²Ð»ÑÑ‚ÑŒ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹?</summary><p>ÐÐ° Ð²Ñ‹Ð±Ð¾Ñ€: Ð²Ð·Ð¼Ð°Ñ… Ñ€ÑƒÐºÐ¾Ð¹, ÑÐµÐ½ÑÐ¾Ñ€ Ð½Ð° Ð·ÐµÑ€ÐºÐ°Ð»Ðµ, Ð¿ÑƒÐ»ÑŒÑ‚ Ð”Ð£ Ð¸Ð»Ð¸ Wi-Fi (ÑƒÐ¼Ð½Ñ‹Ð¹ Ð´Ð¾Ð¼). Ð”Ð¸Ð¼Ð¼ÐµÑ€ Ð²ÑÑ‚Ñ€Ð¾ÐµÐ½ Ð²Ð¾ Ð²ÑÐµ Ñ‚Ð¸Ð¿Ñ‹ ÑƒÐ¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ñ â€” ÑÑ€ÐºÐ¾ÑÑ‚ÑŒ Ñ€ÐµÐ³ÑƒÐ»Ð¸Ñ€ÑƒÐµÑ‚ÑÑ Ð¿Ð»Ð°Ð²Ð½Ð¾.</p></details>
-<details class="faq-item"><summary>ÐšÐ°Ðº Ð¿Ð¾Ð´ÐºÐ»ÑŽÑ‡Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ?</summary><p>Ð”Ð²Ð° ÑÐ¿Ð¾ÑÐ¾Ð±Ð°: Ð½Ð°Ð¿Ñ€ÑÐ¼ÑƒÑŽ Ðº Ð²Ñ‹Ð²Ð¾Ð´Ñƒ 220Ð’ Ð¸Ð· ÑÑ‚ÐµÐ½Ñ‹ Ð¸Ð»Ð¸ Ñ‡ÐµÑ€ÐµÐ· Ñ€Ð¾Ð·ÐµÑ‚ÐºÑƒ â€” Ð² ÐºÐ¾Ð¼Ð¿Ð»ÐµÐºÑ‚Ðµ ÐºÐ°Ð±ÐµÐ»ÑŒ Ð´Ð¾ 5 Ð¼ÐµÑ‚Ñ€Ð¾Ð² Ñ ÐµÐ²Ñ€Ð¾Ð²Ð¸Ð»ÐºÐ¾Ð¹. Ð‘Ð»Ð¾Ðº Ð¿Ð¸Ñ‚Ð°Ð½Ð¸Ñ 12V ÑƒÐ¶Ðµ Ð²ÑÑ‚Ñ€Ð¾ÐµÐ½ Ð² ÐºÐ°Ñ€ÐºÐ°Ñ Ð·ÐµÑ€ÐºÐ°Ð»Ð°.</p></details>
-<details class="faq-item"><summary>Ð§ÐµÐ¼ Ð¾Ñ‚Ð»Ð¸Ñ‡Ð°ÑŽÑ‚ÑÑ Ð²Ð¸Ð´Ñ‹ Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸ ÐºÑ€Ð¾Ð¼ÐºÐ¸?</summary><p>Ð¨Ð»Ð¸Ñ„Ð¾Ð²ÐºÐ° Ð´Ð°Ñ‘Ñ‚ Ð¼Ð°Ñ‚Ð¾Ð²Ñ‹Ð¹ ÐºÑ€Ð°Ð¹, Ð¿Ð¾Ð»Ð¸Ñ€Ð¾Ð²ÐºÐ° â€” Ð±Ð»ÐµÑÑ‚ÑÑ‰Ð¸Ð¹. Ð”Ð»Ñ Ð¿Ñ€ÑÐ¼Ð¾ÑƒÐ³Ð¾Ð»ÑŒÐ½Ð¸ÐºÐ¾Ð² Ð¿Ñ€Ð¸Ð¼ÐµÐ½ÑÐµÑ‚ÑÑ Ð¿Ñ€ÑÐ¼Ð°Ñ Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ°, Ð´Ð»Ñ Ð¸Ð·Ð¾Ð³Ð½ÑƒÑ‚Ð¾Ð³Ð¾ ÐºÐ¾Ð½Ñ‚ÑƒÑ€Ð° â€” ÐºÑ€Ð¸Ð²Ð¾Ð»Ð¸Ð½ÐµÐ¹Ð½Ð°Ñ.</p></details>
-<details class="faq-item"><summary>ÐœÐ¾Ð¶Ð½Ð¾ Ð»Ð¸ Ð·Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð¿Ð¾ ÑÐ²Ð¾Ð¸Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ð°Ð¼?</summary><p>Ð”Ð°, ÑÑ‚Ð¾ Ð½Ð°Ñˆ Ð¾ÑÐ½Ð¾Ð²Ð½Ð¾Ð¹ Ñ„Ð¾Ñ€Ð¼Ð°Ñ‚ Ñ€Ð°Ð±Ð¾Ñ‚Ñ‹. Ð£Ñ‡Ñ‚Ñ‘Ð¼ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹, Ñ€Ð°ÑÐ¿Ð¾Ð»Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ñ€Ð¾Ð·ÐµÑ‚Ð¾Ðº, Ð²Ñ‹ÐºÐ»ÑŽÑ‡Ð°Ñ‚ÐµÐ»ÐµÐ¹ Ð¸ ÑÐ¿Ð¾ÑÐ¾Ð± Ð¼Ð¾Ð½Ñ‚Ð°Ð¶Ð°. Ð›ÑŽÐ±Ñ‹Ðµ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¾Ñ‚ 30 ÑÐ¼ Ð´Ð¾ 3,2 Ð¼.</p></details>
-</div>
-<aside class="faq-aside">
-<h3>ÐžÑÑ‚Ð°Ð»Ð¸ÑÑŒ Ð²Ð¾Ð¿Ñ€Ð¾ÑÑ‹?</h3>
-<p>Ð Ð°ÑÑÐºÐ°Ð¶Ð¸Ñ‚Ðµ Ð¾ Ð·Ð°Ð´Ð°Ñ‡Ðµ â€” Ð¿Ð¾Ð´ÑÐºÐ°Ð¶ÐµÐ¼ Ð¿Ð¾Ð´Ñ…Ð¾Ð´ÑÑ‰ÐµÐµ Ñ€ÐµÑˆÐµÐ½Ð¸Ðµ ÐµÑ‰Ñ‘ Ð´Ð¾ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚Ð°.</p>
-<a class="button" href="#contacts">Ð—Ð°Ð´Ð°Ñ‚ÑŒ Ð²Ð¾Ð¿Ñ€Ð¾Ñ</a>
-</aside>
-</div>
-</div>
-</section>
-</main>
-<!-- ============ CONTACT / FOOTER ============ -->
-<footer class="contact" id="contacts">
-<div class="container">
-<div class="contact-card">
-<div>
-<p class="eyebrow">Ð’Ð°Ñˆ Ð¿Ñ€Ð¾ÐµÐºÑ‚ Ð½Ð°Ñ‡Ð¸Ð½Ð°ÐµÑ‚ÑÑ Ð·Ð´ÐµÑÑŒ</p>
-<h2 class="display">Ð¥Ð¾Ñ‚Ð¸Ñ‚Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾, ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð³Ð¾ Ð±Ð¾Ð»ÑŒÑˆÐµ Ð½Ð¸ Ñƒ ÐºÐ¾Ð³Ð¾ Ð½ÐµÑ‚?</h2>
-<p class="lead">ÐžÑ‚Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ Ñ€Ð°Ð·Ð¼ÐµÑ€Ñ‹ Ð¸ Ð¿Ð¾Ð¶ÐµÐ»Ð°Ð½Ð¸Ñ â€” Ñ€Ð°ÑÑÑ‡Ð¸Ñ‚Ð°ÐµÐ¼ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð¸Ð·Ð³Ð¾Ñ‚Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ.</p>
-<a class="button" href="#quote-form">ÐŸÐ¾Ð»ÑƒÑ‡Ð¸Ñ‚ÑŒ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚
-            <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-<div>
-<form class="contact-form ym-hide-content" id="contact-form">
-<p class="client-tools-note">ÐšÐ°Ðº Ð¸ÑÐ¿Ð¾Ð»ÑŒÐ·ÑƒÑŽÑ‚ÑÑ Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð·Ð°ÑÐ²ÐºÐ¸: <a href="privacy.html" rel="noopener" target="_blank">Ð¿Ð¾Ð»Ð¸Ñ‚Ð¸ÐºÐ° Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸ Ð´Ð°Ð½Ð½Ñ‹Ñ…</a>. Ð¡Ð¾Ð³Ð»Ð°ÑÐ¸Ðµ Ð½Ð° Ð°Ð½Ð°Ð»Ð¸Ñ‚Ð¸ÐºÑƒ Ð½Ðµ Ñ‚Ñ€ÐµÐ±ÑƒÐµÑ‚ÑÑ Ð´Ð»Ñ Ð¾Ð±Ñ€Ð°Ñ‰ÐµÐ½Ð¸Ñ.</p>
-<h3>ÐžÐ±ÑÑƒÐ´Ð¸Ñ‚ÑŒ Ð¸Ð´ÐµÑŽ</h3>
-<div class="field"><label for="quick-name">Ð˜Ð¼Ñ</label><input id="quick-name" placeholder="ÐšÐ°Ðº Ðº Ð²Ð°Ð¼ Ð¾Ð±Ñ€Ð°Ñ‰Ð°Ñ‚ÑŒÑÑ" required="" type="text"/></div>
-<div class="field"><label for="quick-phone">Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½ Ð¸Ð»Ð¸ Ð¼ÐµÑÑÐµÐ½Ð´Ð¶ÐµÑ€</label><input autocomplete="tel" id="quick-phone" inputmode="text" placeholder="Ð¢ÐµÐ»ÐµÑ„Ð¾Ð½, @Ð½Ð¸Ðº Ð¸Ð»Ð¸ ÑÑÑ‹Ð»ÐºÐ° Ð½Ð° Ð¼ÐµÑÑÐµÐ½Ð´Ð¶ÐµÑ€" required="" type="text"/></div>
-<div class="field"><label for="quick-city">Ð“Ð¾Ñ€Ð¾Ð´</label><input id="quick-city" placeholder="ÐœÑƒÑ€Ð¸Ð½Ð¾, Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³ Ð¸Ð»Ð¸ Ð´Ñ€ÑƒÐ³Ð¾Ð¹ Ð³Ð¾Ñ€Ð¾Ð´" required="" type="text"/></div>
-<div class="field"><label for="quick-message">ÐŸÐ¾Ð¶ÐµÐ»Ð°Ð½Ð¸Ñ</label><input id="quick-message" placeholder="ÐÐ°Ð¿Ñ€Ð¸Ð¼ÐµÑ€, Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ 900 Ã— 1800 Ð¼Ð¼ Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹" type="text"/></div>
-<button class="button" type="submit">ÐžÑ‚Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÑŒ Ð·Ð°ÑÐ²ÐºÑƒ</button>
-</form>
-</div>
-</div>
-<div class="contact-meta">
-<div><span>ÐŸÐ¾Ð·Ð²Ð¾Ð½Ð¸Ñ‚Ðµ Ð½Ð°Ð¼</span><a href="tel:+79340298528">Ð’Ð°ÑÐ¸Ð»Ð¸Ð¹ Â· +7 (934) 029-85-28</a><a href="tel:+79268677809">Ð’Ð°ÑÐ¸Ð»Ð¸Ð¹ Â· +7 (926) 867-78-09</a></div>
-<div><span>ÐžÑ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ Ð·Ð°ÐºÐ°Ð· Ð¾Ð½Ð»Ð°Ð¹Ð½</span><a href="https://max.ru/id262308371005_bot" rel="noopener" target="_blank">Ð‘Ð¾Ñ‚ MAX Â· Ð·Ð°ÑÐ²ÐºÐ°</a></div>
-<div><span>ÐÐ°ÑˆÐµ Ð¾Ð±ÑŠÑÐ²Ð»ÐµÐ½Ð¸Ðµ Ð½Ð° ÐÐ²Ð¸Ñ‚Ð¾</span><a href="https://www.avito.ru/murino/mebel_i_interer/zerkalo_s_podsvetkoy_na_zakaz_7687240760" rel="noopener" target="_blank">Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ LED Â· ÑÐµÐ½ÑÐ¾Ñ€, Ð¿ÑƒÐ»ÑŒÑ‚, Ð²Ð·Ð¼Ð°Ñ…</a></div>
-<div><span>Ð“ÐµÐ¾Ð³Ñ€Ð°Ñ„Ð¸Ñ Ð²Ñ‹ÐµÐ·Ð´Ð°</span><a href="#faq">ÐœÑƒÑ€Ð¸Ð½Ð¾ Â· Ð‘ÑƒÐ³Ñ€Ñ‹ Â· ÐÐ¾Ð²Ð¾Ðµ Ð”ÐµÐ²ÑÑ‚ÐºÐ¸Ð½Ð¾ Â· Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³</a></div>
-</div>
-</div>
-<div class="footer">
-<div class="container">
-<span>Â© <span id="year"></span> Ð—ÐµÑ€ÐºÐ°Ð»Ð¾ Pro. Ð—ÐµÑ€ÐºÐ°Ð»Ð° Ñ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÐ¾Ð¹ Ð½Ð° Ð·Ð°ÐºÐ°Ð· Ð² Ð¡Ð°Ð½ÐºÑ‚-ÐŸÐµÑ‚ÐµÑ€Ð±ÑƒÑ€Ð³Ðµ.</span>
-<span><a href="privacy.html">ÐŸÐ¾Ð»Ð¸Ñ‚Ð¸ÐºÐ° Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ¸ Ð´Ð°Ð½Ð½Ñ‹Ñ…</a> Â· <a href="https://max.ru/id262308371005_bot" rel="noopener" target="_blank">Ð‘Ð¾Ñ‚ MAX Â· Ð·Ð°ÑÐ²ÐºÐ° Ð¾Ð½Ð»Ð°Ð¹Ð½</a></span>
-</div>
-</div>
-</footer>
-<div aria-label="ÐŸÑ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€ Ð¿Ñ€Ð¾ÐµÐºÑ‚Ð°" aria-modal="true" class="lightbox" id="lightbox" role="dialog">
-<button aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€" class="lightbox-close" type="button">Ã—</button>
-<img alt=""/>
-<span class="lightbox-caption"></span>
-</div>
-<div class="action-bar">
-<a class="button button--bar-call" href="tel:+79340298528">ÐŸÐ¾Ð·Ð²Ð¾Ð½Ð¸Ñ‚ÑŒ</a>
-<a class="button button--bar-calc" href="#quote-form">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ
-      <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
-</a>
-</div>
-<script defer="" src="js/supplier-pricing.js?v=20261119-supplier-v2"></script><script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/mirror-options.js?v=20261120-parity"></script><script defer="" src="js/order-pricing.js?v=pricing-20261117-1"></script><script defer src="js/delivery-route.js?v=stav20261123"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer="" src="js/supplier-choice.js?v=20261119-2"></script><script defer src="js/evo-profile.js?v=20261126-1"></script><script defer src="js/stavropol-pricing.js?v=20261126-min30-v1"></script><script defer src="js/stav-lead-choice.js?v=20261126-min30-v1"></script><script defer src="js/shelf-option.js?v=20261204-shelf-v1"></script><script defer src="js/main.js?v=20261126-min30-v1"></script><script defer="" src="js/studio.js?v=material-preview-20261102"></script>
-<script defer="" src="js/quote-details.js?v=pricing-20261117-1"></script><script defer="" src="js/order.js?v=pricing-20261117-1"></script>
-<script defer="" src="js/comfort.js?v=installed-delivery-20261103-motion2"></script><script defer="" src="js/copy-calculation.js?v=cm-input-20261029-v3"></script><script defer src="js/owner-discount.js?v=20261202-1"></script><script defer="" src="js/keyboard.js?v=keyboard-resize-20261029"></script> <script defer="" src="js/client-tools.js?v=contact-20261103"></script>
-<script>window.MIRROR_APP_MODE=true</script><script defer="True" src="js/motion-site.js?v=20261119-preview"></script><script defer="True" src="js/motion-scene.js?v=20261105-1"></script><script defer src="js/max-bot-contact.js?v=20261105-1"></script>
-<script defer src="js/showroom.js?v=20261106-2"></script>
-<style>.quickbar{display:none}
-@media(max-width:820px){.quickbar{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9000;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(26,24,20,.94);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(0,0,0,.25)}
-.quickbar a{display:flex!important;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font:600 15px system-ui;text-decoration:none!important;color:#fff!important;background:#48423a!important;border:0!important;opacity:1!important;transform:none!important}
-.quickbar a.q-main{background:#c9a876!important;color:#1b1b1b!important}body{padding-bottom:76px}}</style>
-
-<nav class="quickbar" aria-label="Ð‘Ñ‹ÑÑ‚Ñ€Ñ‹Ðµ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ñ"><a class="q-main" href="#calculator">Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ Ñ†ÐµÐ½Ñƒ</a><a href="tel:+79340298528">ÐŸÐ¾Ð·Ð²Ð¾Ð½Ð¸Ñ‚ÑŒ</a><a href="https://max.ru/id262308371005_bot?start=site_spb" target="_blank" rel="noopener">MAX</a></nav><script defer src="js/polish.js?v=1"></script><script>
-/* Ð›Ð¸Ñ‡Ð½Ñ‹Ð¹ Ð±Ð»Ð¾Ðº Ð²Ð»Ð°Ð´ÐµÐ»ÑŒÑ†Ð° Ð¿Ð¾Ð²ÐµÑ€Ñ… ÐºÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€Ð° ÑÐ°Ð¹Ñ‚Ð°. Ð—Ð°Ð³Ñ€ÑƒÐ¶Ð°ÐµÑ‚ÑÑ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð² Ð¿Ñ€Ð¸Ð»Ð¾Ð¶ÐµÐ½Ð¸Ð¸ (/app-kalk/).
-   Ð”Ð¾Ð±Ð°Ð²Ð»ÑÐµÑ‚: ÑÐ²ÐµÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ð¾Ð»Ð¾ÑÑ‹, Ð¿Ð¾ÐºÑ€Ð°ÑÐºÑƒ Ñ€Ð¸ÑÑƒÐ½ÐºÐ° Ð¸ Ð¾Ñ‚Ñ€Ð¸ÑÐ¾Ð²ÐºÑƒ ÑÑÐºÐ¸Ð·Ð° (Ð¿Ñ€Ð°Ð¹Ñ Ð Ð˜ÐÐ› Ð¾Ñ‚ 14.10.2026), Ð·Ð°ÐºÑƒÐ¿ÐºÑƒ Ð¸ Ð½Ð°Ñ†ÐµÐ½ÐºÑƒ. */
-(function(){
-'use strict';
-function start(){
- var O=window.MirrorCalcOptions,P=window.MirrorSupplierPricing,field=document.getElementById('mirror-sand-field');
- if(!O||!P||!field||field.dataset.ownerReady)return;field.dataset.ownerReady='1';
- var $=function(id){return document.getElementById(id);};
- var num=function(v){return Number(String(v||'').replace(',','.'));};
- var money=function(n){return Math.round(n).toLocaleString('ru-RU')+' â‚½';};
- var f2=function(x){return x.toFixed(2).replace('.',',');};
- var last={q:null,dims:null,facet:0,sand:0};
- var showCost=false;try{showCost=localStorage.getItem('mc_showCost')==='1';}catch(e){}
-
- /* ---- Ð¿Ð¾Ð»Ñ ---- */
- var grid=field.querySelector('.options');
- var lab=document.createElement('label');lab.innerHTML='<input type="radio" name="mirror-sand" value="stripes"><span>Ð¡Ð²ÐµÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ð¾Ð»Ð¾ÑÑ‹</span>';
- grid.insertBefore(lab,grid.children[1]||null);
- var box=document.createElement('div');box.id='owner-stripe-box';
- box.innerHTML='<p class="owner-hint">Ð¡Ð²ÐµÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ð¾Ð»Ð¾ÑÑ‹ Ð²Ð¸Ð´Ð½Ñ‹ Ñ Ð»Ð¸Ñ†ÐµÐ²Ð¾Ð¹ ÑÑ‚Ð¾Ñ€Ð¾Ð½Ñ‹: Ñ Ð¾Ð±Ñ€Ð°Ñ‚Ð½Ð¾Ð¹ ÑÑ‚Ð¾Ñ€Ð¾Ð½Ñ‹ Ð·ÐµÑ€ÐºÐ°Ð»ÑŒÐ½Ñ‹Ð¹ ÑÐ»Ð¾Ð¹ ÑÐ½Ð¸Ð¼Ð°ÑŽÑ‚, Ð¾Ð½Ð° ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑÑ Ð¼Ð°Ñ‚Ð¾Ð²Ð¾Ð¹, Ð¸ Ð»ÐµÐ½Ñ‚Ð° Ð·Ð° Ð½ÐµÐ¹ ÑÐ²ÐµÑ‚Ð¸Ñ‚ ÑÐºÐ²Ð¾Ð·ÑŒ ÑÑ‚ÐµÐºÐ»Ð¾.</p>'+
-  '<label for="owner-stripe-w">Ð¨Ð¸Ñ€Ð¸Ð½Ð° Ð¿Ð¾Ð»Ð¾ÑÑ‹, ÑÐ¼</label><input class="mirror-option-select" id="owner-stripe-w" type="text" inputmode="decimal" value="3">'+
-  '<label for="owner-side-preset">Ð“Ð´Ðµ ÑÑ‚Ð°Ð²Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð»Ð¾ÑÑ‹</label><select class="mirror-option-select" id="owner-side-preset"><option value="p">Ð¿Ð¾ Ð²ÑÐµÐ¼Ñƒ Ð¿ÐµÑ€Ð¸Ð¼ÐµÑ‚Ñ€Ñƒ: ÑÐ»ÐµÐ²Ð°, ÑÐ¿Ñ€Ð°Ð²Ð°, ÑÐ²ÐµÑ€Ñ…Ñƒ Ð¸ ÑÐ½Ð¸Ð·Ñƒ</option><option value="lr">Ð´Ð²Ðµ Ð²ÐµÑ€Ñ‚Ð¸ÐºÐ°Ð»ÑŒÐ½Ñ‹Ðµ: ÑÐ»ÐµÐ²Ð° Ð¸ ÑÐ¿Ñ€Ð°Ð²Ð°</option><option value="tb">Ð´Ð²Ðµ Ð³Ð¾Ñ€Ð¸Ð·Ð¾Ð½Ñ‚Ð°Ð»ÑŒÐ½Ñ‹Ðµ: ÑÐ²ÐµÑ€Ñ…Ñƒ Ð¸ ÑÐ½Ð¸Ð·Ñƒ</option></select>'+
-  '<div class="owner-sides" hidden><label><input type="checkbox" id="owner-side-l" checked> ÑÐ»ÐµÐ²Ð°</label><label><input type="checkbox" id="owner-side-r" checked> ÑÐ¿Ñ€Ð°Ð²Ð°</label><label><input type="checkbox" id="owner-side-t" checked> ÑÐ²ÐµÑ€Ñ…Ñƒ</label><label><input type="checkbox" id="owner-side-b" checked> ÑÐ½Ð¸Ð·Ñƒ</label></div>'+
-  '<label for="owner-stripe-bill">ÐšÐ°Ðº Ð¿Ð¾ÑÑ‡Ð¸Ñ‚Ð°ÐµÑ‚ Ð¿Ð¾ÑÑ‚Ð°Ð²Ñ‰Ð¸Ðº</label><select class="mirror-option-select" id="owner-stripe-bill"><option value="mirror">Ð·Ð° Ð²ÑÑ‘ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ (Ð´Ð¾Ñ€Ð¾Ð¶Ðµ, Ñ Ð·Ð°Ð¿Ð°ÑÐ¾Ð¼)</option><option value="strips">Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð·Ð° ÑÐ°Ð¼Ð¸ Ð¿Ð¾Ð»Ð¾ÑÑ‹ (Ð´ÐµÑˆÐµÐ²Ð»Ðµ)</option></select>'+
-  '<p class="owner-hint" id="owner-stripe-hint"></p>';
- var details=$('mirror-sand-details');details.after(box);
- var extra=document.createElement('div');extra.className='owner-pattern-only';
- extra.innerHTML='<label for="owner-pat-w">Ð¨Ð¸Ñ€Ð¸Ð½Ð° Ñ€Ð¸ÑÑƒÐ½ÐºÐ°, ÑÐ¼</label><input class="mirror-option-select" id="owner-pat-w" type="text" inputmode="decimal" placeholder="Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€, 20"><label for="owner-pat-h">Ð’Ñ‹ÑÐ¾Ñ‚Ð° Ñ€Ð¸ÑÑƒÐ½ÐºÐ°, ÑÐ¼</label><input class="mirror-option-select" id="owner-pat-h" type="text" inputmode="decimal" placeholder="Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€, 30"><label for="owner-sand-paint">ÐŸÐ¾ÐºÑ€Ð°ÑÐºÐ° Ñ€Ð¸ÑÑƒÐ½ÐºÐ° Ñ Ð°Ð¼Ð°Ð»ÑŒÐ³Ð°Ð¼Ñ‹</label><select class="mirror-option-select" id="owner-sand-paint"><option value="0">Ð½ÐµÑ‚, Ñ€Ð¸ÑÑƒÐ½Ð¾Ðº Ð¾ÑÑ‚Ð°Ñ‘Ñ‚ÑÑ Ð¼Ð°Ñ‚Ð¾Ð²Ñ‹Ð¼</option><option value="1">1 Ñ†Ð²ÐµÑ‚: Ð·Ð¾Ð»Ð¾Ñ‚Ð¾, Ð±ÐµÐ»Ñ‹Ð¹ Ð¸Ð»Ð¸ Ñ‡Ñ‘Ñ€Ð½Ñ‹Ð¹</option><option value="2">2 Ñ†Ð²ÐµÑ‚Ð°</option><option value="3">3 Ñ†Ð²ÐµÑ‚Ð°</option></select>'+
-  '<label for="owner-sand-sketch">Ð­ÑÐºÐ¸Ð· Ñ€Ð¸ÑÑƒÐ½ÐºÐ°</label><select class="mirror-option-select" id="owner-sand-sketch"><option value="0">ÐµÑÑ‚ÑŒ Ð³Ð¾Ñ‚Ð¾Ð²Ñ‹Ð¹ Ð¼Ð°ÐºÐµÑ‚ Ð² Ð²ÐµÐºÑ‚Ð¾Ñ€Ðµ</option><option value="1">Ð½ÑƒÐ¶Ð½Ð° Ð¾Ñ‚Ñ€Ð¸ÑÐ¾Ð²ÐºÐ° ÑÑÐºÐ¸Ð·Ð°</option></select>';
- details.appendChild(extra);
- var guide=document.createElement('div');guide.id='owner-sand-guide';guide.className='owner-guide';
- guide.innerHTML='<b>Ð§Ñ‚Ð¾ Ð²Ñ‹Ð±Ñ€Ð°Ñ‚ÑŒ (Ñ†ÐµÐ½Ñ‹ Ð¿Ð¾ Ð¿Ñ€Ð°Ð¹ÑÑƒ Ð Ð˜ÐÐ› Ð¾Ñ‚ 14.10.2026):</b><ul>'+
-  '<li><b>Ð‘ÐµÐ· Ð¿ÐµÑÐºÐ¾ÑÑ‚Ñ€ÑƒÑ</b> â€” Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ Ð³Ð»Ð°Ð´ÐºÐ¾Ðµ, Ð½Ð¸Ñ‡ÐµÐ³Ð¾ Ð½Ðµ Ð´ÐµÐ»Ð°ÐµÐ¼.</li>'+
-  '<li><b>Ð¡Ð¿Ð»Ð¾ÑˆÐ½Ð°Ñ Ð¼Ð°Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°</b> â€” Ð²ÑÑ‘ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ ÑÑ‚Ð°Ð½Ð¾Ð²Ð¸Ñ‚ÑÑ Ð¼Ð°Ñ‚Ð¾Ð²Ñ‹Ð¼, ÐºÐ°Ðº Ð¼Ð°Ñ‚Ð¾Ð²Ð¾Ðµ ÑÑ‚ÐµÐºÐ»Ð¾. Ð¡Ñ‡Ð¸Ñ‚Ð°ÐµÑ‚ÑÑ Ð½Ð° Ð²ÑÑŽ Ð¿Ð»Ð¾Ñ‰Ð°Ð´ÑŒ Ð·ÐµÑ€ÐºÐ°Ð»Ð°: 900 â‚½ Ð·Ð° Ð¼Â².</li>'+
-  '<li><b>ÐŸÐµÑÐºÐ¾ÑÑ‚Ñ€ÑƒÐ¹Ð½Ñ‹Ð¹ Ñ€Ð¸ÑÑƒÐ½Ð¾Ðº</b> â€” Ñ€Ð¸ÑÑƒÐ½Ð¾Ðº, Ð»Ð¾Ð³Ð¾Ñ‚Ð¸Ð¿ Ð¸Ð»Ð¸ Ð½Ð°Ð´Ð¿Ð¸ÑÑŒ Ð½Ð° ÑÑ‚ÐµÐºÐ»Ðµ. ÐÑƒÐ¶Ð½Ñ‹ ÑˆÐ¸Ñ€Ð¸Ð½Ð° Ð¸ Ð²Ñ‹ÑÐ¾Ñ‚Ð° Ñ€Ð¸ÑÑƒÐ½ÐºÐ°. 1 900 â‚½ Ð·Ð° Ð¼Â² Ñ€Ð¸ÑÑƒÐ½ÐºÐ°. Ð¡Ð»Ð¾Ð¶Ð½Ñ‹Ð¹ Ñ€Ð¸ÑÑƒÐ½Ð¾Ðº +50 %, Ð¾ÑÐ¾Ð±Ð¾ ÑÐ»Ð¾Ð¶Ð½Ñ‹Ð¹ +100 %. ÐœÐ¸Ð½Ð¸Ð¼ÑƒÐ¼ 500 â‚½.</li>'+
-  '<li><b>ÐŸÐ¾ÐºÑ€Ð°ÑÐºÐ° Ñ€Ð¸ÑÑƒÐ½ÐºÐ°</b> â€” 1 900 â‚½ Ð·Ð° Ð¼Â² Ð½Ð° ÐºÐ°Ð¶Ð´Ñ‹Ð¹ Ñ†Ð²ÐµÑ‚. <b>Ð­ÑÐºÐ¸Ð·</b>, ÐµÑÐ»Ð¸ Ð³Ð¾Ñ‚Ð¾Ð²Ð¾Ð³Ð¾ Ð¼Ð°ÐºÐµÑ‚Ð° Ð½ÐµÑ‚ â€” 1 000 â‚½.</li>'+
-  '<li><b>Ð¡Ð²ÐµÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ð¾Ð»Ð¾ÑÑ‹</b> â€” ÑÐ»ÐµÐ²Ð°, ÑÐ¿Ñ€Ð°Ð²Ð°, ÑÐ²ÐµÑ€Ñ…Ñƒ Ð¸/Ð¸Ð»Ð¸ ÑÐ½Ð¸Ð·Ñƒ. ÐžÑ‚Ð¼ÐµÑ‚ÑŒ Ð½ÑƒÐ¶Ð½Ñ‹Ðµ ÑÑ‚Ð¾Ñ€Ð¾Ð½Ñ‹ Ð³Ð°Ð»Ð¾Ñ‡ÐºÐ°Ð¼Ð¸.</li></ul>';
- details.before(guide);
-
- function sandNow(){var el=document.querySelector('input[name="mirror-sand"]:checked');return el?el.value:'none';}
- function sides(){return {l:$('owner-side-l').checked,r:$('owner-side-r').checked,t:$('owner-side-t').checked,b:$('owner-side-b').checked};}
- function sideNames(sd){var n=[];if(sd.l)n.push('ÑÐ»ÐµÐ²Ð°');if(sd.r)n.push('ÑÐ¿Ñ€Ð°Ð²Ð°');if(sd.t)n.push('ÑÐ²ÐµÑ€Ñ…Ñƒ');if(sd.b)n.push('ÑÐ½Ð¸Ð·Ñƒ');return n.join(', ');}
- function syncArea(){
-  var el=$('mirror-sand-area');if(!el)return;var s=sandNow(),v='';
-  if(s==='matte'){var w=num($('width').value),h=num($('height').value),h2=$('height2');if(h2&&h2.offsetParent!==null)h+=num(h2.value)||0;if(w>0&&h>0)v=(w*h/1e4).toFixed(2);}
-  else if(s==='pattern'){var pw=num($('owner-pat-w').value),ph=num($('owner-pat-h').value);if(pw>0&&ph>0)v=(pw*ph/1e4).toFixed(2);}
-  el.value=v.replace('.',',');
- }
- function mark(){field.dataset.ownerSand=sandNow();}
-
- /* ---- Ñ€Ð°ÑÑ‡Ñ‘Ñ‚ ---- */
- function stripeOwn(o,d){
-  var sd=o.sides||{},wcm=num(o.stripeW),W=d.w/1000,H=d.h/1000,t=wcm/100;
-  if(!(sd.l||sd.r||sd.t||sd.b))throw Error('Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ, Ñ ÐºÐ°ÐºÐ¸Ñ… ÑÑ‚Ð¾Ñ€Ð¾Ð½ ÑÑ‚Ð°Ð²Ð¸Ñ‚ÑŒ Ð¿Ð¾Ð»Ð¾ÑÑ‹');
-  if(!Number.isFinite(wcm)||wcm<=0)throw Error('Ð£ÐºÐ°Ð¶Ð¸Ñ‚Ðµ ÑˆÐ¸Ñ€Ð¸Ð½Ñƒ ÑÐ²ÐµÑ‚Ð¾Ð²Ð¾Ð¹ Ð¿Ð¾Ð»Ð¾ÑÑ‹ Ð² ÑÐ¼');
-  if(wcm>30)throw Error('Ð¨Ð¸Ñ€Ð¸Ð½Ð° ÑÐ²ÐµÑ‚Ð¾Ð²Ð¾Ð¹ Ð¿Ð¾Ð»Ð¾ÑÑ‹ Ð½Ðµ Ð±Ð¾Ð»ÑŒÑˆÐµ 30 ÑÐ¼');
-  var v=(sd.l?1:0)+(sd.r?1:0),hz=(sd.t?1:0)+(sd.b?1:0),vl=H-(sd.t?t:0)-(sd.b?t:0);
-  if(v&&vl<=0)throw Error('ÐŸÐ¾Ð»Ð¾ÑÑ‹ ÑˆÐ¸Ñ€Ðµ Ð·ÐµÑ€ÐºÐ°Ð»Ð°');
-  return v*t*vl+hz*t*W;
- }
- var lookup=P.lookup;
- P.lookup=function(shape,material,width,height,edge,height2,options){
-  var q=lookup.apply(this,arguments);
-  if(options&&'machine' in options){last.q=q;last.dims={shape:shape,w:Number(width),h:Number(height)+(/double/.test(shape)?Number(height2||0):0)};}
-  return q;
- };
- var read=O.read,restore=O.restore,sandCost=O.sandCost,sandLabel=O.sandLabel,facetCost=O.facetCost;
- O.read=function(){syncArea();var o=read();o.stripeW=$('owner-stripe-w').value;o.sides=sides();o.stripeBill=$('owner-stripe-bill').value;o.sandPaint=$('owner-sand-paint').value;o.sandSketch=$('owner-sand-sketch').value==='1';return o;};
- O.restore=function(o){o=o||{};restore(o);
-  if(o.sand==='stripes'){var r=field.querySelector('input[value="stripes"]');if(r)r.checked=true;}
-  $('owner-stripe-w').value=o.stripeW||'3';var sd=o.sides||{l:true,r:true,t:true,b:true};$('owner-side-l').checked=!!sd.l;$('owner-side-r').checked=!!sd.r;$('owner-side-t').checked=!!sd.t;$('owner-side-b').checked=!!sd.b;$('owner-side-preset').value=(sd.t&&sd.b&&sd.l&&sd.r)?'p':(sd.t&&sd.b)?'tb':'lr';$('owner-stripe-bill').value=o.stripeBill||'mirror';
-  $('owner-sand-paint').value=String(o.sandPaint||'0');$('owner-sand-sketch').value=o.sandSketch?'1':'0';mark();};
- O.facetCost=function(o,q){var v=facetCost(o,q);last.facet=v;return v;};
- O.sandCost=function(o,q){
-  var v;
-  if(o.sand==='stripes'){var own=stripeOwn(o,last.dims||{w:0,h:0});if(own>q.area+1e-8)throw Error('ÐŸÐ¾Ð»Ð¾ÑÑ‹ Ð½Ðµ Ð¿Ð¾Ð¼ÐµÑ‰Ð°ÑŽÑ‚ÑÑ Ð½Ð° Ð·ÐµÑ€ÐºÐ°Ð»Ðµ');v=Math.max(500,(o.stripeBill==='strips'?own:q.area)*(document.querySelector('input[name="supplier"]:checked')?.value==='arsenal'?2500:1900));}
-  else{v=sandCost(o,q);if(o.sand==='pattern'){var paint=Number(o.sandPaint||0);if([0,1,2,3].indexOf(paint)<0)throw Error('Ð’Ñ‹Ð±ÐµÑ€Ð¸Ñ‚Ðµ Ð¿Ð¾ÐºÑ€Ð°ÑÐºÑƒ Ñ€Ð¸ÑÑƒÐ½ÐºÐ°');v+=num(o.sandArea)*1900*paint+(o.sandSketch?1000:0);}}
-  last.sand=v;return v;
- };
- O.sandLabel=function(o){
-  if(o&&o.sand==='stripes')return 'Ð¡Ð²ÐµÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ð¾Ð»Ð¾ÑÑ‹ Â· '+sideNames(o.sides||{})+' Â· ÑˆÐ¸Ñ€Ð¸Ð½Ð° '+String(o.stripeW).replace('.',',')+' ÑÐ¼';
-  var s=sandLabel(o);if(s&&o.sand==='pattern'){var p=Number(o.sandPaint||0);s+=(p?' Â· Ð¿Ð¾ÐºÑ€Ð°ÑÐºÐ° Ð² '+p+(p===1?' Ñ†Ð²ÐµÑ‚':' Ñ†Ð²ÐµÑ‚Ð°'):'')+(o.sandSketch?' Â· Ð¾Ñ‚Ñ€Ð¸ÑÐ¾Ð²ÐºÐ° ÑÑÐºÐ¸Ð·Ð°':'');}
-  return s;
- };
- // ÐŸÑ€Ð¾Ñ„Ð¸Ð»ÑŒ Ð´Ð»Ñ Ð»ÐµÐ½Ñ‚Ñ‹ Ð¸Ð´Ñ‘Ñ‚ Ð¿Ð¾ Ñ‚ÐµÐ¼ ÑÑ‚Ð¾Ñ€Ð¾Ð½Ð°Ð¼, Ð³Ð´Ðµ ÑÑ‚Ð¾ÑÑ‚ ÑÐ²ÐµÑ‚Ð¾Ð²Ñ‹Ðµ Ð¿Ð¾Ð»Ð¾ÑÑ‹.
- window.MirrorProfileLength=function(len,d){
-  if(sandNow()!=='stripes')return len;var sd=sides(),H=d.shape==='circle'?d.w:d.h+(/double/.test(d.shape)?d.h2:0);
-  return ((sd.l?1:0)+(sd.r?1:0))*H/1000+((sd.t?1:0)+(sd.b?1:0))*d.w/1000;
- };
-
- /* ---- Ð±Ð»Ð¾Ðº Ð²Ð»Ð°Ð´ÐµÐ»ÑŒÑ†Ð° ---- */
- var panel=document.createElement('div');panel.id='owner-panel';
- panel.innerHTML='<h3>Ð¢Ð¾Ð»ÑŒÐºÐ¾ Ð´Ð»Ñ Ð¼ÐµÐ½Ñ</h3><label class="otoggle"><span>ÐŸÐ¾ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð´ÐµÑ‚Ð°Ð»Ð¸ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚Ð°</span><input type="checkbox" id="owner-show-cost"></label><div id="owner-rows"></div><p class="owner-hint">Ð›Ð¸Ñ‡Ð½Ñ‹Ð¹ Ñ€Ð°ÑÑ‡Ñ‘Ñ‚ Ð¿Ð¾ ÑÑ‚Ð°Ð²Ñ€Ð¾Ð¿Ð¾Ð»ÑŒÑÐºÐ¾Ð¼Ñƒ Ð¿Ñ€Ð°Ð¹ÑÑƒ</p>';
- var res=$('calc-result');(res&&res.parentNode?res:field.closest('form')||field).before(panel);
- $('owner-show-cost').checked=showCost;
- $('owner-show-cost').addEventListener('change',function(){showCost=this.checked;try{localStorage.setItem('mc_showCost',showCost?'1':'0');}catch(e){}renderOwner();stripeHint();});
- var current=null;
- function orow(a,b,c){return '<div class="orow'+(c?' '+c:'')+'"><span>'+a+'</span><span>'+b+'</span></div>';}
- function renderOwner(){
-  var box=$('owner-rows');
-  if(current&&current.stavPricing){
-   var c=current.stavPricing;
-   box.innerHTML=showCost?
-    orow('Ð—ÐµÑ€ÐºÐ°Ð»Ð¾, Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ° Ð¸ ÐºÐ¾Ð¼Ð¿Ð»ÐµÐºÑ‚ÑƒÑŽÑ‰Ð¸Ðµ',money(c.mirror),'total')+
-    orow('Ð—Ð°ÐºÑƒÐ¿ÐºÐ° Ð¸ Ð¿Ð¾ÐµÐ·Ð´ÐºÐ¸',money(c.procurement),'sub')+
-    (c.aluFrame?orow('ÐšÐ°Ñ€ÐºÐ°Ñ, Ð°Ð»ÑŽÐ¼Ð¸Ð½Ð¸Ð¹',c.angleBars+' Ð¿Ð»Ð°Ð½Ð¾Ðº Â· '+money(c.angleCharge),'sub'):'')+
-    orow('Ð£ÑÑ‚Ð°Ð½Ð¾Ð²ÐºÐ°',money(c.installation),'sub')+
-    orow('Ð”Ð¾ÑÑ‚Ð°Ð²ÐºÐ°',money(c.delivery),'sub')+
-    orow('Ð¦ÐµÐ½Ð° Ð·Ð°ÐºÐ°Ð·Ð°',money(c.total),'total')+
-    orow('ÐŸÑ€ÐµÐ´Ð¾Ð¿Ð»Ð°Ñ‚Ð° 70%',money(Math.round(c.total*.7)),'total')+
-    orow('ÐžÑÑ‚Ð°Ñ‚Ð¾Ðº 30%',money(Math.round(c.total)-Math.round(c.total*.7)),'sub'):'';
-   return;
-  }
-  if(!showCost||!current||!current.mirror||!last.q||last.q.cost==null){box.innerHTML=showCost?'<p class="owner-hint">ÐÐ°Ð¶Ð¼Ð¸Ñ‚Ðµ Â«Ð Ð°ÑÑÑ‡Ð¸Ñ‚Ð°Ñ‚ÑŒ ÑÑ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒÂ».</p>':'';return;}
-  var m=current.mirror,mk=P.markup(!!m.light,m.shape),sensor=m.light&&m.ctrl==='touch'?600:0,buy=last.q.cost+last.facet+last.sand+sensor,trip=0;
-  (current.rows||[]).forEach(function(r){if(r.key==='purchase-trip')trip=r.sale||0;});
-  var c=orow('Ð—Ð°ÐºÑƒÐ¿ÐºÐ° Ð¿Ð¾Ð»Ð¾Ñ‚Ð½Ð° Ð¸ ÐºÑ€Ð¾Ð¼ÐºÐ¸',money(last.q.cost));
-  if(last.facet)c+=orow('Ð—Ð°ÐºÑƒÐ¿ÐºÐ° Ñ„Ð°Ñ†ÐµÑ‚Ð°',money(last.facet));
-  if(last.sand)c+=orow('Ð—Ð°ÐºÑƒÐ¿ÐºÐ° Ð¿ÐµÑÐºÐ¾ÑÑ‚Ñ€ÑƒÑ',money(last.sand));if(sensor)c+=orow('ÐžÐ±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÐ° Ð¿Ð¾Ð´ ÑÐµÐ½ÑÐ¾Ñ€',money(sensor));
-  c+=orow('Ð—Ð°ÐºÑƒÐ¿ÐºÐ° Ð²ÑÐµÐ³Ð¾',money(buy),'total')+orow('ÐÐ°Ñ†ÐµÐ½ÐºÐ° Ð½Ð° Ð¿Ð¾Ð»Ð¾Ñ‚Ð½Ð¾ Ð¸ Ð¾Ð±Ñ€Ð°Ð±Ð¾Ñ‚ÐºÑƒ Ã—'+(mk*100).toFixed(0)+'%',money(buy*mk),'sub');
-  if(trip)c+=orow('ÐŸÐ¾ÐµÐ·Ð´ÐºÐ° Ð·Ð° Ð¿Ð¾Ð»Ð¾Ñ‚Ð½Ð¾Ð¼',money(trip),'sub');
-  var rear=P.rearProfile(null,m.shape,m.width,m.height,m.height2),mounts=P.rearMounts(m.shape,m.width,m.height,m.height2);
-  c+=orow('ÐžÐ±ÑÐ·Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ðµ ÑƒÑÐ¸Ð»ÐµÐ½Ð¸Ðµ Â· '+rear.metres.toFixed(2)+' Ð¼',money(rear.cost),'sub');
-  c+=orow('ÐšÑ€ÐµÐ¿Ð»ÐµÐ½Ð¸Ñ Â· '+mounts.count+' ÑˆÑ‚.',money(mounts.cost),'sub');
-  c+=orow('ÐŸÐ¾ÐµÐ·Ð´ÐºÐ° Ð·Ð° ÑƒÐ³Ð¾Ð»ÐºÐ¾Ð¼',money(500),'sub');
-  if(m.faceFrame&&m.faceFrame!=='none'){
-   var frame=P.faceFrame(m.shape,m.width,m.height,m.height2,m.faceFrame);
-   c+=orow('Ð Ð°Ð¼Ð° ÐºÐ»Ð¸ÐµÐ½Ñ‚Ñƒ Â· '+frame.metres.toFixed(2)+' Ð¼',money(frame.cost),'sub');
-   c+=orow('Ð—Ð°ÐºÑƒÐ¿ÐºÐ° Ð¿Ñ€Ð¾Ñ„Ð¸Ð»Ñ Â· Ð¿Ð»Ð°Ð½ÐºÐ¸ Ð¿Ð¾ 2,7 Ð¼',frame.stock.bars+' ÑˆÑ‚.','sub');
-  }
-  box.innerHTML=c;
- }
- var prior=window.onPersonalCalculation;
- window.onPersonalCalculation=function(data){current=data;if(prior)prior(data);renderOwner();stripeHint();drawStripes();};
-
- function stripeHint(){
-  var el=$('owner-stripe-hint');if(sandNow()!=='stripes'){el.textContent='';return;}
-  var o=O.read(),t='';
-  try{if(last.dims&&last.q&&last.q.area){var own=stripeOwn(o,last.dims);
-   t='ÐŸÐ¾Ð»Ð¾ÑÑ‹: '+f2(own)+' Ð¼Â². Ð’ÑÑ‘ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾: '+f2(last.q.area)+' Ð¼Â². ';
-   if(showCost){var arsenal=document.querySelector('input[name="supplier"]:checked')?.value==='arsenal',rate=arsenal?2500:1900;t+='Ð—Ð°ÐºÑƒÐ¿ÐºÐ° ('+rate.toLocaleString('ru-RU')+' â‚½/Ð¼Â², Ð¼Ð¸Ð½Ð¸Ð¼ÑƒÐ¼ 500 â‚½): Ð·Ð° Ð¿Ð¾Ð»Ð¾ÑÑ‹ '+money(Math.max(500,own*rate))+', Ð·Ð° Ð²ÑÑ‘ Ð·ÐµÑ€ÐºÐ°Ð»Ð¾ '+money(Math.max(500,last.q.area*rate))+'. ';}}}catch(e){}
-  var light=document.querySelector('input[name="light"]:checked'),prof=document.querySelector('input[name="option"][value="led-profile"]');
-  if((light&&light.value!=='on')||(prof&&!prof.checked))t+='Ð§Ñ‚Ð¾Ð±Ñ‹ Ð¿Ð¾Ð»Ð¾ÑÑ‹ ÑÐ²ÐµÑ‚Ð¸Ð»Ð¸ÑÑŒ, Ð²ÐºÐ»ÑŽÑ‡Ð¸Ñ‚Ðµ Ð¿Ð¾Ð´ÑÐ²ÐµÑ‚ÐºÑƒ Ð¸ Â«Ð¡Ð²ÐµÑ‚Ð¾Ð´Ð¸Ð¾Ð´Ð½Ð°Ñ Ð»ÐµÐ½Ñ‚Ð° Ð² Ð¿Ñ€Ð¾Ñ„Ð¸Ð»ÐµÂ».';
-  el.textContent=t;
- }
-
- /* ---- Ð¿Ð¾Ð»Ð¾ÑÑ‹ Ð½Ð° ÐºÐ°Ñ€Ñ‚Ð¸Ð½ÐºÐµ Ð·ÐµÑ€ÐºÐ°Ð»Ð° ---- */
- var svg=$('mirrorSvg'),drawing=false;
- function drawStripes(){
-  if(!svg||drawing)return;drawing=true;
-  try{
-   var old=svg.querySelector('#owner-stripes');if(old)old.remove();
-   var mode=sandNow();
-   if((mode==='stripes'||mode==='matte'||mode==='pattern')&&last.dims){
-    var bodies=svg.querySelectorAll('[stroke="#707a74"]'),x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-    bodies.forEach(function(b){var bb=b.getBBox();x0=Math.min(x0,bb.x);y0=Math.min(y0,bb.y);x1=Math.max(x1,bb.x+bb.width);y1=Math.max(y1,bb.y+bb.height);});
-    var dw=x1-x0,dh=y1-y0;
-    if(bodies.length&&dw>0&&dh>0){
-     var o=O.read(),k=dw/last.dims.w,g='',lightOn=(document.querySelector('input[name="light"]:checked')||{}).value==='on',clr=(document.querySelector('input[name="clr"]:checked')||{}).value;
-     var col=lightOn?({warm:'#ffe2a6',neutral:'#fff6e6',cold:'#dcecff'}[clr]||'#ffe2a6'):'#eeece6';
-     var rect=function(bx,by,bw,bh,fill,extra){return '<rect x="'+bx.toFixed(2)+'" y="'+by.toFixed(2)+'" width="'+Math.max(0,bw).toFixed(2)+'" height="'+Math.max(0,bh).toFixed(2)+'" fill="'+fill+'"'+(extra||'')+'/>';};
-     if(mode==='stripes'){
-      var sw=num(o.stripeW),t=Math.max(1,sw*10*k),ins=Math.min(30*k,Math.min(dw,dh)/8),sd=o.sides||{};
-      if(sw>0){
-       if(sd.l)g+=rect(x0+ins,y0+ins,t,dh-2*ins,col);
-       if(sd.r)g+=rect(x1-ins-t,y0+ins,t,dh-2*ins,col);
-       if(sd.t)g+=rect(x0+ins,y0+ins,dw-2*ins,t,col);
-       if(sd.b)g+=rect(x0+ins,y1-ins-t,dw-2*ins,t,col);
-      }
-     }else if(mode==='matte'){
-      g=rect(x0,y0,dw,dh,'rgba(255,255,255,.35)');
-     }else{
-      var pw=num($('owner-pat-w').value),ph=num($('owner-pat-h').value);
-      if(pw>0&&ph>0){var rw=Math.min(dw,pw*10*k),rh=Math.min(dh,ph*10*k);g=rect(x0+(dw-rw)/2,y0+(dh-rh)/2,rw,rh,'rgba(201,168,118,.35)',' stroke="#c9a876" stroke-width="1.2" stroke-dasharray="4 3"');}
-     }
-     if(g)svg.insertAdjacentHTML('beforeend','<g id="owner-stripes" clip-path="url(#realMirrorClip)"'+(mode==='stripes'&&lightOn?' style="filter:drop-shadow(0 0 1.5px '+col+')"':'')+'>'+g+'</g>');
-    }
-   }
-  }catch(e){}
-  drawing=false;
- }
- if(svg&&window.MutationObserver)new MutationObserver(function(){if(!drawing&&!svg.querySelector('#owner-stripes'))setTimeout(drawStripes,0);}).observe(svg,{childList:true});
-
- function recalc(){mark();if(window.calculateMirrorInPlace)window.calculateMirrorInPlace();stripeHint();drawStripes();}
- field.addEventListener('change',function(){mark();setTimeout(function(){stripeHint();drawStripes();},0);});
- $('owner-stripe-w').addEventListener('input',recalc);
- $('owner-side-preset').addEventListener('change',function(){var all=this.value==='p',vertical=this.value==='lr';$('owner-side-l').checked=all||vertical;$('owner-side-r').checked=all||vertical;$('owner-side-t').checked=all||this.value==='tb';$('owner-side-b').checked=all||this.value==='tb';recalc();});
- ['owner-side-l','owner-side-r','owner-side-t','owner-side-b'].forEach(function(id){$(id).addEventListener('change',recalc);});
- $('owner-pat-w').addEventListener('input',recalc);$('owner-pat-h').addEventListener('input',recalc);
- document.addEventListener('change',function(e){if(e.target&&(e.target.name==='light'||e.target.name==='clr'||e.target.name==='option'))setTimeout(function(){stripeHint();drawStripes();},0);});
- mark();renderOwner();
-}
-if(document.readyState==='complete')start();else window.addEventListener('load',start);
-document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0);});
-})();
-
-</script>
-</body>
-</html>
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíß¿tÕ:-jZ.¶›­–)Þ³SÂDô5E•R‡FÖÃà £Æ‡FÖÂÆæsÒ''R#à£Æ†VCà£Ç67&—B–CÒ'vRÖVçG'’×÷6—F–öâ#à¢†gVæ7F–öâ‚’°¢–b‚w67&öÆÅ&W7F÷&F–öâr–â†—7F÷'’’†—7F÷'’ç67&öÆÅ&W7F÷&F–öâÒvÖçVÂs°¢òòF†RæG&ö–B–çFVçF–öæÆÇ’÷Vç2F†R6Æ7VÆF÷"v—F‚F†—2&ÖWFW"à¢f"6Æ7VÆF÷$VçG'’ÒæWrU$Å6V&6…&×2†Æö6F–öâç6V&6‚’ævWB‚v6Æ7VÆF÷"r’ÓÓÒss°¢–b†Æö6F–öâæ†6‚’†—7F÷'’ç&WÆ6U7FFR††—7F÷'’ç7FFRÂrrÂÆö6F–öâçF†æÖR²Æö6F–öâç6V&6‚“°¢f"W6W$æf–vFVBÒfÇ6S°¢f"F–ÖW'2ÒµÓ°¢gVæ7F–öâ7F÷VçG'”6÷'&V7F–öâ‚’°¢W6W$æf–vFVBÒG'VS°¢F–ÖW'2æf÷$V6‚†6ÆV%F–ÖV÷WB“°¢F–ÖW'2ÒµÓ°¢Fö7VÖVçBæFö7VÖVçDVÆVÖVçBæ6Æ74Æ—7Bç&VÖ÷fR‚wvRÖVçG'’×F÷r“°¢Ð¢gVæ7F–öâ7F'DEF÷‚’°¢–b‡W6W$æf–vFVB’&WGW&ã°¢–b†6Æ7VÆF÷$VçG'’’°¢f"F&vWBÒFö7VÖVçBævWDVÆVÖVçD'”–B‚wV÷FRÖf÷&Òr“°¢–b‡F&vWB’F&vWBç67&öÆÄ–çFõf–Wr‡¶&V†f–÷#¢v–ç7FçBrÆ&Æö6³¢w7F'BwÒ“°¢&WGW&ã°¢Ð¢v–æF÷rç67&öÆÅFò‡·F÷£ÆÆVgC£Æ&V†f–÷#¢v–ç7FçBwÒ“°¢Ð¢gVæ7F–öâ6WGFÆTVçG'’‚’°¢–b‡W6W$æf–vFVB’&WGW&ã°¢F–ÖW'2æf÷$V6‚†6ÆV%F–ÖV÷WB“°¢F–ÖW'2ÒµÓ°¢Fö7VÖVçBæFö7VÖVçDVÆVÖVçBæ6Æ74Æ—7BæFB‚wvRÖVçG'’×F÷r“°¢7F'DEF÷‚“°¢&WVW7Dæ–ÖF–öäg&ÖR†gVæ7F–öâ‚’°¢7F'DEF÷‚“°¢&WVW7Dæ–ÖF–öäg&ÖR‡7F'DEF÷“°¢Ò“°¢òò6öÖRÖö&–ÆR'&÷w6W'2&W7F÷&RF†RöÆB÷6—F–öâgFW"vW6†÷rà¢³ÃSÃSÃ#Òæf÷$V6‚†gVæ7F–öâ†FVÆ’’°¢F–ÖW'2çW6‚‡6WEF–ÖV÷WB‡7F'DEF÷ÆFVÆ’’“°¢Ò“°¢F–ÖW'2çW6‚‡6WEF–ÖV÷WB†gVæ7F–öâ‚’°¢Fö7VÖVçBæFö7VÖVçDVÆVÖVçBæ6Æ74Æ—7Bç&VÖ÷fR‚wvRÖVçG'’×F÷r“°¢F–ÖW'2ÒµÓ°¢ÒÃC’“°¢Ð¢²wö–çFW&F÷vârÂwF÷V6‡7F'BrÂwv†VVÂrÂv¶W–F÷vâuÒæf÷$V6‚†gVæ7F–öâ†æÖR’°¢v–æF÷ræFDWfVçDÆ—7FVæW"†æÖRÇ7F÷VçG'”6÷'&V7F–öâÇ¶6GW&S§G'VRÇ76—fS§G'VWÒ“°¢Ò“°¢Fö7VÖVçBæFDWfVçDÆ—7FVæW"‚v6Æ–6²rÂgVæ7F–öâ†WfVçB’°¢f"Æ–æ²ÒWfVçBçF&vWBæ6Æ÷6W7B‚v¶‡&VcÒ"7V÷FRÖf÷&Ò%ÒÂ¶‡&VcÒ"66Æ7VÆF÷"%Òr“°¢–b‚Æ–æ²ÇÂWfVçBæ'WGFöâÓÒÇÂWfVçBæ7G&Ä¶W’ÇÂWfVçBæÖWF¶W’ÇÂWfVçBç6†–gD¶W’ÇÂWfVçBæÇD¶W’’&WGW&ã°¢f"f÷&ÒÒFö7VÖVçBævWDVÆVÖVçD'”–B‚wV÷FRÖf÷&Òr“°¢–b‚f÷&Ò’&WGW&ã°¢WfVçBç&WfVçDFVfVÇB‚“°¢7F÷VçG'”6÷'&V7F–öâ‚“°¢f÷&Òç67&öÆÄ–çFõf–Wr‡¶&V†f–÷#§v–æF÷ræÖF6„ÖVF–‚r‡&VfW'2×&VGV6VBÖÖ÷F–öã¢&VGV6R’r’æÖF6†W3òv–ç7FçBs¢w6Öö÷F‚rÆ&Æö6³¢w7F'BwÒ“°¢Ò“°¢Fö7VÖVçBæFDWfVçDÆ—7FVæW"‚tDôÔ6öçFVçDÆöFVBrÇ6WGFÆTVçG'’“°¢v–æF÷ræFDWfVçDÆ—7FVæW"‚vÆöBrÇ6WGFÆTVçG'’“°¢v–æF÷ræFDWfVçDÆ—7FVæW"‚wvW6†÷rrÇ6WGFÆTVçG'’“°¢v–æF÷ræFDWfVçDÆ—7FVæW"‚wvV†–FRrÆgVæ7F–öâ‚’°¢7F÷VçG'”6÷'&V7F–öâ‚“°¢W6W$æf–vFVBÒfÇ6S°¢Ò“°¢6WGFÆTVçG'’‚“°§Ò’‚“°£Â÷67&—Cà£Ç7G–ÆR–CÒ'vRÖVçG'’Öæ6†÷"#æ‡FÖÂçvRÖVçG'’×F÷Æ‡FÖÂçvRÖVçG'’×F÷&öG—¶÷fW&fÆ÷rÖæ6†÷#¦æöæR–×÷'FçC·67&öÆÂÖ&V†f–÷#¦WFò–×÷'FçGÓÂ÷7G–ÆSà£ÆÖWF6†'6WCÒ'WFbÓ‚"óà£ÆÖWF6öçFVçCÒ'v–GFƒÖFWf–6R×v–GF‚Â–æ—F–Â×66ÆSÓÂ–çFW&7F—fR×v–FvWC×&W6—¦W2Ö6öçFVçB"æÖSÒ'f–Ww÷'B"óà£ÆÖWF6öçFVçCÒ-	}]­½ýíM-]-­í’Ý}­r"
+Ý­"Ý	ý]-]==R‚	Í=Ýâýâ-Â}Í]Ã¢M½ò-ÝÝí’Âý]ím]’‚"ýí½Ý½’í"â
+}--Rm]Ý2íÝ½Ò(	B}=í-í-½]ÝRÂMí--­‚=-Ýí-­â"æÖSÒ&FW67&—F–öâ"óà£ÆÖWF6öçFVçCÒ-}]­½Ý}­r	Í=ÝâÂ}]­½Ý}­r
+Ý­"Ý	ý]-]=2Â}]­½ýíM-]-­í’
+	ýÂ}]­½]rýíM-]-­‚
+	ýÂ}]­½	==²Â}]­½	Ýí-íR	M]-ý-­Ýâ"æÖSÒ&¶W—v÷&G2"óà£ÆÖWF6öçFVçCÒ"3cb"æÖSÒ'F†VÖRÖ6öÆ÷""óà£ÆÖWF6öçFVçCÒ&–æFW‚ÆföÆÆ÷r"æÖSÒ'&ö&÷G2"óà£ÇF—FÆSí	}]­½â&ò(	B­½Í­=½ý-í
+--íýí½ÃÂ÷F—FÆSà£ÂÒÒ÷Vâw&‚ÒÓà£ÆÖWF6öçFVçCÒ'vV'6—FR"&÷W'G“Ò&ös§G—R"óà£ÆÖWF6öçFVçCÒ''Uõ%R"&÷W'G“Ò&ös¦Æö6ÆR"óà£ÆÖWF6öçFVçCÒ-	}]­½ýíM-]-­í’Ý}­r"
+	ý‚	Í=ÝâÂ	}]­½â&ò"&÷W'G“Ò&ös§F—FÆR"óà£ÆÖWF6öçFVçCÒ-	}]­½ýâ-Â}Í]ÂÂýíM-]-­í’‚]râ	}Í]Â}=í-í-½]ÝRÂMí--­‚ÍíÝ-b"	Í=ÝâÂ	==RÂ	Ýí-íÂ	M]-ý-­Ýâ‚
+Ý­"Ý	ý]-]==Râ"&÷W'G“Ò&ös¦FW67&—F–öâ"óà£ÆÆ–æ²‡&VcÒ&‡GG3¢ò÷¦W&¶Æò×&ò×7Fg&÷öÂç'Rò"&VÃÒ&6æöæ–6Â"óà£ÆÖWF6öçFVçCÒ&‡GG3¢ò÷¦W&¶Æò×&ò×7Fg&÷öÂç'Rò"&÷W'G“Ò&ös§W&Â"óà£ÆÖWF6öçFVçCÒ&‡GG3¢ò÷¦W&¶Æò×&ò×7Fg&÷öÂç'Rö76WG2ö†W&òæ§r"&÷W'G“Ò&ös¦–ÖvR"óà£ÆÆ–æ²‡&VcÒ&FF¦–ÖvR÷7fr·†ÖÂÂS477fr†ÖÆç3Òv‡GG¢ò÷wwrçs2æ÷&ró#÷7frrf–Wt&÷ƒÒscBcBrS4RS47&V7Bv–GFƒÒscBr†V–v‡CÒscBr'ƒÒs"rf–ÆÃÒrS#3ròS4RS47FW‡BƒÒs3"r“ÒsC2rföçBÖfÖ–Ç“ÒtvV÷&v–Ç6W&–brföçB×6—¦SÒs#rföçB×vV–v‡CÒv&öÆBrÆWGFW"×76–æsÒsrf–ÆÃÒrS#6“–C†"rFW‡BÖæ6†÷#ÒvÖ–FFÆRrS4RTCS“rTCS”bS42÷FW‡BS4RS42÷7frS4R"&VÃÒ&–6öâ"óà£ÆÆ–æ²‡&VcÒ&772÷6—FRæÖ–âæ773÷cÖFVÖó"&VÃÒ'7G–ÆW6†VWB"óãÆÆ–æ²‡&VcÒ&772÷öÆ—6‚æ773÷cÓ"&VÃÒ'7G–ÆW6†VWB"óà £ÂÒÒ7G'V7GW&VBFFÒÓà£Ç67&—BG—SÒ&Æ–6F–öâöÆB¶§6öâ#à¢°¢$6öçFW‡B#¢&‡GG3¢ò÷66†VÖæ÷&r"À¢$G—R#¢$Æö6Ä'W6–æW72"À¢&æÖR#¢-	}]­½â&ò"À¢'W&Â#¢&‡GG3¢ò÷¦W&¶Æò×&ò×7Fg&÷öÂç'Rò"À¢&–ÖvR#¢&‡GG3¢ò÷¦W&¶Æò×&ò×7Fg&÷öÂç'Rö76WG2ö†W&òæ§r"À¢&FW67&—F–öâ#¢-	}]­½ýíM-]-­í’Ý}­r‚}]­½]rýíM-]-­‚ýâ-Â}Í]Ã¢M½ò-ÝÝí’Âý]ím]’‚"ýí½Ý½’í"â	}=í-í-½]ÝRÂMí--­‚ÍíÝ-b"
+Ý­"Ý	ý]-]==R‚	Í=ÝâÂ-½]}B"	==²‚	Ýí-íR	M]-ý-­Ýââ"À¢'FVÆW†öæR#¢²"³s“3C#“ƒS#‚"Â"³s“#cƒcssƒ’%ÒÀ¢&FG&W72#¢²$G—R#¢%÷7FÄFG&W72"Â&FG&W74Æö6Æ—G’#¢-	Í=Ýâ"Â&FG&W75&Vv–öâ#¢-	½]ÝÝ=M­òí½-Â"Â&FG&W746÷VçG'’#¢%%R'ÒÀ¢&&V6W'fVB#¢²-
+Ý­"Ý	ý]-]=2"Â-	Í=Ýâ"Â-	==²"Â-	Ýí-íR	M]-ý-­Ýâ%ÒÀ¢&÷Væ–æt†÷W'2#¢$ÖòÕ7Rƒ£Ó##£"À¢'&–6U&ævR#¢.(+Þ(+Ò"À¢&Ö¶W4öffW"#¢°¢²$G—R#¢$öffW""Â&—FVÔöffW&VB#¢²$G—R#¢%6W'f–6R"Â&æÖR#¢-	}]­½âýíM-]-­í’Ý}­r'×ÒÀ¢²$G—R#¢$öffW""Â&—FVÔöffW&VB#¢²$G—R#¢%6W'f–6R"Â&æÖR#¢-	}]­½â"ýí½Ý½’í"Ý}­r'×ÒÀ¢²$G—R#¢$öffW""Â&—FVÔöffW&VB#¢²$G—R#¢%6W'f–6R"Â&æÖR#¢-	}]­½âM½ò-ÝÝí’ýíM-]-­í’'×Ð¢ÒÀ¢'6ÖT2#¢²&‡GG3¢ò÷wwræf—Fòç'Rö×W&–æòöÖV&VÅö•ö–çFW&W"÷¦W&¶Æõ÷5÷öG7fWF¶÷•öæ÷¦¶¥óscƒs#Csc%Ð¢Ð¢Â÷67&—Cà£Ç7G–ÆR–CÒ&F—&V7BÖ6Æ7VÆF÷"Ö'&–v‡FæW72#à¢ò¢F—&V7B6Æ7VÆF÷"VçG'’æB6ÆV&W"Æ–v‡B7W&f6W2Â##bÓÓRâ¢ð£§&ö÷G²Ò×W#¢6fffffc²ÒÖ–æ³¢3#CSS²ÒÖw&†—FS¢3CƒC3C²ÒÖÆ–æS¢6C663S²ÒÖ'&æC¢36C33#3²ÒÖ'&æBÖ†÷fW#¢3SƒCc&3²ÒÖ66VçC¢3“c&S²Ò×7W&f6S¢6fffffc²Ò×7W&f6R×6ögC¢6cvcVc'Ð¦‡FÖÇ·67&öÆÂ×FF–ær×F÷£g‡Ò7V÷FRÖf÷&×·67&öÆÂÖÖ&v–â×F÷£Ö&öG—¶&6¶w&÷VæC¢6ffc¶6öÆ÷#§f"‚ÒÖ–æ²—Ð¢ç6V7F–öâÖ6÷’Âæ†W&òÂæ†W&òÖæ÷FRÂæ–çG&òæÆVBÂç&öGV7BÂç&ö¦V7G2Ö7F–öâÂç7F÷'’Ö6÷’Âæ&VæVf—BÂç7FWÂæfÖç7vW"Âæ6öçF7BÖ6&BæÆVG¶6öÆ÷#¢3FC#3WÐ¢æW–V'&÷rÂæ†W&òæW–V'&÷rÂæf÷&ÒÖ†–çBÂæf÷&ÒÖF—66Æ–ÖW"Âæ6Æ2Ö6ÆÂÖÆ–æRÂææbÖ6öçF7B7âÂæf–VÆCæÆ&VÇ¶6öÆ÷#¢3SCƒ67Ð¢çF÷Æ–æR7âÂçF÷Æ–æR¶6öÆ÷#¢6ffc¶÷6—G“£Òæ'WGFöç¶&6¶w&÷VæC§f"‚ÒÖ'&æB“¶6öÆ÷#¢6ffgÒæ'WGFöã¦†÷fW'¶&6¶w&÷VæC§f"‚ÒÖ'&æBÖ†÷fW"—Ð¢æ'WGFöâÒÖÆ–v‡BÂæ†W&òæ'WGFöâÒÖÆ–v‡G¶&6¶w&÷VæC¢6ffc¶&÷&FW"Ö6öÆ÷#¢3†CƒfS¶6öÆ÷#¢36C33#7Òæ'WGFöâÒÖÆ–v‡C¦†÷fW"Âæ†W&òæ'WGFöâÒÖÆ–v‡C¦†÷fW'¶&6¶w&÷VæC§f"‚ÒÖ'&æB“¶6öÆ÷#¢6ffgÐ¢æ†W&ò×Fw¶&6¶w&÷VæC¢6ffc¶6öÆ÷#¢3#CSS¶&6¶G&÷Öf–ÇFW#¦æöæS¶&÷‚×6†F÷s¦æöæWÒæ†W&òÖ&rÂç&öGV7B–ÖrÂç&öGV7C¦†÷fW"–ÖrÂç&ö¦V7G2Öw&–Bç&ö¦V7B–ÖrÂç&ö¦V7G2Öw&–Bç&ö¦V7C¦†÷fW"–ÖrÂçV÷FRÖ6–FR–ÖrÂç7F÷'’ÖÆ–÷WCæ–ÖrÂæ&÷WBÖ–ÖvR–Öw¶f–ÇFW#¦æöæWÐ¢æ6Æ7VÆF÷"Âæ&÷WBÂæf—Fò×&Wf–Ww2Âæ6öçF7G¶&6¶w&÷VæC¢6cvcVc'Òæ6Æ2Öf÷&×¶&6¶w&÷VæC¢6ffc¶&÷&FW"Ö6öÆ÷#¢66&36#ƒ¶&÷‚×6†F÷s¦æöæWÐ¢æ÷F–öç2Æ&VÇ¶&6¶w&÷VæC¢6c†cfc3¶6öÆ÷#¢36#3#¶&÷&FW"Ö6öÆ÷#¢6&F#FwÒæ6Æ7VÆF÷"æ÷F–öç2Æ&VÃ¦†2†–çWC¦6†V6¶VB’Âæ6Æ7VÆF÷"æ÷F–öç2Æ&VÂæ—2×6VÆV7FVG¶&6¶w&÷VæC¢36C33#3¶6öÆ÷#¢6ffc¶&÷&FW"Ö6öÆ÷#¢36C33#7Ð¢ç7FWW'¶&6¶w&÷VæC¢6c†cfc7Òç7FWW"–çWBÂç7FWW"Ö'Fç¶6öÆ÷#¢33c&CgÒæ6Æ2×&W7VÇG¶&6¶w&÷VæC¢6cVcV3¶&÷&FW"Ö6öÆ÷#¢6#†3–'Òæ6Æ2×&W7VÇB7G&öæw¶6öÆ÷#¢36C33#7Ð¢ç&Vv–öâÖFVÆ—fW'’Öæ÷FW¶&6¶w&÷VæC¢6fc†cc¶&÷&FW"Ö6öÆ÷#¢63–3#3¶6öÆ÷#¢3FC#3WÒç&Vv–öâÖFVÆ—fW'’Ö÷F–öç2¶6öÆ÷#¢3FC#3WÒç&Vv–öâÖFVÆ—fW'’Ö÷F–öç2'¶6öÆ÷#¢36C33#7Ð¢çV÷FRæW–V'&÷rÂçV÷FRÖGG&–'WF–öâÂçV÷FRæ6F–öâÂæçVÖ&W'2¶6öÆ÷#¢6ffc¶÷6—G“£Òæfö÷FW"Âæfö÷FW"¶6öÆ÷#¢6cvcVc'Ð¢æ7F–öâÖ&'¶&6¶w&÷VæC¢6ffc¶&6¶G&÷Öf–ÇFW#¦æöæS¶&÷&FW"×F÷Ö6öÆ÷#¢66&36#‡Òæ7F–öâÖ&"æ'WGFöâÒÖ&"Ö6ÆÇ¶&6¶w&÷VæC¢6ffc¶6öÆ÷#¢36C33#3¶&÷&FW"Ö6öÆ÷#¢3vSf3S'Òæ7F–öâÖ&"æ'WGFöâÒÖ&"Ö6Æ7¶&6¶w&÷VæC¢36C33#3¶6öÆ÷#¢6ffc¶&÷&FW"Ö6öÆ÷#¢36C33#7Òæ7F–öâÖ&"æ'WGFöâÒÖ&"Ö6Æ3¦†÷fW'¶&6¶w&÷VæC¢3SƒCc&7Ð¢æ6Æ2Ö'FâÖ6ÆÇ¶&6¶w&÷VæC¢36C33#3¶6öÆ÷#¢6ffgÒæ6Æ2Ö'FâÖÖ‡¶6öÆ÷#¢36C33#3¶&÷&FW"Ö6öÆ÷#¢3vSf3S'Òç&ö¦V7G2Öw&–Bç&ö¦V7BÖ–æfò7ç¶6öÆ÷#¢6ffgÒæ6Æ2×&Wf–Ws£¦&Vf÷&W¶6öÆ÷#¢6c6VfS—Òç&ö¦V7BÖf–ÇFW'2æf–ÇFW'¶6öÆ÷#¢36C33#3¶&÷&FW"Ö6öÆ÷#¢3†CƒfWÒç&ö¦V7BÖf–ÇFW'2æf–ÇFW"æ7F—fW¶&6¶w&÷VæC¢36C33#3¶6öÆ÷#¢6ffgÐ¤ÖVF–‡&VfW'2×&VGV6VBÖÖ÷F–öã§&VGV6R—¶‡FÖÇ·67&öÆÂÖ&V†f–÷#¦WF÷×Ð¢67W'fVBÖæ÷FU¶†–FFVåÒÂ6FVÆ—fW'•&Vv–öäf–VÆE¶†–FFVå×¶F—7Æ“¦æöæR–×÷'FçGÐ£Â÷7G–ÆSà£Ç7G–ÆSæ‡FÖÂç6—¦RÖ–çWBÖVF—F–ærÆ‡FÖÂç6—¦RÖ–çWBÖVF—F–ær&öG—·67&öÆÂÖ&V†f–÷#¦WFò–×÷'FçC¶÷fW&fÆ÷rÖæ6†÷#¦æöæR–×÷'FçGÖ‡FÖÂç6—¦RÖ–çWBÖVF—F–æræ7F–öâÖ&"Æ‡FÖÂç6—¦RÖ–çWBÖVF—F–ær7&WGW&â×FòÖ6Æ7VÆF÷"Æ‡FÖÂç6—¦RÖ–çWBÖVF—F–ær6W†×ÆR×&WGW&ç¶F—7Æ“¦æöæR–×÷'FçGÒ7v–GF‚Â6†V–v‡BÂ6†V–v‡C'·67&öÆÂÖÖ&v–â×F÷£Cƒ·67&öÆÂÖÖ&v–âÖ&÷GFöÓ£C‡ÓÂ÷7G–ÆSãÇ7G–ÆSæ‡FÖÂç6—¦RÖ–çWBÖVF—F–ærÆ‡FÖÂç6—¦RÖ–çWBÖVF—F–ær&öG—·67&öÆÂÖ&V†f–÷#¦WFò–×÷'FçC¶÷fW&fÆ÷rÖæ6†÷#¦æöæR–×÷'FçGÖ‡FÖÂç6—¦RÖ–çWBÖVF—F–æræ7F–öâÖ&"Æ‡FÖÂç6—¦RÖ–çWBÖVF—F–ær7&WGW&â×FòÖ6Æ7VÆF÷"Æ‡FÖÂç6—¦RÖ–çWBÖVF—F–ær6W†×ÆR×&WGW&ç¶F—7Æ“¦æöæR–×÷'FçGÒ7v–GF‚Â6†V–v‡BÂ6†V–v‡C'·67&öÆÂÖÖ&v–â×F÷£#Gƒ·67&öÆÂÖÖ&v–âÖ&÷GFöÓ£'‡ÓÂ÷7G–ÆSãÇ7G–ÆR–CÒ&Ö—'&÷"Ö÷F–öç2×7G–ÆR#â6Ö—'&÷"ÖFV6÷"Öf–VÆE¶†–FFVå×¶F—7Æ“¦æöæR–×÷'FçGÒæÖ—'&÷"Ö÷F–öâ×6VÆV7G¶F—7Æ“¦&Æö6³·v–GFƒ£S¶Ö–âÖ†V–v‡C£Cgƒ¶&÷‚×6—¦–æs¦&÷&FW"Ö&÷ƒ·FF–æs£‚'ƒ¶&÷&FW#£‚6öÆ–B6&F#Fs¶&÷&FW"×&F—W3£ƒ¶&6¶w&÷VæC¢6ffc¶6öÆ÷#¢36#3#¶föçC¦–æ†W&—GÒæÖ—'&÷"ÖVFvRÖÖWF†öG¶Ö&v–â×F÷£'‡Ò6Ö—'&÷"Öf6WBÖf–VÆG¶Ö&v–â×F÷£g‡ÒæÖ—'&÷"Ö6†ö–6RÖf–VÆG¶&÷&FW#£·FF–æs£¶Ö–â×v–GFƒ£ÒæÖ—'&÷"Ö6†ö–6RÖf–VÆBÆVvVæG¶föçB×6—¦S£7‚–×÷'FçC¶föçB×vV–v‡C£SS–×÷'FçC¶6öÆ÷#¢6C†CF6R–×÷'FçC¶ÆWGFW"×76–æs¦æ÷&ÖÂ–×÷'FçC¶Æ–æRÖ†V–v‡C£ã3¶Ö&v–âÖ&÷GFöÓ£gƒ·FF–æs£ÒæÖ—'&÷"Ö6†ö–6RÖf–VÆB¶†–FFVå×¶F—7Æ“¦æöæR–×÷'FçGÒæÖ—'&÷"Ö6†ö–6RÖf–VÆBæf÷&ÒÖ†–çG¶Ö&v–ã£‡ÒæÖ—'&÷"Ö6†ö–6RÖf–VÆB6Ö—'&÷"×6æBÖFWF–Ç7¶Ö&v–â×F÷£'‡ÒæÖ—'&÷"Ö6†ö–6RÖf–VÆB6Ö—'&÷"×6æBÖ6ö×ÆW†—G’Öf–VÆG¶Ö&v–â×F÷£'‡ÓÂ÷7G–ÆSà£Ç7G–ÆSâ7"×&–6RÖ'&V¶F÷vå¶†–FFVå×¶F—7Æ“¦æöæWÓÂ÷7G–ÆSà¢  £Ç7G–ÆR–CÒ&†VFW"Ö&÷BÖ6öçF7B#à¢æ†VFW"Ö6öçF7G7¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶§W7F–g’Ö6öçFVçC§76RÖ&WGvVVã¶v£'ƒ·FF–ær×F÷£Gƒ·FF–ærÖ&÷GFöÓ£Gƒ¶&÷&FW"Ö&÷GFöÓ£‚6öÆ–Bf"‚ÒÖÆ–æRÂ6C†C†C‚—Òæ†VFW"Ö÷væW"×†öæW¶F—7Æ“¦fÆWƒ¶fÆW‚ÖF—&V7F–öã¦6öÇVÖã¶v£'ƒ·FW‡BÖFV6÷&F–öã¦æöæS¶Ö–âÖ†V–v‡C£CGƒ¶§W7F–g’Ö6öçFVçC¦6VçFW#¶6öÆ÷#§f"‚ÒÖ–æ²Â3cb—Òæ†VFW"Ö÷væW"×†öæR7ç¶föçB×6—¦S£7ƒ¶Æ–æRÖ†V–v‡C£ã7Òæ†VFW"Ö÷væW"×†öæR7G&öæw¶föçB×6—¦S¦6Æ×ƒW‚Ã'grÃ—‚“¶Æ–æRÖ†V–v‡C£ã3S·v†—FR×76S¦æ÷w&Òæ†VFW"ÖÖ‚ÖÆ–æ·¶F—7Æ“¦–æÆ–æRÖfÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶§W7F–g’Ö6öçFVçC¦6VçFW#¶v£‡ƒ¶Ö–âÖ†V–v‡C£CGƒ·FF–æs£‚gƒ¶&÷&FW"×&F—W3£““—ƒ¶&6¶w&÷VæC§f"‚ÒÖ'&æBÂ36C33#2“¶6öÆ÷#¢6ffb–×÷'FçC·FW‡BÖFV6÷&F–öã¦æöæS¶föçB×6—¦S£Gƒ¶föçB×vV–v‡C£c¶Æ–æRÖ†V–v‡C£ã#·FW‡BÖÆ–vã¦6VçFW'Òæ†VFW"ÖÖ‚ÖÆ–æ³¦†÷fW'¶f–ÇFW#¦'&–v‡FæW72ƒã"—Òæ†VFW"ÖÖ‚ÖÆ–æ³¦fö7W2×f—6–&ÆRÂæ†VFW"Ö÷væW"×†öæS¦fö7W2×f—6–&ÆW¶÷WFÆ–æS£7‚6öÆ–Bf"‚ÒÖ66VçBÂ63–ƒsb“¶÷WFÆ–æRÖöfg6WC£G‡ÔÖVF–†Ö‚×v–GFƒ£C#‚—²æ†VFW"Ö6öçF7G7¶v£‡‡Òæ†VFW"ÖÖ‚ÖÆ–æ··FF–æs£‚'ƒ¶föçB×6—¦S£'ƒ¶Ö‚×v–GFƒ£CW‡Òæ†VFW"Ö÷væW"×†öæR7G&öæw¶föçB×6—¦S£W‡×Ð£Â÷7G–ÆSà £Ç7G–ÆR–CÒ'6VòÖ†W&òÖ¶–6¶W"#âæ†W&òƒæ†W&òÖ¶–6¶W'¶F—7Æ“¦&Æö6³¶Ö‚×v–GFƒ£3FVÓ¶Ö&v–ã£‡ƒ¶föçBÖfÖ–Ç“¦–æ†W&—C¶föçB×6—¦S¦6Æ×ƒG‚Ãã#WgrÃw‚“¶föçB×7G–ÆS¦æ÷&ÖÃ¶föçB×vV–v‡C£c¶Æ–æRÖ†V–v‡C£ã3S¶ÆWGFW"×76–æs¢ãfVÓ·FW‡B×G&ç6f÷&Ó§WW&66S¶6öÆ÷#¦–æ†W&—C¶÷6—G“¢ã‡ÓÂ÷7G–ÆSà£Ç7G–ÆSâæ†VFW"Ö÷væW"×†öæRÂæ†VFW"Ö÷væW"×†öæR7âÂæ†VFW"Ö÷væW"×†öæR7G&öæw¶6öÆ÷#¢6V6SFCb–×÷'FçGÒæ†VFW"Ö÷væW"×†öæR7ç¶÷6—G“¢ãwÒæ†VFW"Ö÷væW"×†öæR7G&öæw¶föçB×vV–v‡C£sÓÂ÷7G–ÆSãÇ7G–ÆR–CÒ&vÆÆW'’×7V72#âç&ö¦V7G2Öw&–Bç&ö¦V7BÖ–æfòÂæÖ6öç'’ç&ö¦V7BÖ–æf÷¶÷6—G“£–×÷'FçC·G&ç6f÷&Ó¦æöæR–×÷'FçC¶fÆW‚×w&§w&·&÷rÖv£G‡Òç&ö¦V7B×7V7¶fÆWƒ£S¶föçB×6—¦S£Gƒ¶Æ–æRÖ†V–v‡C£ã3¶6öÆ÷#¢6ffb–×÷'FçC¶Ö&v–â×F÷£'‡Òç&ö¦V7B×7V2'¶föçB×vV–v‡C£sÒç&ö¦V7G2Öæ÷FW¶Ö&v–ã£G‚¶föçB×6—¦S£'ƒ¶6öÆ÷#¢3ƒcƒc†'Òç&ö¦V7C¦gFW'¶†V–v‡C£cRR–×÷'FçGÓÂ÷7G–ÆSãÇ7G–ÆSâò¢	ý½ím]ÝR-½M]½Ím¢ÝÝ­ÝRí--ò-í½Í­â­½Í­=½ý-í-â¢ð¢ç6¶—ÖÆ–æ²ÂçF÷Æ–æRÂæ†VFW"Ö6öçF7G2Æ&öG“æ†VFW"Æfö÷FW"æ6öçF7BÂæ7F–öâÖ&"ÂçV–6¶&'¶F—7Æ“¦æöæR–×÷'FçGÐ¦Ö–ãâ£¦æ÷B‚66Æ7VÆF÷"“¦æ÷B‚6Ö—'&÷"Ö÷&FW"“¦æ÷B‚6×6†VÇfW2—¶F—7Æ“¦æöæR–×÷'FçGÐ¦&öG—·FF–ærÖ&÷GFöÓ£–×÷'FçGÐ¢66Æ7VÆF÷'·FF–ær×F÷£‚–×÷'FçGÐ¢66Æ7VÆF÷"æW–V'&÷rÂ66Æ7VÆF÷"66Æ7VÆF÷"×F—FÆRÂ66Æ7VÆF÷"ç6V7F–öâÖ6÷—¶F—7Æ“¦æöæR–×÷'FçGÐ¢6Ö—'&÷"×6æBÖf–VÆE¶FFÖ÷væW"×6æCÒ'7G&—W2%Ò6Ö—'&÷"×6æBÖFWF–Ç7¶F—7Æ“¦æöæR–×÷'FçGÐ¢6Ö—'&÷"×6æBÖf–VÆC¦æ÷B…¶FFÖ÷væW"×6æCÒ'GFW&â%Ò’æ÷væW"×GFW&âÖöæÇ—¶F—7Æ“¦æöæR–×÷'FçGÐ¢6Ö—'&÷"×6æBÖf–VÆC¦æ÷B…¶FFÖ÷væW"×6æCÒ'7G&—W2%Ò’6÷væW"×7G&—RÖ&÷‡¶F—7Æ“¦æöæR–×÷'FçGÐ¢6÷væW"×7G&—RÖ&÷‚Æ&VÂÂæ÷væW"×GFW&âÖöæÇ’Æ&VÇ¶F—7Æ“¦&Æö6³¶Ö&v–â×F÷£‡Ð¢æ÷væW"Ö†–çG¶föçB×6—¦S£7ƒ¶Æ–æRÖ†V–v‡C£ãCS¶6öÆ÷#¢6#–S–C¶Ö&v–ã£‡‚Ð¢6÷væW"×æVÇ¶Ö&v–ã£g‚·FF–æs£G‚gƒ¶&÷&FW#£‚6öÆ–B3f#V63¶&÷&FW"×&F—W3£Gƒ¶&6¶w&÷VæC¢3&#33¶6öÆ÷#¢6V6SFCgÐ¢6÷væW"×æVÂƒ7¶Ö&v–ã£‡ƒ¶föçC£c7‚7—7FVÒ×V’Ç6ç2×6W&–c¶ÆWGFW"×76–æs¢ã&VÓ·FW‡B×G&ç6f÷&Ó§WW&66S¶6öÆ÷#¢63–ƒsgÐ¢6÷væW"×æVÂæ÷&÷w¶F—7Æ“¦fÆWƒ¶§W7F–g’Ö6öçFVçC§76RÖ&WGvVVã¶v£'ƒ·FF–æs£w‚¶&÷&FW"×F÷£‚6öÆ–B36C3C&¶föçB×6—¦S£W‡Ð¢6÷væW"×æVÂæ÷&÷rçF÷FÇ¶föçB×vV–v‡C£sÐ¢6÷væW"×æVÂæ÷&÷rç7V'¶6öÆ÷#¢6#–S–C¶föçB×6—¦S£G‡Ð¢6÷væW"×æVÂÆ&VÂæ÷FövvÆW¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶§W7F–g’Ö6öçFVçC§76RÖ&WGvVVã¶v£'ƒ¶Ö–âÖ†V–v‡C£CGƒ¶7W'6÷#§ö–çFW'Ð¢6÷væW"×æVÂ–çWE·G—SÖ6†V6¶&÷…×·v–GFƒ£#'ƒ¶†V–v‡C£#'‡Ð¢6÷væW"×æVÂ¶6öÆ÷#¢63–ƒsgÐ¢æ÷væW"Ö'Fç¶F—7Æ“¦&Æö6³·v–GFƒ£S¶Ö–âÖ†V–v‡C£Cgƒ¶Ö&v–â×F÷£'ƒ¶&÷&FW#£¶&÷&FW"×&F—W3£'ƒ¶&6¶w&÷VæC¢63–ƒsc¶6öÆ÷#¢3##c¶föçC£cW‚7—7FVÒ×V’Ç6ç2×6W&–c¶7W'6÷#§ö–çFW'Ð¢æ÷væW"Ö'Fã¦F—6&ÆVG¶÷6—G“¢ãgÐ ¢6Ö—'&÷"×6æBÖFWF–Ç3æÆ&VÅ¶f÷#Ò&Ö—'&÷"×6æBÖ&V%ÒÂ6Ö—'&÷"×6æBÖ&V¶F—7Æ“¦æöæR–×÷'FçGÐ¢æ÷væW"ÖwV–FW¶föçB×6—¦S£Gƒ¶Æ–æRÖ†V–v‡C£ãCS¶6öÆ÷#¢6FFC633¶Ö&v–ã£‡‚'ƒ·FF–æs£‚'ƒ¶&÷&FW#£‚6öÆ–B36C3C&¶&÷&FW"×&F—W3£ƒ¶&6¶w&÷VæC¢3#CS‡Ð¢æ÷væW"ÖwV–FRVÇ¶Ö&v–ã£g‚·FF–ærÖÆVgC£‡‡Ð¢æ÷væW"ÖwV–FRÆ—¶Ö&v–ã£G‚Ð¢æ÷væW"×6–FW7¶Ö&v–â×F÷£‡Ð¢æ÷væW"×6–FW3ç7ç¶F—7Æ“¦&Æö6³¶föçB×6—¦S£7ƒ¶6öÆ÷#¢6#–S–C¶Ö&v–âÖ&÷GFöÓ£g‡Ð¢æ÷væW"×6–FW2Æ&VÇ¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v£ƒ¶Ö–âÖ†V–v‡C£CGƒ¶7W'6÷#§ö–çFW'Ð¢æ÷væW"×6–FW2–çWG·v–GFƒ£#'ƒ¶†V–v‡C£#'‡Ð£Â÷7G–ÆSà£Ç7G–ÆR–CÒ&×6†VÆÂ×&VFW6–vâ#à¢§&ö÷G²ÒÖÖvöÆC¢63–ƒsc²ÒÖÖ–æ³¢3“s²ÒÖÖFVW¢3##c²ÒÖ×W#¢6fc†cC²ÒÖÖÆ–æS¢6SvSCWÐ¢&öG—¶&6¶w&÷VæC§f"‚ÒÖ×W"’–×÷'FçC¶6öÆ÷#§f"‚ÒÖÖ–æ²’–×÷'FçC·FF–ær×F÷£–×÷'FçGÐ¢6×6†VÆÇ·÷6—F–öã§7F–6·“·F÷£·¢Ö–æFWƒ£·FF–æs¦6Æ2ƒ‚²Vçb‡6fRÖ&VÖ–ç6WB×F÷’’G‚ƒ¶&6¶w&÷VæC§&v&ƒ#SÃ#C‚Ã#CBÂã“b“¶&÷&FW"Ö&÷GFöÓ£‚6öÆ–Bf"‚ÒÖÖÆ–æR“¶&6¶G&÷Öf–ÇFW#¦&ÇW"ƒG‚“²×vV&¶—BÖ&6¶G&÷Öf–ÇFW#¦&ÇW"ƒG‚—Ð¢æ×6†VÆÂÖ–ææW'¶Ö‚×v–GFƒ£scƒ¶Ö&v–ã¦WF÷ÒæÖ'&æB×&÷w¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v£ƒ¶Ö&v–âÖ&÷GFöÓ£‡Ð¢æÖ'&æBÖÖ&··v–GFƒ£3‡ƒ¶†V–v‡C£3‡ƒ¶F—7Æ“¦w&–C·Æ6RÖ—FV×3¦6VçFW#¶&÷&FW"×&F—W3£'ƒ¶&6¶w&÷VæC§f"‚ÒÖÖFVW“¶6öÆ÷#§f"‚ÒÖÖvöÆB“¶fÆWƒ¦æöæWÒæÖ'&æBÖÖ&²7fw·v–GFƒ£#7ƒ¶†V–v‡C£#7‡Ð¢æÖ'&æBÖ6÷—¶Ö–â×v–GFƒ£¶fÆWƒ£ÒæÖ'&æB×F—FÆW¶föçC£s7‚óã"7—7FVÒ×V’Ç6ç2×6W&–c¶ÆWGFW"×76–æs¢ãFVÓ¶6öÆ÷#§f"‚ÒÖÖ–æ²—ÒæÖ'&æB×7V'F—FÆW¶Ö&v–â×F÷£7ƒ¶föçC£'‚óã"7—7FVÒ×V’Ç6ç2×6W&–c¶6öÆ÷#¢3vs#cwÐ¢æ×fW'6–öç¶föçC£‚ó7—7FVÒ×V’Ç6ç2×6W&–c¶6öÆ÷#¢3†#ƒ#sc¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÖÆ–æR“¶&÷&FW"×&F—W3£““—ƒ·FF–æs£w‚—‡Ð¢æ×F'7¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3£g"g#¶v£gƒ·FF–æs£Gƒ¶&6¶w&÷VæC¢6VVS–S¶&÷&FW"×&F—W3£7‡Ð¢æ×F'¶V&æ6S¦æöæS¶Ö–âÖ†V–v‡C£C'ƒ¶&÷&FW#£¶&÷&FW"×&F—W3£ƒ¶&6¶w&÷VæC§G&ç7&VçC¶6öÆ÷#¢3c#V#S#¶föçC£cG‚ó7—7FVÒ×V’Ç6ç2×6W&–c¶7W'6÷#§ö–çFW'Ð¢æ×F%¶&–×6VÆV7FVCÒ'G'VR%×¶&6¶w&÷VæC¢6ffc¶6öÆ÷#§f"‚ÒÖÖ–æ²“¶&÷‚×6†F÷s£'‚‡‚3&##GÒæ×F"Ö–6öç¶Ö&v–â×&–v‡C£wƒ¶6öÆ÷#¢3“ƒv#FGÐ¢6×6†VÇfW7¶F—7Æ“¦æöæR–×÷'FçC·FF–æs£‚3‚–×÷'FçGÖ&öG•¶FFÖÖÖöGVÆSÒ'6†VÇfW2%Ò66Æ7VÆF÷'¶F—7Æ“¦æöæR–×÷'FçGÖ&öG•¶FFÖÖÖöGVÆSÒ'6†VÇfW2%Ò6×6†VÇfW7¶F—7Æ“¦&Æö6²–×÷'FçGÐ¢76†VÇfW2Ög&ÖW¶F—7Æ“¦&Æö6³·v–GFƒ£S¶†V–v‡C¦6Æ2ƒGf‚Ò#‡‚“¶Ö–âÖ†V–v‡C£Ssƒ¶&÷&FW#£¶&6¶w&÷VæC§f"‚ÒÖ×W"—Ð¢66Æ7VÆF÷'·FF–ær×F÷£‡‚–×÷'FçC¶&6¶w&÷VæC§G&ç7&VçB–×÷'FçGÒ66Æ7VÆF÷"æ6Æ2Öf÷&×¶&÷&FW"×&F—W3£#‚–×÷'FçC¶&÷&FW"Ö6öÆ÷#§f"‚ÒÖÖÆ–æR’–×÷'FçC¶&÷‚×6†F÷s£'‚C‚3&C#"–×÷'FçGÒ66Æ7VÆF÷"æ6Æ2×&Wf–Ww¶&÷&FW"×&F—W3£‡‚–×÷'FçGÐ¢6÷væW"×æVÇ¶&÷&FW"Ö6öÆ÷#¢3SCC3&B–×÷'FçC¶&÷‚×6†F÷s£‡‚#G‚3##cGÐ¢ÖVF–†Ö‚×v–GFƒ£S#‚—²6×6†VÆÇ·FF–ærÖÆVgC£'ƒ·FF–ær×&–v‡C£'‡ÒæÖ'&æB×&÷w¶Ö&v–âÖ&÷GFöÓ£‡‡ÒæÖ'&æBÖÖ&··v–GFƒ£3Wƒ¶†V–v‡C£3W‡Ò76†VÇfW2Ög&ÖW¶†V–v‡C¦6Æ2ƒGf‚Ò'‚“¶Ö–âÖ†V–v‡C£S3‡×Ð£Â÷7G–ÆSà£ÆÆ–æ²&VÃÒ'7G–ÆW6†VWB"‡&VcÒ&772÷7WÆ–W"Ö6†ö–6Ræ772#ãÆÆ–æ²&VÃÒ'7G–ÆW6†VWB"‡&VcÒ&772÷6æB×&Wf–Wræ772#ãÆÆ–æ²&VÃÒ'7G–ÆW6†VWB"‡&VcÒ&772ö6Æ7VÆF÷"Ö6Æ&—G’æ773÷cÓ##c#Ó"#à£Âö†VCà£Æ&öG“à£ÆF—b–CÒ&×6†VÆÂ#ãÆF—b6Æ73Ò&×6†VÆÂÖ–ææW"#à¢ÆF—b6Æ73Ò&Ö'&æB×&÷r#ãÇ7â6Æ73Ò&Ö'&æBÖÖ&²"&–Ö†–FFVãÒ'G'VR#ãÇ7frf–Wt&÷ƒÒ##B#B"f–ÆÃÒ&æöæR#ãÇ&V7BƒÒ#R"“Ò#"ãR"v–GFƒÒ#B"†V–v‡CÒ#’"'ƒÒ#b"7G&ö¶SÒ&7W'&VçD6öÆ÷""7G&ö¶R×v–GFƒÒ#ãr"óãÇF‚CÒ$Ó‚bãV3"ÓãbbÓãb‚Ó‚rãV3"ãbbãb‚"7G&ö¶SÒ&7W'&VçD6öÆ÷""7G&ö¶R×v–GFƒÒ#ã""÷6—G“Ò"ãr"óãÂ÷7fsãÂ÷7ããÆF—b6Æ73Ò&Ö'&æBÖ6÷’#ãÆF—b6Æ73Ò&Ö'&æB×F—FÆR#í	}	]
+	­		½	â$óÂöF—cãÆF—b6Æ73Ò&Ö'&æB×7V'F—FÆR#í	½}Ý½’­½Í­=½ý-í+r
+--íýí½ÃÂöF—cãÂöF—cãÇ7â6Æ73Ò&×fW'6–öâ#ãRãÂ÷7ããÂöF—cà¢ÆF—b6Æ73Ò&×F'2"&öÆSÒ'F&Æ—7B"&–ÖÆ&VÃÒ-
+}M]²­½Í­=½ý-í#ãÆ'WGFöâ6Æ73Ò&×F""–CÒ'F"ÖÖ—'&÷'2"G—SÒ&'WGFöâ"&öÆSÒ'F""&–×6VÆV7FVCÒ'G'VR"&–Ö6öçG&öÇ3Ò&6Æ7VÆF÷"#ãÇ7â6Æ73Ò&×F"Ö–6öâ#î)xsÂ÷7ãí	}]­½Âö'WGFöããÆ'WGFöâ6Æ73Ò&×F""–CÒ'F"×6†VÇfW2"G—SÒ&'WGFöâ"&öÆSÒ'F""&–×6VÆV7FVCÒ&fÇ6R"&–Ö6öçG&öÇ3Ò&×6†VÇfW2#ãÇ7â6Æ73Ò&×F"Ö–6öâ#î)kÂ÷7ãí
+-]­½ýÝÝ½Rýí½­ƒÂö'WGFöããÂöF—cà£ÂöF—cãÂöF—cà£Æ6Æ73Ò'6¶—ÖÆ–æ²"‡&VcÒ"6Ö–â#í	¢íM]mÍíÍ3Âöà£ÆF—b6Æ73Ò'F÷Æ–æR#à£ÆF—b6Æ73Ò&6öçF–æW"#à£Ç7ãí	}]­½ýâ-Â}Í]Â+r	Í=Ýâ‚
+Ý­"Ý	ý]-]=3Â÷7ãà£Æ‡&VcÒ"7V÷FRÖf÷&Ò#í	ÝM-M=½ÍÝ½’}"íÝ½Ò(i#Âöà£ÂöF—cà£ÂöF—cà£ÆF—b6Æ73Ò&6öçF–æW"†VFW"Ö6öçF7G2"&–ÖÆ&VÃÒ-
+-ý}-Íò	}]­½â&ò#à£Æ6Æ73Ò&†VFW"Ö÷væW"×†öæR"‡&VcÒ'FVÃ¢³s“3C#“ƒS#‚"&–ÖÆ&VÃÒ-	ýí}-íÝ-Â	-½ã¢³r“3B#’ÓƒRÓ#‚#ãÇ7ãí	-½“Â÷7ããÇ7G&öæsâ³rƒ“3B’#’ÓƒRÓ#ƒÂ÷7G&öæsãÂöà£Æ6Æ73Ò&†VFW"ÖÖ‚ÖÆ–æ²"‡&VcÒ&‡GG3¢òöÖ‚ç'Rö–C#c#3ƒ3sUö&÷C÷7F'C×6—FU÷7""F&vWCÒ%ö&Ææ²"&VÃÒ&æö÷VæW"æ÷&VfW'&W"#í	Ýý-Âí-2Ô‚Ç7â&–Ö†–FFVãÒ'G'VR#î(isÂ÷7ããÂöà£ÂöF—cà£Æ†VFW"6Æ73Ò&6öçF–æW"#à£Ææb&–ÖÆ&VÃÒ-	íÝí-ÝòÝ-=mò"6Æ73Ò&æb#à£Æ&–ÖÆ&VÃÒ-	}]­½â&ò(	BÝ=½-Ý=â"6Æ73Ò&Æövò"‡&VcÒ"7F÷#í	}	]
+	­		½	â$óÂöà£ÆF—b6Æ73Ò&æbÖÆ–æ·2"–CÒ'6—FRÖÖVçR#à£Æ‡&VcÒ"7&öGV7G2#í	}]­½Âöà£Æ‡&VcÒ'¦W&¶Æ×2×öG7fWF¶÷’Ö×W&–æòæ‡FÖÂ#í
+ýíM-]-­í“Âöà£Æ‡&VcÒ"7&ö¦V7G2#í	ýí]­-³Âöà£Æ‡&VcÒ"6&÷WB#í	âÝÂöà£Æ‡&VcÒ"6f—Fò×&Wf–Ww2#í	í-}½-³Âöà£Æ‡&VcÒ"7&ö6W72#í	ýím]Âöà£Æ‡&VcÒ"6f#í	-íýí³Âöà£Æ‡&VcÒ"66öçF7G2#í	­íÝ-­-³Âöà£ÂöF—cà £Æ'WGFöâ&–Ö6öçG&öÇ3Ò'6—FRÖÖVçR"&–ÖW‡æFVCÒ&fÇ6R"&–ÖÆ&VÃÒ-	í-­½-ÂÍ]Ýâ"6Æ73Ò&ÖVçRÖ'WGFöâ"G—SÒ&'WGFöâ#à£Ç7fr&–Ö†–FFVãÒ'G'VR"f–ÆÃÒ&æöæR"†V–v‡CÒ##"f–Wv&÷ƒÒ##R#"v–GFƒÒ##R#ãÇF‚CÒ$Óƒ#4Óƒ#4Ó–ƒ#2"7G&ö¶SÒ&7W'&VçD6öÆ÷""7G&ö¶R×v–GFƒÒ#ãR#ãÂ÷FƒãÂ÷7fsà£Âö'WGFöãà£Âöæcà£Âö†VFW#à£ÆÖ–â–CÒ&Ö–â#à£ÂÒÒÓÓÓÓÓÓÓÓÓÓÓÒ„U$òÓÓÓÓÓÓÓÓÓÓÓÒÒÓà£Ç6V7F–öâ&–ÖÆ&VÆÆVF'“Ò&†W&ò×F—FÆR"6Æ73Ò&†W&ò"–CÒ'F÷#ãÆF—b6Æ73Ò&†W&òÖ6÷’#ãÆƒ–CÒ&†W&ò×F—FÆR#ãÇ7â6Æ73Ò&†W&òÖ¶–6¶W"#í	}]­½ýíM-]-­í’Ý}­r"
+Ý­"Ý	ý]-]==SÂ÷7ãí	í½ÍR-]-ãÆ'"óí	í½ÍRÆVÓí-]=ãÂöVÓãÆ'"óíýí-Ý--ãÂöƒãÇ6Æ73Ò&ÆVB#í	}]­½ýâ-Â}Í]Ââ	í"ý]-í=âÝ­}Mâ=-Ýí-­‚"-]ÂMíÍRãÂ÷ãÆF—cãÆ6Æ73Ò&7F"‡&VcÒ"66Æ7VÆF÷"#í
+}--Â-í}]­½âÇ7fr6Æ73Ò&'&÷r"f–Wv&÷ƒÒ##B‚#ãÇF‚CÒ$Ó–ƒ#ÓR&ÃrrÓrr#ãÂ÷FƒãÂ÷7fsãÂöãÆ6Æ73Ò'6V6öæF'’ÖÆ–æ²"‡&VcÒ"7&ö¦V7G2#í	ýíÍí-]-Âí-³ÂöãÂöF—cãÇ6Æ73Ò&†W&òÖæ÷FR#ãÆ’6Æ73Ò&F÷B#ãÂö“í	ÝM-M=½ÍÝòMíÍâ	-‚}Í]â	-‚-]"ãÂ÷ãÂöF—cãÆF—b&–ÖÆ&VÃÒ-	M]ÍíÝ-mòýýÍí==í½ÍÝí=â}]­½ýíM-]-­í’"Ý-]Í]R"6Æ73Ò'&ööÒÆ—B"–CÒ&†W&õ&ööÒ"&öÆSÒ&–Ör#ãÆF—b6Æ73Ò'66VæRÖWfVæ–ær#ãÂöF—cãÆF—b6Æ73Ò&Æ–v‡B×7–ÆÂ#ãÂöF—cãÆF—b6Æ73Ò'66VæRÖfÆ&R#ãÂöF—cãÆF—b6Æ73Ò&†W&òÖÖ—'&÷"#ãÇ7â6Æ73Ò&Ö—'&÷"×6†VVâ#ãÂ÷7ããÂöF—cãÆF—b6Æ73Ò'&ööÒÖ6F–öâ#ãÇ7ãí	ýýÍí==í½ÍÝ¢+rÍý=­òýíM-]-­Â÷7ããÆ'WGFöâ&–ÖÆ&VÃÒ-	-­½í}-Â½‚-½­½í}-ÂýíM-]-­2"Ý-]Í]R"&–×&W76VCÒ'G'VR"6Æ73Ò&Æ–v‡B×FövvÆR"–CÒ&†W&ôÆ–v‡B#ãÇ7ãí
+-]#Â÷7ããÆ’6Æ73Ò'7v—F6‚#ãÂö“ãÂö'WGFöããÂöF—cãÂöF—cãÂ÷6V7F–öãà£Ç6V7F–öâ6Æ73Ò'7FG2"&–ÖÆ&VÃÒ-	­íí-­ââÝ#ãÆF—b6Æ73Ò&w&–B#à£ÆF—b6Æ73Ò'7FB#ãÆ"ãC(	33#ÃÂö#ãÇ7ãí½íí’}Í]}]­½ýíB-2-]Ý3Â÷7ããÂöF—cà£ÆF—b6Æ73Ò'7FB#ãÆ#ä4ô#Âö#ãÇ7ãíýíM-]-­]r-í}]¢Âí-ÝíR-]}]ÝSÂ÷7ããÂöF—cà£ÆF—b6Æ73Ò'7FB#ãÆ#í	íÝ½ÓÂö#ãÇ7ãí}"m]Ý²]r}-íÝ­í#Â÷7ããÂöF—cà£ÆF—b6Æ73Ò'7FB#ãÆ#í
+	ý²	Í=ÝãÂö#ãÇ7ãíMí--­‚ÍíÝ-býíB­½ísÂ÷7ããÂöF—cà£ÂöF—cãÂ÷6V7F–öãà£Ç6V7F–öâ6Æ73Ò&&"–CÒ&&Vf÷&RÖgFW"#ãÆF—b6Æ73Ò&&×w&#ãÆƒ#í	íMÒ-]"Í]Ýý]"-â­íÍÝ-3Âöƒ#ãÇ6Æ73Ò&&×7V"#í	ýí-ýÝ-Rýí½}=Ýí£¢½]-­íÍÝ-]rýíM-]-­‚Âý-}]­½íÂ	}]­½â&òãÂ÷à£ÆF—b6Æ73Ò&&Ö&÷‚"–CÒ&&&÷‚#ãÆ–Ör6Æ73Ò&&Ööfb"7&3Ò&76WG2÷&ö¦V7G2ö†ÆÇv’ÖgVÆÂÖ†V–v‡BÖÆVBÓ##cbçvV'"ÇCÒ-	ý]ímò}]­½íÂÂýíM-]-­-½­½í}]Ý"ÆöF–æsÒ&Æ§’#ãÆF—b6Æ73Ò&&×F÷#ãÆ–Ör7&3Ò&76WG2÷&ö¦V7G2ö†ÆÇv’ÖgVÆÂÖ†V–v‡BÖÆVBÓ##cbçvV'"ÇCÒ-	ý]ímò}]­½íÂÂ-ý½òýíM-]-­-­½í}]Ý"ÆöF–æsÒ&Æ§’#ãÂöF—cãÇ7â6Æ73Ò&&×FrÂ#í
+-]"-½­³Â÷7ããÇ7â6Æ73Ò&&×Fr"#í
+-]"-­³Â÷7ããÆF—b6Æ73Ò&&Ö†æFÆR#ãÆ“î(iCÂö“ãÂöF—cãÆ–çWB–CÒ&&&ævR"G—SÒ'&ævR"Ö–ãÒ#"ÖƒÒ#"fÇVSÒ#S"&–ÖÆ&VÃÒ-
+-Ý-Â­íÍÝ-2â-]-íÂ‚]r#ãÂöF—cãÂöF—cãÂ÷6V7F–öãà£Ç6V7F–öâ&–ÖÆ&VÆÆVF'“Ò'&ö¦V7G2×F—FÆR"6Æ73Ò'6V7F–öâ&ö¦V7G2×6†÷v66R"–CÒ'&ö¦V7G2#à£ÆF—b6Æ73Ò&6öçF–æW"#à£ÆF—b6Æ73Ò'6V7F–öâÖ†VB&ö¦V7G2Ö†VB#à£ÆF—cà£Ç6Æ73Ò&W–V'&÷r#í	ýÍ]²í#Â÷à£Æƒ"6Æ73Ò&F—7Æ’"–CÒ'&ö¦V7G2×F—FÆR#í	-Rýí-Ý--âãÆ'"óí	Ý‚}]­½ãÂöƒ#à£ÂöF—cà£Ç6Æ73Ò'6V7F–öâÖ6÷’#í	í½ÍR}]­½"ýí½Ý½’í"Â]]ÝòM½òý]ím]’‚­íÍý­-Ý½RÍíM]½‚M½ò-ÝÝí’â	-½]-R½}­’-Â-Ý"â	ÝmÍ-RÝMí-í=MâÂ}-í²Íí-]-ÂM]-½‚ãÂ÷à£ÂöF—cà£ÆF—b&–ÖÆ&VÃÒ-	ýí­}-Âíý]M]½ÝÝ½’-B}]­²"6Æ73Ò&f–ÇFW'2&ö¦V7BÖf–ÇFW'2#à£Æ'WGFöâ6Æ73Ò&f–ÇFW"7F—fR"FFÖf–ÇFW#Ò&ÆÂ"G—SÒ&'WGFöâ#í	-Rí-³Âö'WGFöãà£Æ'WGFöâ6Æ73Ò&f–ÇFW""FFÖf–ÇFW#Ò&Æ–v‡B"G—SÒ&'WGFöâ#í
+ýíM-]-­í“Âö'WGFöãà£Æ'WGFöâ6Æ73Ò&f–ÇFW""FFÖf–ÇFW#Ò&æòÖÆ–v‡B"G—SÒ&'WGFöâ#í	]rýíM-]-­ƒÂö'WGFöãà£Æ'WGFöâ6Æ73Ò&f–ÇFW""FFÖf–ÇFW#Ò&gVÆÂÖ†V–v‡B"G—SÒ&'WGFöâ#í	"ýí½Ý½’í#Âö'WGFöãà£Æ'WGFöâ6Æ73Ò&f–ÇFW""FFÖf–ÇFW#Ò&&F‡&ööÒ"G—SÒ&'WGFöâ#í	M½ò-ÝÝí“Âö'WGFöãà£Æ'WGFöâ6Æ73Ò&f–ÇFW""FFÖf–ÇFW#Ò&6ö×7B"G—SÒ&'WGFöâ#í	­íÍý­-Ý½SÂö'WGFöãà£Æ'WGFöâ6Æ73Ò&f–ÇFW""FFÖf–ÇFW#Ò&vöÆBÖg&ÖR"G—SÒ&'WGFöâ#í	"}í½í-í’ÍSÂö'WGFöãà£ÂöF—cà£ÆF—b6Æ73Ò'&ö¦V7G2Öw&–B"–CÒ'v÷&²ÖvÆÆW'’#ãÆ'WGFöâ6Æ73Ò'&ö¦V7B&ö¦V7BÒ×FÆÂ×†÷Fò"FFÖ6F–öãÒ-
+M==ÝíR}]­½âÝí½­â-ý½í’ýíM-]-­í’ýâ­íÝ-=2"ý]ím]’"FFÖ6FVv÷'“Ò&Æ–v‡B†ÆÇv’"G—SÒ&'WGFöâ#à£Æ–ÖrÇCÒ-
+M==ÝíR}]­½â-ý½í’ÄTBÝýíM-]-­í’ýâ­íÝ-=2ÝB-=Íí’"ý]ím]’"†V–v‡CÒ#S""ÆöF–æsÒ&Æ§’"7&3Ò&76WG2÷&ö¦V7G2ö†ÆÇv’Ö6Æ÷VBÖÆVBÓ##c"çvV'"v–GFƒÒ#3ƒ""óà£Ç7â6Æ73Ò'&ö¦V7BÖ–æfò#ãÇ7G&öæsí
+M==ÝíR}]­½â"ý]ím]“Â÷7G&öæsãÇ7ãí
+ýíM-]-­í’+r-íòMíÍÂ÷7ããÂ÷7ãà£Âö'WGFöããÆ'WGFöâ6Æ73Ò'&ö¦V7B&ö¦V7BÒ×FÆÂ×†÷Fò"FFÖ6F–öãÒ-	ýýÍí==í½ÍÝíR}]­½â-ý½í’ýíM-]-­í’ýâ­íÝ-=2ÝB­í-Ýí’"-ÝÝí’"FFÖ6FVv÷'“Ò&Æ–v‡B&F‡&ööÒ"G—SÒ&'WGFöâ#à£Æ–ÖrÇCÒ-	ýýÍí==í½ÍÝíR}]­½â-ý½í’ýíM-]-­í’ýâ­íÝ-=2ÝB­í-Ýí’"-ÝÝí’ýí½í-]Ým]=-]½]Â"†V–v‡CÒ#S""ÆöF–æsÒ&Æ§’"7&3Ò&76WG2÷&ö¦V7G2ö&F‡&ööÒ×&V7BÖÆVB×F÷vVÂ×&–ÂÓ##c"çvV'"v–GFƒÒ#3ƒ""óà£Ç7â6Æ73Ò'&ö¦V7BÖ–æfò#ãÇ7G&öæsí	}]­½âM½ò-ÝÝí’ýíM-]-­í“Â÷7G&öæsãÇ7ãí
+ýíM-]-­í’+rM½ò-ÝÝí“Â÷7ããÂ÷7ãà£Âö'WGFöããÆ'WGFöâ6Æ73Ò'&ö¦V7B&ö¦V7BÒ×FÆÂ×†÷Fò"FFÖ6F–öãÒ-	­==½íR}]­½â-ý½í’ýíM-]-­í’ýâ­íÝ-=2ÝB­í-Ýí’"FFÖ6FVv÷'“Ò&Æ–v‡B&F‡&ööÒ"G—SÒ&'WGFöâ#à£Æ–ÖrÇCÒ-	­==½íR}]­½â-ý½í’ýíM-]-­í’ýâ­íÝ-=2ÝB­í-Ýí’"Ý]í½Íí’-ÝÝí’"†V–v‡CÒ#S""ÆöF–æsÒ&Æ§’"7&3Ò&76WG2÷&ö¦V7G2ö&F‡&ööÒ×&÷VæBÖÆVBÓ##c"çvV'"v–GFƒÒ#3ƒ""óà£Ç7â6Æ73Ò'&ö¦V7BÖ–æfò#ãÇ7G&öæsí	­==½íR}]­½âM½ò-ÝÝí“Â÷7G&öæsãÇ7ãí
+ýíM-]-­í’+r­==½íSÂ÷7ããÂ÷7ãà£Âö'WGFöããÆ'WGFöâ6Æ73Ò'&ö¦V7B&ö¦V7BÒ×FÆÂ×†÷Fò"FFÖ6F–öãÒ-	}]­½ââ­==½ÝÝ½Í‚==½Í‚‚-ý½í’ýíM-]-­í’Ý}]½Ýí’-]ÝR"FFÖ6FVv÷'“Ò&Æ–v‡B†ÆÇv’"G—SÒ&'WGFöâ#à£Æ–ÖrÇCÒ-	}]­½ââ­==½ÝÝ½Í‚==½Í‚‚-ý½í’ýíM-]-­í’Ý}]½Ýí’]]}Ýí’-]ÝR"ý]ím]’"†V–v‡CÒ##B"ÆöF–æsÒ&Æ§’"7&3Ò&76WG2÷&ö¦V7G2ö†ÆÇv’×&÷VæFVB×&V7BÖw&VVâÖÆVBÓ##c"çvV'"v–GFƒÒ#scR"óà£Ç7â6Æ73Ò'&ö¦V7BÖ–æfò#ãÇ7G&öæsí	}]­½ââ­==½ÝÝ½Í‚==½ÍƒÂ÷7G&öæsãÇ7ãí
+ýíM-]-­í’+rý]ímóÂ÷7ããÂ÷7ãà£Âö'WGFöããÆ'WGFöâ6Æ73Ò'&ö¦V7B&ö¦V7BÒ×FÆÂ×†÷Fò"FFÖ6F–öãÒ-	}]­½â"ýí½Ý½’í"-ý½í’ýíM-]-­í’ýâý]Í]-2‚]ÝíÝí’­Ýíý­í’"ý]ím]’"FFÖ6FVv÷'“Ò&Æ–v‡BgVÆÂÖ†V–v‡B†ÆÇv’"G—SÒ&'WGFöâ#à£Æ–ÖrÇCÒ-	}]­½â"ýí½Ý½’í"]rÍ²-ý½í’ÄTBÝýíM-]-­í’ýâý]Í]-2‚]ÝíÝí’­Ýíý­í’"-]-½í’ý]ím]’"†V–v‡CÒ#CC‚"ÆöF–æsÒ&Æ§’"7&3Ò&76WG2÷&ö¦V7G2ö†ÆÇv’ÖgVÆÂÖ†V–v‡BÖÆVBÓ##cbçvV'"v–GFƒÒ#ƒb"óà£Ç7â6Æ73Ò'&ö¦V7BÖ–æfò#ãÇ7G&öæsí	}]­½â"ý]ím]’ýíM-]-­í“Â÷7G&öæsãÇ7ãí
+ýíM-]-­í’+r"ýí½Ý½’í#Â÷7ããÇ7â6Æ73Ò'&ö¦V7B×7V2#ãÆ#ãƒ9s#ÃÂö#â+r“3‚(+ÓÂ÷7ããÂ÷7ãà£Âö'WGFöããÆ'WGFöâ6Æ73Ò'&ö¦V7B&ö¦V7BÒ×FÆÂ×†÷Fò"FFÖ6F–öãÒ-	}]­½â-ý½í’­íÝ-=Ýí’ýíM-]-­í’ÝB­í-Ýí’"-ÝÝí’]½ÂÍÍííÂ"FFÖ6FVv÷'“Ò&Æ–v‡B&F‡&ööÒ"G—SÒ&'WGFöâ#à£Æ–ÖrÇCÒ-	ýýÍí==í½ÍÝíR}]­½â-ý½í’ýíM-]-­í’ýâ­íÝ-=2ÝB­í-Ýí’"-ÝÝí’]í’ÍÍíÝí’ý½-­í’"†V–v‡CÒ#CC‚"ÆöF–æsÒ&Æ§’"7&3Ò&76WG2÷&ö¦V7G2ö&F‡&ööÒÖ&6¶Æ—BÖÖ&&ÆRÓ##cbçvV'"v–GFƒÒ#ƒb"óà£Ç7â6Æ73Ò'&ö¦V7BÖ–æfò#ãÇ7G&öæsí	}]­½âM½ò-ÝÝí’ýíM-]-­í“Â÷7G&öæsãÇ7ãí
+ýíM-]-­í’+rM½ò-ÝÝí“Â÷7ããÇ7â6Æ73Ò'&ö¦V7B×7V2#ãÆ#ãc9s“ÃÂö#â+rR#B(+ÓÂ÷7ããÂ÷7ãà£Âö'WGFöããÆ'WGFöâ6Æ73Ò'&ö¦V7B&ö¦V7BÒ×FÆÂ×†÷Fò"FFÖ6F–öãÒ-	-½í­íR}]­½â]rÍ²-ý½í’ýíM-]-­í’‚]ÝíÝí’­Ýíý­í’"ý½ÍÝR"FFÖ6FVv÷'“Ò&Æ–v‡BgVÆÂÖ†V–v‡B&VG&ööÒ"G—SÒ&'WGFöâ#à£Æ–ÖrÇCÒ-	-½í­íR}]­½â"ý½ÍÝRýíM-]-­í’ýâý]Í]-2‚Ý]í½Íí’]ÝíÝí’­Ýíý­í’ý-}=-ÂÝmR]]MÝ²"†V–}{÷Mm¢G§²ÚîÆ­yÒ	-½]-RMíÍ2‚=­m-R}Í]²â	M½òM==Ýí=â}]­½ýâ-í]Í2Ý­}2í-ý-Í-R=Ýí¢‚}Í]²(	B-í}ÍímÝí-Â}=í-í-½]Ýò‚m]Ý2í=½=]Âí-M]½ÍÝâãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í	]-Â½‚}]­½"}Ýí’Â]½í’½‚}í½í-í’ÍSóÂ÷7VÖÖ'“ãÇí	MÂ½íÍÝ]-òÍMí-=ýÝM½òýýÍí==í½ÍÝ½R}]­²â	"­½Í­=½ý-íRÍímÝâ-½-Âm-]"‚-Ý-Â-íÍí-Ââ	Mí-=ýÝ½Rí}]-ÝòÍ²M==Í‚íýmýÍ‚}-ý"í"-½ÝÝí’­íÝM==m‚ãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í	ÍímÝâ½‚}­}-Â}]­½â"	Í=ÝâÂ	==R½‚	Ýí-íÂ	M]-ý-­ÝãóÂ÷7VÖÖ'“ãÇí	Mâ	}=í--½-]Â}]­½ýâ-Â}Í]ÂÂÄTBÝýíM-]-­í’‚]râ	íÝí-Ýò}íÝ-½]}M(	B	Í=ÝâÂ	==²Â	Ýí-íR	M]-ý-­Ýâ‚]-]
+Ý­"Ý	ý]-]==â	í-ý-Í-R}Í]²‚M](	Bí=½=]Â}Í]Â-íÍí-ÂMí--­‚‚ÍíÝ-mMâíMíÍ½]Ýò}­}ãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í
+­í½Í­â}=í--½-]-ò}]­½ãóÂ÷7VÖÖ'“ãÇí	í""MÝ]’MâÝ]M]½‚"}-Íí-‚í"½ímÝí-‚â	}]­½]rýíM-]-­‚(	B½-]RÂÄTBÝýíM-]-­í’‚Ý]-ÝM-Ýí’MíÍí’(	BMâÝ]M]½‚â
+-í}Ý½’í¢M­=]Â"Í]-RMâÝ}½ýí}-íM--ãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í	­¢}-½-]-òMí--­óÂ÷7VÖÖ'“ãÇí
+=­m-RM]Mí--­‚"­½Í­=½ý-íR‚-½]-RÝM]ÝÝ½’MíÂ(	B-íÍí-Â}-]-ò--íÍ-}]­‚Ý-]Â}­rãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í	-½ýí½Ýý]-R½‚ÍíÝ-cóÂ÷7VÖÖ'“ãÇí	MÂ=-Ý-½-]ÂýíB­½ís¢Ý­]ýmR½‚ý­½]-Ý]Âý­½]-ÂÍímÝâ-í½Í­â}]­½â]rýíM-]-­‚’â	M½ò}]­²ýíM-]-­í’(	B­]ýb-]Ý-½ýmíÝÝ½Â}}ííÂýíB½í¢ý-Ýò‚ÄTBÝ½]Ý-2ãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í	­¢=ý-½ý-ÂýíM-]-­í“óÂ÷7VÖÖ'“ãÇí	Ý-½í¢-}ÍR=­í’Â]ÝíÝ}]­½RÂý=½Í"	M
+2½‚v’Ôf’=ÍÝ½’MíÂ’â	MÍÍ]--í]Ò-â-R-ý²=ý-½]Ýò(	Bý­í-Â]==½=]-òý½-ÝâãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í	­¢ýíM­½í}-ÂýíM-]-­3óÂ÷7VÖÖ'“ãÇí	M-ýíí¢ÝýýÍ=â¢-½-íM2##	"r-]Ý²½‚}]]rí}]-­2(	B"­íÍý½]­-R­]½ÂMâRÍ]-í"]-í-½­í’â	½í¢ý-Ýò%b=mR--í]Ò"­­}]­½ãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í
+}]Âí-½}í-ò-M²íí-­‚­íÍ­ƒóÂ÷7VÖÖ'“ãÇí
+½Mí-­M"Í-í-½’­’Âýí½í-­(	B½]-ý’â	M½òýýÍí==í½ÍÝ­í"ýÍ]Ýý]-òýýÍòíí-­ÂM½ò}í=Ý=-í=â­íÝ-=(	B­-í½Ý]ÝòãÂ÷ãÂöFWF–Ç3à£ÆFWF–Ç26Æ73Ò&fÖ—FVÒ#ãÇ7VÖÖ'“í	ÍímÝâ½‚}­}-Â}]­½âýâ-íÂ}Í]ÃóÂ÷7VÖÖ'“ãÇí	MÂÝ-âÝ‚íÝí-Ýí’MíÍ"í-²â
+=}-Â}Í]²Âýí½ím]ÝRí}]-í¢Â-½­½í}-]½]’‚ýííÍíÝ-mâ	½í½R}Í]²í"3ÂMâ2Ã"ÂãÂ÷ãÂöFWF–Ç3à£ÂöF—cà£Æ6–FR6Æ73Ò&fÖ6–FR#à£Æƒ3í	í-½Â-íýí³óÂöƒ3à£Çí
+­m-Râ}M}R(	BýíM­m]ÂýíM]íMý]R]]ÝR]Mâ}-ãÂ÷à£Æ6Æ73Ò&'WGFöâ"‡&VcÒ"66öçF7G2#í	}M-Â-íýíÂöà£Âö6–FSà£ÂöF—cà£ÂöF—cà£Â÷6V7F–öãà£Ç6V7F–öâ–CÒ&×6†VÇfW2"&öÆSÒ'F'æVÂ"&–ÖÆ&VÆÆVF'“Ò'F"×6†VÇfW2#ãÆ–g&ÖR–CÒ'6†VÇfW2Ög&ÖR"F—FÆSÒ-	­½Í­=½ý-í-]­½ýÝÝ½Rýí½í¢"7&3Ò&vÆ72×6†VÇfW2æ‡FÖÂ#ãÂö–g&ÖSãÂ÷6V7F–öãà£ÂöÖ–ãà£ÂÒÒÓÓÓÓÓÓÓÓÓÓÓÒ4ôåD5BòdôõDU"ÓÓÓÓÓÓÓÓÓÓÓÒÒÓà£Æfö÷FW"6Æ73Ò&6öçF7B"–CÒ&6öçF7G2#à£ÆF—b6Æ73Ò&6öçF–æW"#à£ÆF—b6Æ73Ò&6öçF7BÖ6&B#à£ÆF—cà£Ç6Æ73Ò&W–V'&÷r#í	-‚ýí]­"Ý}Ý]-ò}M]ÃÂ÷à£Æƒ"6Æ73Ò&F—7Æ’#í
+]í--R}]­½âÂ­í-íí=âí½ÍRÝ‚2­í=âÝ]#óÂöƒ#à£Ç6Æ73Ò&ÆVB#í	í-ý-Í-R}Í]²‚ýím]½Ýò(	B}-]Â-íÍí-Â}=í-í-½]ÝòãÂ÷à£Æ6Æ73Ò&'WGFöâ"‡&VcÒ"7V÷FRÖf÷&Ò#í	ýí½=}-Â} ¢Ç7frf–ÆÃÒ&æöæR"f–Wv&÷ƒÒ####ãÇF‚CÒ$Ó2ƒ4ÓFÃbbÓbb"7G&ö¶SÒ&7W'&VçD6öÆ÷""7G&ö¶R×v–GFƒÒ#ãR#ãÂ÷FƒãÂ÷7fsà£Âöà£ÂöF—cà£ÆF—cà£Æf÷&Ò6Æ73Ò&6öçF7BÖf÷&Ò–ÒÖ†–FRÖ6öçFVçB"–CÒ&6öçF7BÖf÷&Ò#à£Ç6Æ73Ò&6Æ–VçB×FööÇ2Öæ÷FR#í	­¢ýí½Í}=í-òMÝÝ½R}ý-­ƒ¢Æ‡&VcÒ'&—f7’æ‡FÖÂ"&VÃÒ&æö÷VæW""F&vWCÒ%ö&Ææ²#íýí½-­íí-­‚MÝÝ½SÂöââ
+í=½RÝÝ½-­2ÝR-]=]-òM½òí]ÝòãÂ÷à£Æƒ3í	í=M-ÂM]ãÂöƒ3à£ÆF—b6Æ73Ò&f–VÆB#ãÆÆ&VÂf÷#Ò'V–6²ÖæÖR#í	ÍóÂöÆ&VÃãÆ–çWB–CÒ'V–6²ÖæÖR"Æ6V†öÆFW#Ò-	­¢¢-Âí-Íò"&WV—&VCÒ""G—SÒ'FW‡B"óãÂöF—cà£ÆF—b6Æ73Ò&f–VÆB#ãÆÆ&VÂf÷#Ò'V–6²×†öæR#í
+-]½]MíÒ½‚Í]]ÝMm]ÂöÆ&VÃãÆ–çWBWFö6ö×ÆWFSÒ'FVÂ"–CÒ'V–6²×†öæR"–çWFÖöFSÒ'FW‡B"Æ6V†öÆFW#Ò-
+-]½]MíÒÂÝ¢½‚½½­ÝÍ]]ÝMm]"&WV—&VCÒ""G—SÒ'FW‡B"óãÂöF—cà£ÆF—b6Æ73Ò&f–VÆB#ãÆÆ&VÂf÷#Ò'V–6²Ö6—G’#í	=ííCÂöÆ&VÃãÆ–çWB–CÒ'V–6²Ö6—G’"Æ6V†öÆFW#Ò-	Í=ÝâÂ
+Ý­"Ý	ý]-]=2½‚M==í’=ííB"&WV—&VCÒ""G—SÒ'FW‡B"óãÂöF—cà£ÆF—b6Æ73Ò&f–VÆB#ãÆÆ&VÂf÷#Ò'V–6²ÖÖW76vR#í	ýím]½ÝóÂöÆ&VÃãÆ–çWB–CÒ'V–6²ÖÖW76vR"Æ6V†öÆFW#Ò-	ÝýÍ]Â}]­½â“9rƒÍÂýíM-]-­í’"G—SÒ'FW‡B"óãÂöF—cà£Æ'WGFöâ6Æ73Ò&'WGFöâ"G—SÒ'7V&Ö—B#í	í-ý--Â}ý-­3Âö'WGFöãà£Âöf÷&Óà£ÂöF—cà£ÂöF—cà£ÆF—b6Æ73Ò&6öçF7BÖÖWF#à£ÆF—cãÇ7ãí	ýí}-íÝ-RÝÃÂ÷7ããÆ‡&VcÒ'FVÃ¢³s“3C#“ƒS#‚#í	-½’+r³rƒ“3B’#’ÓƒRÓ#ƒÂöãÆ‡&VcÒ'FVÃ¢³s“#cƒcssƒ’#í	-½’+r³rƒ“#b’ƒcrÓs‚Ó“ÂöãÂöF—cà£ÆF—cãÇ7ãí	íMíÍ-Â}­ríÝ½ÓÂ÷7ããÆ‡&VcÒ&‡GG3¢òöÖ‚ç'Rö–C#c#3ƒ3sUö&÷B"&VÃÒ&æö÷VæW""F&vWCÒ%ö&Ææ²#í	í"Ô‚+r}ý-­ÂöãÂöF—cà£ÆF—cãÇ7ãí	ÝRí­ý-½]ÝRÝ	--ãÂ÷7ããÆ‡&VcÒ&‡GG3¢ò÷wwræf—Fòç'Rö×W&–æòöÖV&VÅö•ö–çFW&W"÷¦W&¶Æõ÷5÷öG7fWF¶÷•öæ÷¦¶¥óscƒs#Csc"&VÃÒ&æö÷VæW""F&vWCÒ%ö&Ææ²#í	}]­½âÄTB+r]ÝíÂý=½Í"Â-}ÍSÂöãÂöF—cà£ÆF—cãÇ7ãí	=]í=Mò-½]}MÂ÷7ããÆ‡&VcÒ"6f#í	Í=Ýâ+r	==²+r	Ýí-íR	M]-ý-­Ýâ+r
+Ý­"Ý	ý]-]=3ÂöãÂöF—cà£ÂöF—cà£ÂöF—cà£ÆF—b6Æ73Ò&fö÷FW"#à£ÆF—b6Æ73Ò&6öçF–æW"#à£Ç7ãì*’Ç7â–CÒ'–V"#ãÂ÷7ãâ	}]­½â&òâ	}]­½ýíM-]-­í’Ý}­r"
+Ý­"Ý	ý]-]==RãÂ÷7ãà£Ç7ããÆ‡&VcÒ'&—f7’æ‡FÖÂ#í	ýí½-­íí-­‚MÝÝ½SÂöâ+rÆ‡&VcÒ&‡GG3¢òöÖ‚ç'Rö–C#c#3ƒ3sUö&÷B"&VÃÒ&æö÷VæW""F&vWCÒ%ö&Ææ²#í	í"Ô‚+r}ý-­íÝ½ÓÂöãÂ÷7ãà£ÂöF—cà£ÂöF—cà£Âöfö÷FW#à£ÆF—b&–ÖÆ&VÃÒ-	ýíÍí-ýí]­-"&–ÖÖöFÃÒ'G'VR"6Æ73Ò&Æ–v‡F&÷‚"–CÒ&Æ–v‡F&÷‚"&öÆSÒ&F–Æör#à£Æ'WGFöâ&–ÖÆ&VÃÒ-	}­½-ÂýíÍí-"6Æ73Ò&Æ–v‡F&÷‚Ö6Æ÷6R"G—SÒ&'WGFöâ#ì9sÂö'WGFöãà£Æ–ÖrÇCÒ""óà£Ç7â6Æ73Ò&Æ–v‡F&÷‚Ö6F–öâ#ãÂ÷7ãà£ÂöF—cà£ÆF—b6Æ73Ò&7F–öâÖ&"#à£Æ6Æ73Ò&'WGFöâ'WGFöâÒÖ&"Ö6ÆÂ"‡&VcÒ'FVÃ¢³s“3C#“ƒS#‚#í	ýí}-íÝ-ÃÂöà£Æ6Æ73Ò&'WGFöâ'WGFöâÒÖ&"Ö6Æ2"‡&VcÒ"7V÷FRÖf÷&Ò#í
+}--Â-íÍí-À¢Ç7frf–ÆÃÒ&æöæR"f–Wv&÷ƒÒ####ãÇF‚CÒ$Ó2ƒ4ÓFÃbbÓbb"7G&ö¶SÒ&7W'&VçD6öÆ÷""7G&ö¶R×v–GFƒÒ#ãR#ãÂ÷FƒãÂ÷7fsà£Âöà£ÂöF—cà£Ç67&—BFVfW#Ò""7&3Ò&§2÷7WÆ–W"×&–6–æræ§3÷cÓ##c’×7WÆ–W"×c"#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2÷6—¦R×Væ—G2æ§3÷cÖFVÆ—fW'’ÓBã3#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2öÖ—'&÷"Ö÷F–öç2æ§3÷cÓ##c#×&—G’#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2ö÷&FW"×&–6–æræ§3÷c×&–6–ærÓ##crÓ#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2öFVÆ—fW'’×&÷WFRæ§3÷c×7Fc##c#2#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2ö6''’æ§3÷cÖ–ç7FÆÆVBÖFVÆ—fW'’Ó##c2#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2÷7WÆ–W"Ö6†ö–6Ræ§3÷cÓ##c’Ó"#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2öWfò×&öf–ÆRæ§3÷cÓ##c#bÓ#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2÷7Fg&÷öÂ×&–6–æræ§3÷cÖg&ÖR×&–6RÓ##c#B×c#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2÷7FbÖÆVBÖ6†ö–6Ræ§3÷cÓ##c#bÖÖ–ã3×c#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2÷6†VÆbÖ÷F–öâæ§3÷cÓ##c#B×6†VÆb×c#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2öÖ–âæ§3÷cÓ##c#bÖÖ–ã3×c#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2÷7GVF–òæ§3÷cÖÖFW&–Â×&Wf–WrÓ##c"#ãÂ÷67&—Cà£Ç67&—BFVfW#Ò""7&3Ò&§2÷V÷FRÖFWF–Ç2æ§3÷cÖ6Æ–VçBÖ6÷’Ó##c#B×c#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2ö÷&FW"æ§3÷cÖ6Æ–VçBÖ6÷’Ó##c#B×c#ãÂ÷67&—Cà£Ç67&—BFVfW#Ò""7&3Ò&§2ö6öÖf÷'Bæ§3÷cÖ–ç7FÆÆVBÖFVÆ—fW'’Ó##c2ÖÖ÷F–öã"#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2ö6÷’Ö6Æ7VÆF–öâæ§3÷cÖ6Æ–VçBÖ6÷’Ó##c#B×c#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2ö÷væW"ÖF—66÷VçBæ§3÷cÖ6Æ–VçBÖ6÷’Ó##c#B×c#ãÂ÷67&—CãÇ67&—BFVfW#Ò""7&3Ò&§2ö¶W–&ö&Bæ§3÷cÖ¶W–&ö&B×&W6—¦RÓ##c#’#ãÂ÷67&—CâÇ67&—BFVfW#Ò""7&3Ò&§2ö6Æ–VçB×FööÇ2æ§3÷cÖ6öçF7BÓ##c2#ãÂ÷67&—Cà£Ç67&—Cçv–æF÷räÔ•%$õ%ôôÔôDS×G'VSÂ÷67&—CãÇ67&—BFVfW#Ò%G'VR"7&3Ò&§2öÖ÷F–öâ×6—FRæ§3÷cÓ##c’×&Wf–Wr#ãÂ÷67&—CãÇ67&—BFVfW#Ò%G'VR"7&3Ò&§2öÖ÷F–öâ×66VæRæ§3÷cÓ##cRÓ#ãÂ÷67&—CãÇ67&—BFVfW"7&3Ò&§2öÖ‚Ö&÷BÖ6öçF7Bæ§3÷cÓ##cRÓ#ãÂ÷67&—Cà£Ç67&—BFVfW"7&3Ò&§2÷6†÷w&ööÒæ§3÷cÓ##cbÓ"#ãÂ÷67&—Cà£Ç7G–ÆSâçV–6¶&'¶F—7Æ“¦æöæWÐ¤ÖVF–†Ö‚×v–GFƒ£ƒ#‚—²çV–6¶&'¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3£ãfg"g"g#¶v£‡ƒ·÷6—F–öã¦f—†VC¶ÆVgC£·&–v‡C£¶&÷GFöÓ£·¢Ö–æFWƒ£“·FF–æs£‚'‚6Æ2ƒ‚²Vçb‡6fRÖ&VÖ–ç6WBÖ&÷GFöÒ’“¶&6¶w&÷VæC§&v&ƒ#bÃ#BÃ#Âã“B“¶&6¶G&÷Öf–ÇFW#¦&ÇW"ƒ‚“¶&÷‚×6†F÷s£Óg‚#G‚&v&ƒÃÃÂã#R—Ð¢çV–6¶&"¶F—7Æ“¦fÆW‚–×÷'FçC¶Æ–vâÖ—FV×3¦6VçFW#¶§W7F–g’Ö6öçFVçC¦6VçFW#¶Ö–âÖ†V–v‡C£Cgƒ¶&÷&FW"×&F—W3£'ƒ¶föçC£cW‚7—7FVÒ×V“·FW‡BÖFV6÷&F–öã¦æöæR–×÷'FçC¶6öÆ÷#¢6ffb–×÷'FçC¶&6¶w&÷VæC¢3CƒC#6–×÷'FçC¶&÷&FW#£–×÷'FçC¶÷6—G“£–×÷'FçC·G&ç6f÷&Ó¦æöæR–×÷'FçGÐ¢çV–6¶&"çÖÖ–ç¶&6¶w&÷VæC¢63–ƒsb–×÷'FçC¶6öÆ÷#¢3##"–×÷'FçGÖ&öG—·FF–ærÖ&÷GFöÓ£sg‡×ÓÂ÷7G–ÆSà £Ææb6Æ73Ò'V–6¶&""&–ÖÆ&VÃÒ-	½-½RM]--ò#ãÆ6Æ73Ò'ÖÖ–â"‡&VcÒ"66Æ7VÆF÷"#í
+}--Âm]Ý3ÂöãÆ‡&VcÒ'FVÃ¢³s“3C#“ƒS#‚#í	ýí}-íÝ-ÃÂöãÆ‡&VcÒ&‡GG3¢òöÖ‚ç'Rö–C#c#3ƒ3sUö&÷C÷7F'C×6—FU÷7""F&vWCÒ%ö&Ææ²"&VÃÒ&æö÷VæW"#äÔƒÂöãÂöæcãÇ67&—BFVfW"7&3Ò&§2÷öÆ—6‚æ§3÷cÓ#ãÂ÷67&—CãÇ67&—Cà¢ò¢	½}Ý½’½í¢-½M]½Ímýí-]R­½Í­=½ý-í-â	}==m]-ò-í½Í­â"ý½ím]Ý‚‚öÖ¶Æ²ò’à¢	Mí-½ý]#¢-]-í-½Rýí½í²Âýí­­2=Ý­‚í-í-­2Ý­}ý
+			²í"Bãã##b’Â}­=ý­2‚Ým]Ý­2â¢ð¢†gVæ7F–öâ‚—°¢wW6R7G&–7Bs°¦gVæ7F–öâ7F'B‚—°¢f"ó×v–æF÷räÖ—'&÷$6Æ4÷F–öç2Å×v–æF÷räÖ—'&÷%7WÆ–W%&–6–ærÆf–VÆCÖFö7VÖVçBævWDVÆVÖVçD'”–B‚vÖ—'&÷"×6æBÖf–VÆBr“°¢–b‚÷ÇÂÇÂf–VÆGÇÆf–VÆBæFF6WBæ÷væW%&VG’—&WGW&ã¶f–VÆBæFF6WBæ÷væW%&VG“Òss°¢f"CÖgVæ7F–öâ†–B—·&WGW&âFö7VÖVçBævWDVÆVÖVçD'”–B†–B“·Ó°¢f"çVÓÖgVæ7F–öâ‡b—·&WGW&âçVÖ&W"…7G&–ær‡gÇÂrr’ç&WÆ6R‚rÂrÂrâr’“·Ó°¢f"ÖöæW“ÖgVæ7F–öâ†â—·&WGW&âÖF‚ç&÷VæB†â’çFôÆö6ÆU7G&–ær‚w'RÕ%Rr’²r(+Òs·Ó°¢f"c#ÖgVæ7F–öâ‡‚—·&WGW&â‚çFôf—†VBƒ"’ç&WÆ6R‚rârÂrÂr“·Ó°¢f"Æ7C×·¦çVÆÂÆF–×3¦çVÆÂÆf6WC£Ç6æC£Ó°¢f"6†÷t6÷7CÖfÇ6S·G'—·6†÷t6÷7CÖÆö6Å7F÷&vRævWD—FVÒ‚vÖ5÷6†÷t6÷7Br“ÓÓÒss·Ö6F6‚†R—·Ð ¢ò¢ÒÒÒÒýí½òÒÒÒÒ¢ð¢f"w&–CÖf–VÆBçVW'•6VÆV7F÷"‚ræ÷F–öç2r“°¢f"Æ#ÖFö7VÖVçBæ7&VFTVÆVÖVçB‚vÆ&VÂr“¶Æ"æ–ææW$…DÔÃÒsÆ–çWBG—SÒ'&F–ò"æÖSÒ&Ö—'&÷"×6æB"fÇVSÒ'7G&—W2#ãÇ7ãí
+-]-í-½Rýí½í³Â÷7ãâs°¢w&–Bæ–ç6W'D&Vf÷&R†Æ"Æw&–Bæ6†–ÆG&Vå³×ÇÆçVÆÂ“°¢f"&÷ƒÖFö7VÖVçBæ7&VFTVÆVÖVçB‚vF—br“¶&÷‚æ–CÒv÷væW"×7G&—RÖ&÷‚s°¢&÷‚æ–ææW$…DÔÃÒsÇ6Æ73Ò&÷væW"Ö†–çB#í
+-]-í-½Rýí½í²-MÝ²½m]-í’-ííÝ³¢í-Ýí’-ííÝ²}]­½ÍÝ½’½í’ÝÍí"ÂíÝ-Ýí--òÍ-í-í’Â‚½]Ý-}Ý]’-]-"­-í}Â-]­½âãÂ÷âr°¢sÆÆ&VÂf÷#Ò&÷væW"×7G&—R×r#í
+Ýýí½í²ÂÃÂöÆ&VÃãÆ–çWB6Æ73Ò&Ö—'&÷"Ö÷F–öâ×6VÆV7B"–CÒ&÷væW"×7G&—R×r"G—SÒ'FW‡B"–çWFÖöFSÒ&FV6–ÖÂ"fÇVSÒ#2#âr°¢sÆÆ&VÂf÷#Ò&÷væW"×6–FR×&W6WB#í	=MR---Âýí½í³ÂöÆ&VÃãÇ6VÆV7B6Æ73Ò&Ö—'&÷"Ö÷F–öâ×6VÆV7B"–CÒ&÷væW"×6–FR×&W6WB#ãÆ÷F–öâfÇVSÒ'#íýâ-]Í2ý]Í]-3¢½]-Âý-Â-]]2‚Ý}3Âö÷F–öããÆ÷F–öâfÇVSÒ&Ç"#íM-R-]-­½ÍÝ½S¢½]-‚ý-Âö÷F–öããÆ÷F–öâfÇVSÒ'F"#íM-R=í}íÝ-½ÍÝ½S¢-]]2‚Ý}3Âö÷F–öããÂ÷6VÆV7Câr°¢sÆF—b6Æ73Ò&÷væW"×6–FW2"†–FFVããÆÆ&VÃãÆ–çWBG—SÒ&6†V6¶&÷‚"–CÒ&÷væW"×6–FRÖÂ"6†V6¶VCâ½]-ÂöÆ&VÃãÆÆ&VÃãÆ–çWBG—SÒ&6†V6¶&÷‚"–CÒ&÷væW"×6–FR×""6†V6¶VCâý-ÂöÆ&VÃãÆÆ&VÃãÆ–çWBG—SÒ&6†V6¶&÷‚"–CÒ&÷væW"×6–FR×B"6†V6¶VCâ-]]3ÂöÆ&VÃãÆÆ&VÃãÆ–çWBG—SÒ&6†V6¶&÷‚"–CÒ&÷væW"×6–FRÖ""6†V6¶VCâÝ}3ÂöÆ&VÃãÂöF—câr°¢sÆÆ&VÂf÷#Ò&÷væW"×7G&—RÖ&–ÆÂ#í	­¢ýí}-]"ýí--£ÂöÆ&VÃãÇ6VÆV7B6Æ73Ò&Ö—'&÷"Ö÷F–öâ×6VÆV7B"–CÒ&÷væW"×7G&—RÖ&–ÆÂ#ãÆ÷F–öâfÇVSÒ&Ö—'&÷"#í}-}]­½âMíímRÂ}ýíÂ“Âö÷F–öããÆ÷F–öâfÇVSÒ'7G&—2#í-í½Í­â}Í‚ýí½í²M]]-½R“Âö÷F–öããÂ÷6VÆV7Câr°¢sÇ6Æ73Ò&÷væW"Ö†–çB"–CÒ&÷væW"×7G&—RÖ†–çB#ãÂ÷âs°¢f"FWF–Ç3ÒB‚vÖ—'&÷"×6æBÖFWF–Ç2r“¶FWF–Ç2ægFW"†&÷‚“°¢f"W‡G&ÖFö7VÖVçBæ7&VFTVÆVÖVçB‚vF—br“¶W‡G&æ6Æ74æÖSÒv÷væW"×GFW&âÖöæÇ’s°¢W‡G&æ–ææW$…DÔÃÒsÆÆ&VÂf÷#Ò&÷væW"×B×r#í
+Ý=Ý­ÂÃÂöÆ&VÃãÆ–çWB6Æ73Ò&Ö—'&÷"Ö÷F–öâ×6VÆV7B"–CÒ&÷væW"×B×r"G—SÒ'FW‡B"–çWFÖöFSÒ&FV6–ÖÂ"Æ6V†öÆFW#Ò-ÝýÍ]Â##ãÆÆ&VÂf÷#Ò&÷væW"×BÖ‚#í	-½í-=Ý­ÂÃÂöÆ&VÃãÆ–çWB6Æ73Ò&Ö—'&÷"Ö÷F–öâ×6VÆV7B"–CÒ&÷væW"×BÖ‚"G—SÒ'FW‡B"–çWFÖöFSÒ&FV6–ÖÂ"Æ6V†öÆFW#Ò-ÝýÍ]Â3#ãÆÆ&VÂf÷#Ò&÷væW"×6æB×–çB#í	ýí­­=Ý­Í½Í=Í³ÂöÆ&VÃãÇ6VÆV7B6Æ73Ò&Ö—'&÷"Ö÷F–öâ×6VÆV7B"–CÒ&÷væW"×6æB×–çB#ãÆ÷F–öâfÇVSÒ##íÝ]"Â=Ýí¢í--òÍ-í-½ÃÂö÷F–öããÆ÷F–öâfÇVSÒ##ãm-]#¢}í½í-âÂ]½½’½‚}Ý½“Âö÷F–öããÆ÷F–öâfÇVSÒ#"#ã"m-]-Âö÷F–öããÆ÷F–öâfÇVSÒ#2#ã2m-]-Âö÷F–öããÂ÷6VÆV7Câr°¢sÆÆ&VÂf÷#Ò&÷væW"×6æB×6¶WF6‚#í
+Ý­r=Ý­ÂöÆ&VÃãÇ6VÆV7B6Æ73Ò&Ö—'&÷"Ö÷F–öâ×6VÆV7B"–CÒ&÷væW"×6æB×6¶WF6‚#ãÆ÷F–öâfÇVSÒ##í]-Â=í-í-½’Í­]""-]­-íSÂö÷F–öããÆ÷F–öâfÇVSÒ##íÝ=mÝí-í-­Ý­}Âö÷F–öããÂ÷6VÆV7Câs°¢FWF–Ç2æVæD6†–ÆB†W‡G&“°¢f"wV–FSÖFö7VÖVçBæ7&VFTVÆVÖVçB‚vF—br“¶wV–FRæ–CÒv÷væW"×6æBÖwV–FRs¶wV–FRæ6Æ74æÖSÒv÷væW"ÖwV–FRs°¢wV–FRæ–ææW$…DÔÃÒsÆ#í
+}-â-½-Âm]Ý²ýâý2
+			²í"Bãã##b“£Âö#ãÇVÃâr°¢sÆÆ“ãÆ#í	]rý]­í-=óÂö#â(	B}]­½â=½M­íRÂÝ}]=âÝRM]½]ÂãÂöÆ“âr°¢sÆÆ“ãÆ#í
+ý½íÝòÍ-í-­Âö#â(	B-}]­½â-Ýí--òÍ-í-½ÂÂ­¢Í-í-íR-]­½ââ
+}-]-òÝ-âý½íMÂ}]­½¢“(+Ò}Ì+"ãÂöÆ“âr°¢sÆÆ“ãÆ#í	ý]­í-=Ý½’=Ýí£Âö#â(	B=Ýí¢Â½í=í-ò½‚ÝMýÂÝ-]­½Râ	Ý=mÝ²Ý‚-½í-=Ý­â“(+Ò}Ì+"=Ý­â
+½ímÝ½’=Ýí¢³SRÂííâ½ímÝ½’³Râ	ÍÝÍ=ÂS(+ÒãÂöÆ“âr°¢sÆÆ“ãÆ#í	ýí­­=Ý­Âö#â(	B“(+Ò}Ì+"Ý­mM½’m-]"âÆ#í
+Ý­sÂö#âÂ]½‚=í-í-í=âÍ­]-Ý]"(	B(+ÒãÂöÆ“âr°¢sÆÆ“ãÆ#í
+-]-í-½Rýí½í³Âö#â(	B½]-Âý-Â-]]2‚ý½‚Ý}2â	í-Í]-ÂÝ=mÝ½R-ííÝ²=½í}­Í‚ãÂöÆ“ãÂ÷VÃâs°¢FWF–Ç2æ&Vf÷&R†wV–FR“° ¢gVæ7F–öâ6æDæ÷r‚—·f"VÃÖFö7VÖVçBçVW'•6VÆV7F÷"‚v–çWE¶æÖSÒ&Ö—'&÷"×6æB%Ó¦6†V6¶VBr“·&WGW&âVÃöVÂçfÇVS¢væöæRs·Ð¢gVæ7F–öâ6–FW2‚—·&WGW&â¶Ã¢B‚v÷væW"×6–FRÖÂr’æ6†V6¶VBÇ#¢B‚v÷væW"×6–FR×"r’æ6†V6¶VBÇC¢B‚v÷væW"×6–FR×Br’æ6†V6¶VBÆ#¢B‚v÷væW"×6–FRÖ"r’æ6†V6¶VGÓ·Ð¢gVæ7F–öâ6–FTæÖW2‡6B—·f"ãÕµÓ¶–b‡6BæÂ–âçW6‚‚}½]-r“¶–b‡6Bç"–âçW6‚‚}ý-r“¶–b‡6BçB–âçW6‚‚}-]]2r“¶–b‡6Bæ"–âçW6‚‚}Ý}2r“·&WGW&ââæ¦ö–â‚rÂr“·Ð¢gVæ7F–öâ7–æ4&V‚—°¢f"VÃÒB‚vÖ—'&÷"×6æBÖ&Vr“¶–b‚VÂ—&WGW&ã·f"3×6æDæ÷r‚’ÇcÒrs°¢–b‡3ÓÓÒvÖGFRr—·f"sÖçVÒ‚B‚wv–GF‚r’çfÇVR’ÆƒÖçVÒ‚B‚v†V–v‡Br’çfÇVR’Æƒ#ÒB‚v†V–v‡C"r“¶–b†ƒ"bfƒ"æöfg6WE&VçBÓÖçVÆÂ–‚³ÖçVÒ†ƒ"çfÇVR—ÇÃ¶–b‡sãbfƒã—cÒ‡r¦‚óSB’çFôf—†VBƒ"“·Ð¢VÇ6R–b‡3ÓÓÒwGFW&âr—·f"sÖçVÒ‚B‚v÷væW"×B×rr’çfÇVR’ÇƒÖçVÒ‚B‚v÷væW"×BÖ‚r’çfÇVR“¶–b‡sãbgƒã—cÒ‡r§‚óSB’çFôf—†VBƒ"“·Ð¢VÂçfÇVS×bç&WÆ6R‚rârÂrÂr“°¢Ð¢gVæ7F–öâÖ&²‚—¶f–VÆBæFF6WBæ÷væW%6æC×6æDæ÷r‚“·Ð ¢ò¢ÒÒÒÒ}"ÒÒÒÒ¢ð¢gVæ7F–öâ7G&—T÷vâ†òÆB—°¢f"6CÖòç6–FW7ÇÇ·ÒÇv6ÓÖçVÒ†òç7G&—Ur’ÅsÖBçróÄƒÖBæ‚óÇC×v6Òó°¢–b‚‡6BæÇÇÇ6Bç'ÇÇ6BçGÇÇ6Bæ"’—F‡&÷rW'&÷"‚}	-½]-RÂ­­R-ííÒ---Âýí½í²r“°¢–b‚çVÖ&W"æ—4f–æ—FR‡v6Ò—ÇÇv6ÓÃÓ—F‡&÷rW'&÷"‚}
+=­m-RÝ2-]-í-í’ýí½í²"Âr“°¢–b‡v6Óã3—F‡&÷rW'&÷"‚}
+Ý-]-í-í’ýí½í²ÝRí½ÍR3Âr“°¢f"cÒ‡6BæÃó£’²‡6Bç#ó£’Æ‡£Ò‡6BçCó£’²‡6Bæ#ó£’ÇfÃÔ‚Ò‡6BçC÷C£’Ò‡6Bæ#÷C£“°¢–b‡bbgfÃÃÓ—F‡&÷rW'&÷"‚}	ýí½í²R}]­½r“°¢&WGW&âb§B§fÂ¶‡¢§B¥s°¢Ð¢f"Æöö·WÕæÆöö·W°¢æÆöö·WÖgVæ7F–öâ‡6†RÆÖFW&–ÂÇv–GF‚Æ†V–v‡BÆVFvRÆ†V–v‡C"Æ÷F–öç2—°¢f"ÖÆöö·WæÇ’‡F†—2Æ&wVÖVçG2“°¢–b†÷F–öç2bbvÖ6†–æRr–â÷F–öç2—¶Æ7Bç×¶Æ7BæF–×3×·6†S§6†RÇs¤çVÖ&W"‡v–GF‚’Æƒ¤çVÖ&W"††V–v‡B’²‚öF÷V&ÆRòçFW7B‡6†R“ôçVÖ&W"††V–v‡C'ÇÃ“£—Ó·Ð¢&WGW&â°¢Ó°¢f"&VCÔòç&VBÇ&W7F÷&SÔòç&W7F÷&RÇ6æD6÷7CÔòç6æD6÷7BÇ6æDÆ&VÃÔòç6æDÆ&VÂÆf6WD6÷7CÔòæf6WD6÷7C°¢òç&VCÖgVæ7F–öâ‚—·7–æ4&V‚“·f"ó×&VB‚“¶òç7G&—UsÒB‚v÷væW"×7G&—R×rr’çfÇVS¶òç6–FW3×6–FW2‚“¶òç7G&—T&–ÆÃÒB‚v÷væW"×7G&—RÖ&–ÆÂr’çfÇVS¶òç6æE–çCÒB‚v÷væW"×6æB×–çBr’çfÇVS¶òç6æE6¶WF6ƒÒB‚v÷væW"×6æB×6¶WF6‚r’çfÇVSÓÓÒss·&WGW&âó·Ó°¢òç&W7F÷&SÖgVæ7F–öâ†ò—¶óÖ÷ÇÇ·Ó·&W7F÷&R†ò“°¢–b†òç6æCÓÓÒw7G&—W2r—·f"#Öf–VÆBçVW'•6VÆV7F÷"‚v–çWE·fÇVSÒ'7G&—W2%Òr“¶–b‡"—"æ6†V6¶VC×G'VS·Ð¢B‚v÷væW"×7G&—R×rr’çfÇVSÖòç7G&—UwÇÂs2s·f"6CÖòç6–FW7ÇÇ¶Ã§G'VRÇ#§G'VRÇC§G'VRÆ#§G'VWÓ²B‚v÷væW"×6–FRÖÂr’æ6†V6¶VCÒ6BæÃ²B‚v÷væW"×6–FR×"r’æ6†V6¶VCÒ6Bç#²B‚v÷væW"×6–FR×Br’æ6†V6¶VCÒ6BçC²B‚v÷væW"×6–FRÖ"r’æ6†V6¶VCÒ6Bæ#²B‚v÷væW"×6–FR×&W6WBr’çfÇVSÒ‡6BçBbg6Bæ"bg6BæÂbg6Bç"“òws¢‡6BçBbg6Bæ"“òwF"s¢vÇ"s²B‚v÷væW"×7G&—RÖ&–ÆÂr’çfÇVSÖòç7G&—T&–ÆÇÇÂvÖ—'&÷"s°¢B‚v÷væW"×6æB×–çBr’çfÇVSÕ7G&–ær†òç6æE–çGÇÂsr“²B‚v÷væW"×6æB×6¶WF6‚r’çfÇVSÖòç6æE6¶WF6ƒòss¢ss¶Ö&²‚“·Ó°¢òæf6WD6÷7CÖgVæ7F–öâ†òÇ—·f"cÖf6WD6÷7B†òÇ“¶Æ7Bæf6WC×c·&WGW&âc·Ó°¢òç6æD6÷7CÖgVæ7F–öâ†òÇ—°¢f"c°¢–b†òç6æCÓÓÒw7G&—W2r—·f"÷vã×7G&—T÷vâ†òÆÆ7BæF–×7ÇÇ·s£Æƒ£Ò“¶–b†÷vãçæ&V³RÓ‚—F‡&÷rW'&÷"‚}	ýí½í²ÝRýíÍ]í-òÝ}]­½Rr“·cÔÖF‚æÖ‚ƒSÂ†òç7G&—T&–ÆÃÓÓÒw7G&—2sö÷vã§æ&V’¢†Fö7VÖVçBçVW'•6VÆV7F÷"‚v–çWE¶æÖSÒ'7WÆ–W"%Ó¦6†V6¶VBr“òçfÇVSÓÓÒv'6VæÂsó#S£“’“·Ð¢VÇ6W·c×6æD6÷7B†òÇ“¶–b†òç6æCÓÓÒwGFW&âr—·f"–çCÔçVÖ&W"†òç6æE–çGÇÃ“¶–b…³ÃÃ"Ã5Òæ–æFW„öb‡–çB“Ã—F‡&÷rW'&÷"‚}	-½]-Rýí­­2=Ý­r“·b³ÖçVÒ†òç6æD&V’£“§–çB²†òç6æE6¶WF6ƒó£“·×Ð¢Æ7Bç6æC×c·&WGW&âc°¢Ó°¢òç6æDÆ&VÃÖgVæ7F–öâ†ò—°¢–b†òbfòç6æCÓÓÒw7G&—W2r—&WGW&â}
+-]-í-½Rýí½í²+rr·6–FTæÖW2†òç6–FW7ÇÇ·Ò’²r+rÝrµ7G&–ær†òç7G&—Ur’ç&WÆ6R‚rârÂrÂr’²rÂs°¢f"3×6æDÆ&VÂ†ò“¶–b‡2bfòç6æCÓÓÒwGFW&âr—·f"ÔçVÖ&W"†òç6æE–çGÇÃ“·2³Ò‡òr+rýí­­"r·²‡ÓÓÓòrm-]"s¢rm-]-r“¢rr’²†òç6æE6¶WF6ƒòr+rí-í-­Ý­}s¢rr“·Ð¢&WGW&â3°¢Ó°¢òò	ýíM½ÂM½ò½]Ý-²M"ýâ-]Â-ííÝÂÂ=MR-íý"-]-í-½Rýí½í²à¢v–æF÷räÖ—'&÷%&öf–ÆTÆVæwFƒÖgVæ7F–öâ†ÆVâÆB—°¢–b‡6æDæ÷r‚’ÓÒw7G&—W2r—&WGW&âÆVã·f"6C×6–FW2‚’ÄƒÖBç6†SÓÓÒv6—&6ÆRsöBçs¦Bæ‚²‚öF÷V&ÆRòçFW7B†Bç6†R“öBæƒ#£“°¢&WGW&â‚‡6BæÃó£’²‡6Bç#ó£’’¤‚ó²‚‡6BçCó£’²‡6Bæ#ó£’’¦Bçró°¢Ó° ¢ò¢ÒÒÒÒ½í¢-½M]½ÍmÒÒÒÒ¢ð¢f"æVÃÖFö7VÖVçBæ7&VFTVÆVÖVçB‚vF—br“·æVÂæ–CÒv÷væW"×æVÂs°¢æVÂæ–ææW$…DÔÃÒsÆƒ3í
+-í½Í­âM½òÍ]ÝóÂöƒ3ãÆÆ&VÂ6Æ73Ò&÷FövvÆR#ãÇ7ãí	ýí­}-ÂM]-½‚}-Â÷7ããÆ–çWBG—SÒ&6†V6¶&÷‚"–CÒ&÷væW"×6†÷rÖ6÷7B#ãÂöÆ&VÃãÆF—b–CÒ&÷væW"×&÷w2#ãÂöF—cãÇ6Æ73Ò&÷væW"Ö†–çB#í	½}Ý½’}"ýâ--íýí½Í­íÍ2ý3Â÷âs°¢f"&W3ÒB‚v6Æ2×&W7VÇBr“²‡&W2bg&W2ç&VçDæöFS÷&W3¦f–VÆBæ6Æ÷6W7B‚vf÷&Òr—ÇÆf–VÆB’æ&Vf÷&R‡æVÂ“°¢B‚v÷væW"×6†÷rÖ6÷7Br’æ6†V6¶VC×6†÷t6÷7C°¢B‚v÷væW"×6†÷rÖ6÷7Br’æFDWfVçDÆ—7FVæW"‚v6†ævRrÆgVæ7F–öâ‚—·6†÷t6÷7C×F†—2æ6†V6¶VC·G'—¶Æö6Å7F÷&vRç6WD—FVÒ‚vÖ5÷6†÷t6÷7BrÇ6†÷t6÷7Còss¢sr“·Ö6F6‚†R—·×&VæFW$÷væW"‚“·7G&—T†–çB‚“·Ò“°¢f"7W'&VçCÖçVÆÃ°¢gVæ7F–öâ÷&÷r†Æ"Æ2—·&WGW&âsÆF—b6Æ73Ò&÷&÷rr²†3òrr¶3¢rr’²r#ãÇ7ãâr¶²sÂ÷7ããÇ7ãâr¶"²sÂ÷7ããÂöF—câs·Ð¢gVæ7F–öâ&VæFW$÷væW"‚—°¢f"&÷ƒÒB‚v÷væW"×&÷w2r“°¢–b†7W'&VçBbf7W'&VçBç7Fe&–6–ær—°¢f"3Ö7W'&VçBç7Fe&–6–æs°¢&÷‚æ–ææW$…DÔÃ×6†÷t6÷7Cð¢÷&÷r‚}	}]­½âÂíí-­‚­íÍý½]­-=íRrÆÖöæW’†2æÖ—'&÷"’ÂwF÷FÂr’°¢÷&÷r‚}	}­=ý­‚ýí]}M­‚rÆÖöæW’†2ç&ö7W&VÖVçB’Âw7V"r’°¢†2æÇTg&ÖSö÷&÷r‚}	­­Â½íÍÝ’rÆ2æævÆT&'2²rý½Ýí¢+rr¶ÖöæW’†2æævÆT6†&vR’Âw7V"r“¢rr’°¢÷&÷r‚}
+=-Ýí-­rÆÖöæW’†2æ–ç7FÆÆF–öâ’Âw7V"r’°¢÷&÷r‚}	Mí--­rÆÖöæW’†2æFVÆ—fW'’’Âw7V"r’°¢÷&÷r‚}
+m]Ý}­}rÆÖöæW’†2çF÷FÂ’ÂwF÷FÂr’°¢÷&÷r‚}	ý]Míý½-sRrÆÖöæW’„ÖF‚ç&÷VæB†2çF÷FÂ¢ãr’’ÂwF÷FÂr’°¢÷&÷r‚}	í--í¢3RrÆÖöæW’„ÖF‚ç&÷VæB†2çF÷FÂ’ÔÖF‚ç&÷VæB†2çF÷FÂ¢ãr’’Âw7V"r“¢rs°¢&WGW&ã°¢Ð¢–b‚6†÷t6÷7GÇÂ7W'&VçGÇÂ7W'&VçBæÖ—'&÷'ÇÂÆ7BçÇÆÆ7Bçæ6÷7CÓÖçVÆÂ—¶&÷‚æ–ææW$…DÔÃ×6†÷t6÷7CòsÇ6Æ73Ò&÷væW"Ö†–çB#í	ÝmÍ-R*½
+}--Â-íÍí-Ì+²ãÂ÷âs¢rs·&WGW&ã·Ð¢f"ÓÖ7W'&VçBæÖ—'&÷"ÆÖ³ÕæÖ&·W‚ÒæÆ–v‡BÆÒç6†R’Ç6Vç6÷#ÖÒæÆ–v‡BbfÒæ7G&ÃÓÓÒwF÷V6‚sóc£Æ'W“ÖÆ7Bçæ6÷7B¶Æ7Bæf6WB¶Æ7Bç6æB·6Vç6÷"ÇG&—Ó°¢†7W'&VçBç&÷w7ÇÅµÒ’æf÷$V6‚†gVæ7F–öâ‡"—¶–b‡"æ¶W“ÓÓÒwW&6†6R×G&—r—G&—×"ç6ÆWÇÃ·Ò“°¢f"3Ö÷&÷r‚}	}­=ý­ýí½í-Ý‚­íÍ­‚rÆÖöæW’†Æ7Bçæ6÷7B’“°¢–b†Æ7Bæf6WB–2³Ö÷&÷r‚}	}­=ý­Mm]-rÆÖöæW’†Æ7Bæf6WB’“°¢–b†Æ7Bç6æB–2³Ö÷&÷r‚}	}­=ý­ý]­í-=òrÆÖöæW’†Æ7Bç6æB’“¶–b‡6Vç6÷"–2³Ö÷&÷r‚}	íí-­ýíB]ÝírÆÖöæW’‡6Vç6÷"’“°¢2³Ö÷&÷r‚}	}­=ý­-]=ârÆÖöæW’†'W’’ÂwF÷FÂr’¶÷&÷r‚}	Ým]Ý­Ýýí½í-Ýâ‚íí-­29rr²†Ö²£’çFôf—†VBƒ’²rRrÆÖöæW’†'W’¦Ö²’Âw7V"r“°¢–b‡G&—–2³Ö÷&÷r‚}	ýí]}M­}ýí½í-ÝíÂrÆÖöæW’‡G&—’Âw7V"r“°¢f"&V#Õç&V%&öf–ÆR†çVÆÂÆÒç6†RÆÒçv–GF‚ÆÒæ†V–v‡BÆÒæ†V–v‡C"’ÆÖ÷VçG3Õç&V$Ö÷VçG2†Òç6†RÆÒçv–GF‚ÆÒæ†V–v‡BÆÒæ†V–v‡C"“°¢2³Ö÷&÷r‚}	íý}-]½ÍÝíR=½]ÝR+rr·&V"æÖWG&W2çFôf—†VBƒ"’²rÂrÆÖöæW’‡&V"æ6÷7B’Âw7V"r“°¢2³Ö÷&÷r‚}	­]ý½]Ýò+rr¶Ö÷VçG2æ6÷VçB²r"ârÆÖöæW’†Ö÷VçG2æ6÷7B’Âw7V"r“°¢2³Ö÷&÷r‚}	ýí]}M­}==í½­íÂrÆÖöæW’ƒS’Âw7V"r“°¢–b†Òæf6Tg&ÖRbfÒæf6Tg&ÖRÓÒvæöæRr—°¢f"g&ÖSÕæf6Tg&ÖR†Òç6†RÆÒçv–GF‚ÆÒæ†V–v‡BÆÒæ†V–v‡C"ÆÒæf6Tg&ÖR“°¢2³Ö÷&÷r‚}
+Í­½]Ý-2+rr¶g&ÖRæÖWG&W2çFôf—†VBƒ"’²rÂrÆÖöæW’†g&ÖRæ6÷7B’Âw7V"r“°¢2³Ö÷&÷r‚}	}­=ý­ýíM½ò+rý½Ý­‚ýâ"ÃrÂrÆg&ÖRç7Fö6²æ&'2²r"ârÂw7V"r“°¢Ð¢&÷‚æ–ææW$…DÔÃÖ3°¢Ð¢f"&–÷#×v–æF÷ræöåW'6öæÄ6Æ7VÆF–öã°¢v–æF÷ræöåW'6öæÄ6Æ7VÆF–öãÖgVæ7F–öâ†FF—¶7W'&VçCÖFF¶–b‡&–÷"—&–÷"†FF“·&VæFW$÷væW"‚“·7G&—T†–çB‚“¶G&u7G&—W2‚“·Ó° ¢gVæ7F–öâ7G&—T†–çB‚—°¢f"VÃÒB‚v÷væW"×7G&—RÖ†–çBr“¶–b‡6æDæ÷r‚’ÓÒw7G&—W2r—¶VÂçFW‡D6öçFVçCÒrs·&WGW&ã·Ð¢f"óÔòç&VB‚’ÇCÒrs°¢G'—¶–b†Æ7BæF–×2bfÆ7BçbfÆ7Bçæ&V—·f"÷vã×7G&—T÷vâ†òÆÆ7BæF–×2“°¢CÒ}	ýí½í³¢r¶c"†÷vâ’²rÌ+"â	-}]­½ã¢r¶c"†Æ7Bçæ&V’²rÌ+"âs°¢–b‡6†÷t6÷7B—·f"'6VæÃÖFö7VÖVçBçVW'•6VÆV7F÷"‚v–çWE¶æÖSÒ'7WÆ–W"%Ó¦6†V6¶VBr“òçfÇVSÓÓÒv'6VæÂrÇ&FSÖ'6VæÃó#S£“·B³Ò}	}­=ý­‚r·&FRçFôÆö6ÆU7G&–ær‚w'RÕ%Rr’²r(+ÒýÌ+"ÂÍÝÍ=ÂS(+Ò“¢}ýí½í²r¶ÖöæW’„ÖF‚æÖ‚ƒSÆ÷vâ§&FR’’²rÂ}-}]­½âr¶ÖöæW’„ÖF‚æÖ‚ƒSÆÆ7Bçæ&V§&FR’’²râs·××Ö6F6‚†R—·Ð¢f"Æ–v‡CÖFö7VÖVçBçVW'•6VÆV7F÷"‚v–çWE¶æÖSÒ&Æ–v‡B%Ó¦6†V6¶VBr’Ç&öcÖFö7VÖVçBçVW'•6VÆV7F÷"‚v–çWE¶æÖSÒ&÷F–öâ%Õ·fÇVSÒ&ÆVB×&öf–ÆR%Òr“°¢–b‚†Æ–v‡BbfÆ–v‡BçfÇVRÓÒvöâr—ÇÂ‡&öbbb&öbæ6†V6¶VB’—B³Ò}
+}-í²ýí½í²-]-½ÂÂ-­½í}-RýíM-]-­2‚*½
+-]-íMíMÝò½]Ý-"ýíM½\+²âs°¢VÂçFW‡D6öçFVçC×C°¢Ð ¢ò¢ÒÒÒÒýí½í²Ý­-Ý­R}]­½ÒÒÒÒ¢ð¢f"7fsÒB‚vÖ—'&÷%7frr’ÆG&v–æsÖfÇ6S°¢gVæ7F–öâG&u7G&—W2‚—°¢–b‚7fwÇÆG&v–ær—&WGW&ã¶G&v–æs×G'VS°¢G'—°¢f"öÆC×7frçVW'•6VÆV7F÷"‚r6÷væW"×7G&—W2r“¶–b†öÆB–öÆBç&VÖ÷fR‚“°¢f"ÖöFS×6æDæ÷r‚“°¢–b‚†ÖöFSÓÓÒw7G&—W2wÇÆÖöFSÓÓÒvÖGFRwÇÆÖöFSÓÓÒwGFW&âr’bfÆ7BæF–×2—°¢f"&öF–W3×7frçVW'•6VÆV7F÷$ÆÂ‚u·7G&ö¶SÒ"3svsB%Òr’ÇƒÓS’Ç“ÓS’ÇƒÒÓS’Ç“ÒÓS“°¢&öF–W2æf÷$V6‚†gVæ7F–öâ†"—·f"&#Ö"ævWD$&÷‚‚“·ƒÔÖF‚æÖ–â‡ƒÆ&"ç‚“·“ÔÖF‚æÖ–â‡“Æ&"ç’“·ƒÔÖF‚æÖ‚‡ƒÆ&"ç‚¶&"çv–GF‚“·“ÔÖF‚æÖ‚‡“Æ&"ç’¶&"æ†V–v‡B“·Ò“°¢f"Gs×ƒ×ƒÆFƒ×“×“°¢–b†&öF–W2æÆVæwF‚bfGsãbfFƒã—°¢f"óÔòç&VB‚’Æ³ÖGröÆ7BæF–×2çrÆsÒrrÆÆ–v‡DöãÒ†Fö7VÖVçBçVW'•6VÆV7F÷"‚v–çWE¶æÖSÒ&Æ–v‡B%Ó¦6†V6¶VBr—ÇÇ·Ò’çfÇVSÓÓÒvöârÆ6Ç#Ò†Fö7VÖVçBçVW'•6VÆV7F÷"‚v–çWE¶æÖSÒ&6Ç"%Ó¦6†V6¶VBr—ÇÇ·Ò’çfÇVS°¢f"6öÃÖÆ–v‡Döãò‡·v&Ó¢r6ffS&brÆæWWG&Ã¢r6ffcfSbrÆ6öÆC¢r6F6V6fbwÕ¶6Ç%×ÇÂr6ffS&br“¢r6VVV6Sbs°¢f"&V7CÖgVæ7F–öâ†'‚Æ'’Æ'rÆ&‚Æf–ÆÂÆW‡G&—·&WGW&âsÇ&V7BƒÒ"r¶'‚çFôf—†VBƒ"’²r"“Ò"r¶'’çFôf—†VBƒ"’²r"v–GFƒÒ"r´ÖF‚æÖ‚ƒÆ'r’çFôf—†VBƒ"’²r"†V–v‡CÒ"r´ÖF‚æÖ‚ƒÆ&‚’çFôf—†VBƒ"’²r"f–ÆÃÒ"r¶f–ÆÂ²r"r²†W‡G&ÇÂrr’²róâs·Ó°¢–b†ÖöFSÓÓÒw7G&—W2r—°¢f"7sÖçVÒ†òç7G&—Ur’ÇCÔÖF‚æÖ‚ƒÇ7r£¦²’Æ–ç3ÔÖF‚æÖ–âƒ3¦²ÄÖF‚æÖ–â†GrÆF‚’ó‚’Ç6CÖòç6–FW7ÇÇ·Ó°¢–b‡7sã—°¢–b‡6BæÂ–r³×&V7B‡ƒ¶–ç2Ç“¶–ç2ÇBÆF‚Ó"¦–ç2Æ6öÂ“°¢–b‡6Bç"–r³×&V7B‡ƒÖ–ç2×BÇ“¶–ç2ÇBÆF‚Ó"¦–ç2Æ6öÂ“°¢–b‡6BçB–r³×&V7B‡ƒ¶–ç2Ç“¶–ç2ÆGrÓ"¦–ç2ÇBÆ6öÂ“°¢–b‡6Bæ"–r³×&V7B‡ƒ¶–ç2Ç“Ö–ç2×BÆGrÓ"¦–ç2ÇBÆ6öÂ“°¢Ð¢ÖVÇ6R–b†ÖöFSÓÓÒvÖGFRr—°¢s×&V7B‡ƒÇ“ÆGrÆF‚Âw&v&ƒ#SRÃ#SRÃ#SRÂã3R’r“°¢ÖVÇ6W°¢f"sÖçVÒ‚B‚v÷væW"×B×rr’çfÇVR’ÇƒÖçVÒ‚B‚v÷væW"×BÖ‚r’çfÇVR“°¢–b‡sãbgƒã—·f"'sÔÖF‚æÖ–â†GrÇr£¦²’Ç&ƒÔÖF‚æÖ–â†F‚Ç‚£¦²“¶s×&V7B‡ƒ²†Gr×'r’ó"Ç“²†F‚×&‚’ó"Ç'rÇ&‚Âw&v&ƒ#Ãc‚Ã‚Âã3R’rÂr7G&ö¶SÒ"63–ƒsb"7G&ö¶R×v–GFƒÒ#ã""7G&ö¶RÖF6†'&“Ò#B2"r“·Ð¢Ð¢–b†r—7fræ–ç6W'DF¦6VçD…DÔÂ‚v&Vf÷&VVæBrÂsÆr–CÒ&÷væW"×7G&—W2"6Æ—×FƒÒ'W&Â‚7&VÄÖ—'&÷$6Æ—’"r²†ÖöFSÓÓÒw7G&—W2rbfÆ–v‡Döãòr7G–ÆSÒ&f–ÇFW#¦G&÷×6†F÷rƒãW‚r¶6öÂ²r’"s¢rr’²sâr¶r²sÂösâr“°¢Ð¢Ð¢Ö6F6‚†R—·Ð¢G&v–æsÖfÇ6S°¢Ð¢–b‡7frbgv–æF÷rä×WFF–öäö'6W'fW"–æWr×WFF–öäö'6W'fW"†gVæ7F–öâ‚—¶–b‚G&v–ærbb7frçVW'•6VÆV7F÷"‚r6÷væW"×7G&—W2r’—6WEF–ÖV÷WB†G&u7G&—W2Ã“·Ò’æö'6W'fR‡7frÇ¶6†–ÆDÆ—7C§G'VWÒ“° ¢gVæ7F–öâ&V6Æ2‚—¶Ö&²‚“¶–b‡v–æF÷ræ6Æ7VÆFTÖ—'&÷$–åÆ6R—v–æF÷ræ6Æ7VÆFTÖ—'&÷$–åÆ6R‚“·7G&—T†–çB‚“¶G&u7G&—W2‚“·Ð¢f–VÆBæFDWfVçDÆ—7FVæW"‚v6†ævRrÆgVæ7F–öâ‚—¶Ö&²‚“·6WEF–ÖV÷WB†gVæ7F–öâ‚—·7G&—T†–çB‚“¶G&u7G&—W2‚“·ÒÃ“·Ò“°¢B‚v÷væW"×7G&—R×rr’æFDWfVçDÆ—7FVæW"‚v–çWBrÇ&V6Æ2“°¢B‚v÷væW"×6–FR×&W6WBr’æFDWfVçDÆ—7FVæW"‚v6†ævRrÆgVæ7F–öâ‚—·f"ÆÃ×F†—2çfÇVSÓÓÒwrÇfW'F–6Ã×F†—2çfÇVSÓÓÒvÇ"s²B‚v÷væW"×6–FRÖÂr’æ6†V6¶VCÖÆÇÇÇfW'F–6Ã²B‚v÷væW"×6–FR×"r’æ6†V6¶VCÖÆÇÇÇfW'F–6Ã²B‚v÷væW"×6–FR×Br’æ6†V6¶VCÖÆÇÇÇF†—2çfÇVSÓÓÒwF"s²B‚v÷væW"×6–FRÖ"r’æ6†V6¶VCÖÆÇÇÇF†—2çfÇVSÓÓÒwF"s·&V6Æ2‚“·Ò“°¢²v÷væW"×6–FRÖÂrÂv÷væW"×6–FR×"rÂv÷væW"×6–FR×BrÂv÷væW"×6–FRÖ"uÒæf÷$V6‚†gVæ7F–öâ†–B—²B†–B’æFDWfVçDÆ—7FVæW"‚v6†ævRrÇ&V6Æ2“·Ò“°¢B‚v÷væW"×B×rr’æFDWfVçDÆ—7FVæW"‚v–çWBrÇ&V6Æ2“²B‚v÷væW"×BÖ‚r’æFDWfVçDÆ—7FVæW"‚v–çWBrÇ&V6Æ2“°¢Fö7VÖVçBæFDWfVçDÆ—7FVæW"‚v6†ævRrÆgVæ7F–öâ†R—¶–b†RçF&vWBbb†RçF&vWBææÖSÓÓÒvÆ–v‡BwÇÆRçF&vWBææÖSÓÓÒv6Ç"wÇÆRçF&vWBææÖSÓÓÒv÷F–öâr’—6WEF–ÖV÷WB†gVæ7F–öâ‚—·7G&—T†–çB‚“¶G&u7G&—W2‚“·ÒÃ“·Ò“°¢Ö&²‚“·&VæFW$÷væW"‚“°§Ð¦–b†Fö7VÖVçBç&VG•7FFSÓÓÒv6ö×ÆWFRr—7F'B‚“¶VÇ6Rv–æF÷ræFDWfVçDÆ—7FVæW"‚vÆöBrÇ7F'B“°¦Fö7VÖVçBæFDWfVçDÆ—7FVæW"‚tDôÔ6öçFVçDÆöFVBrÆgVæ7F–öâ‚—·6WEF–ÖV÷WB‡7F'BÃ“·Ò“°§Ò’‚“° £Â÷67&—Cà£Ç67&—B–CÒ&×6†VÆÂÖæf–vF–öâ#à¢†gVæ7F–öâ‚—·f"Ö—'&÷#ÖFö7VÖVçBævWDVÆVÖVçD'”–B‚wF"ÖÖ—'&÷'2r’Ç6†VÆcÖFö7VÖVçBævWDVÆVÖVçD'”–B‚wF"×6†VÇfW2r“¶gVæ7F–öâ6VÆV7B†ÖöGVÆR—·f"—56†VÆcÖÖöGVÆSÓÓÒw6†VÇfW2s¶Fö7VÖVçBæ&öG’æFF6WBæÖöGVÆSÖ—56†VÆcòw6†VÇfW2s¢vÖ—'&÷'2s¶Ö—'&÷"ç6WDGG&–'WFR‚v&–×6VÆV7FVBrÅ7G&–ær‚—56†VÆb’“·6†VÆbç6WDGG&–'WFR‚v&–×6VÆV7FVBrÅ7G&–ær†—56†VÆb’“·G'—¶Æö6Å7F÷&vRç6WD—FVÒ‚w¦W&¶Æò×&òÖÖÖöGVÆRrÆÖöGVÆR—Ö6F6‚†R—·×Ð¦Ö—'&÷"æFDWfVçDÆ—7FVæW"‚v6Æ–6²rÆgVæ7F–öâ‚—·6VÆV7B‚vÖ—'&÷'2r—Ò“·6†VÆbæFDWfVçDÆ—7FVæW"‚v6Æ–6²rÆgVæ7F–öâ‚—·6VÆV7B‚w6†VÇfW2r—Ò“·G'—¶–b†Æö6Å7F÷&vRævWD—FVÒ‚w¦W&¶Æò×&òÖÖÖöGVÆRr“ÓÓÒw6†VÇfW2r—6VÆV7B‚w6†VÇfW2r—Ö6F6‚†R—·Ð§Ò’‚“°£Â÷67&—Cà£Âö&öG“à£Âö‡FÖÃà 
