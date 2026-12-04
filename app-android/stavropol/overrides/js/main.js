@@ -212,6 +212,7 @@
   /* ============================================================
      КАЛЬКУЛЯТОР — актуальный прайс (см. PRICE выше)
      ============================================================ */
+  document.addEventListener('change',function(e){if(e.target.name==='mount-method'&&typeof window.calculateMirrorInPlace==='function')window.calculateMirrorInPlace();});
   var state = {
     shape: 'rect',
     material: 'silver',
@@ -416,7 +417,7 @@
     var h2El = document.getElementById('height2');
     if (hEl && wEl) {
       var totalHeight = window.MirrorSize.read(hEl) || 0;
-      if (state.shape === 'semidouble') totalHeight += h2El ? (window.MirrorSize.read(h2El) || 0) : 0;
+      if (state.shape === 'semidouble') totalHeight += (h2El ? (window.MirrorSize.read(h2El) || 0) : 0) + (window.MirrorShelf ? window.MirrorShelf.height() : 0);
       window.MirrorSize.write(wEl, totalHeight / 2);
     }
   }
@@ -470,7 +471,7 @@
       if (lblH) lblH.textContent = window.MirrorSize.dimensions(h + ' + ' + h2 + ' мм');
     } else if (state.shape === 'semidouble') {
       var h2Semi = window.MirrorSize.read(document.getElementById('height2')) || 800;
-      var totalSemiH = h + h2Semi;
+      var totalSemiH = h + h2Semi + (window.MirrorShelf ? window.MirrorShelf.height() : 0);
       if (lblW) lblW.textContent = window.MirrorSize.dimensions(w + ' мм');
       if (lblH) lblH.textContent = window.MirrorSize.dimensions(h + ' + ' + h2Semi + ' = ' + totalSemiH + ' мм');
     } else {
@@ -487,7 +488,7 @@
       aspect = 1;
     } else if (state.shape === 'semidouble') {
       var h2Aspect = window.MirrorSize.read(document.getElementById('height2')) || 800;
-      aspect = w / (h + h2Aspect);
+      aspect = w / (h + h2Aspect + (window.MirrorShelf ? window.MirrorShelf.height() : 0));
     } else {
       aspect = w / h;
     }
@@ -627,7 +628,7 @@
       /* Один цельный полукруг, разделённый горизонтальным монтажным стыком.
          Подсветка проходит только по внешнему контуру всей композиции. */
       var h2SD = window.MirrorSize.read(document.getElementById('height2')) || 800;
-      var totalHSD = h + h2SD;
+      var totalHSD = h + h2SD + (window.MirrorShelf ? window.MirrorShelf.height() : 0);
       var fitSD = fitBox(w / totalHSD);
       var bwSD = fitSD.w;
       var bhSD = fitSD.h;
@@ -646,6 +647,10 @@
       content = '<path class="mirror-body" d="' + pathSD + '" fill="url(#glassGrad)" stroke="#2a3a4e" stroke-width="1" />';
       splitOverlay = '<line class="mirror-split-gap" x1="' + splitLeftXSD + '" y1="' + splitYSD + '" x2="' + rightSD + '" y2="' + splitYSD + '" stroke="#eeeae2" stroke-width="3.2" />' +
         '<line class="mirror-split-edge" x1="' + splitLeftXSD + '" y1="' + splitYSD + '" x2="' + rightSD + '" y2="' + splitYSD + '" stroke="#68736d" stroke-width="0.75" opacity="0.9" />';
+      if (window.MirrorShelf && window.MirrorShelf.height()) {
+        var shelfGapSD=bhSD*window.MirrorShelf.height()/totalHSD;
+        splitOverlay='<rect x="'+xSD+'" y="'+splitYSD+'" width="'+bwSD+'" height="'+shelfGapSD+'" fill="#eeeae2" />';
+      }
     } else if (shape === 'double') {
       var h2v = window.MirrorSize.read(document.getElementById('height2')) || 600;
       var totalH = parseFloat(h) + parseFloat(h2v);
@@ -799,17 +804,6 @@
 
   function setLight(on) {
     state.light = on;
-    var glueOption = document.getElementById('glueMountOpt');
-    var glueRadio = document.querySelector('input[name="mount-method"][value="glue"]');
-    if (glueOption) glueOption.style.display = on ? 'none' : '';
-    if (glueRadio) {
-      glueRadio.disabled = on;
-      if (on && glueRadio.checked) {
-        glueRadio.checked = false;
-        var fixings = document.querySelector('input[name="mount-method"][value="fixings"]');
-        if (fixings) fixings.checked = true;
-      }
-    }
     var wrap = document.getElementById('mirrorWrap');
     if (wrap) wrap.classList.toggle('has-light', on);
     renderMirrorSvg();
@@ -967,10 +961,11 @@
     var h2 = window.MirrorSize.read(document.getElementById('height2')) || 0;
 
     var mirrorOptions = window.MirrorCalcOptions.read();
+    var shelf=window.MirrorShelf?window.MirrorShelf.read():null;
+    var glueMount=!!document.querySelector('input[name="mount-method"][value="glue"]:checked');
+    var selectedFrame=!!document.querySelector('input[name="option"][value="alu-frame"]:checked');
     // The price in this Stavropol owner app is *only* provided by the verified
     // regional price engine. Never fall back to St Petersburg supplier prices.
-    var glueMount = !state.light && !!document.querySelector('input[name="mount-method"][value="glue"]:checked');
-    var omitAluFrame = !!document.querySelector('input[name="option"][value="omit-alu-frame"]:checked');
     var stavCalc;
     try {
       if (!window.MirrorStavropolPricing) throw Error('Ставропольский прайс не загрузился.');
@@ -979,13 +974,14 @@
         light:state.light, install:state.install, film:state.film, heat:state.heat,
         ledProfile:state.ledProfile, faceFrame:state.faceFrame,
         leadTime:window.MirrorStavLead?window.MirrorStavLead.selected():'express',
-        aluFrame:false, omitAluFrame:omitAluFrame, mountMethod:glueMount?'glue':'fixings', sand:mirrorOptions.sand,
+        aluFrame:selectedFrame,mountMethod:glueMount?'glue':'fixings',shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,sand:mirrorOptions.sand,
         facet:mirrorOptions.facet==='0'?'none':mirrorOptions.facet,
         deliveryPrice:clientDeliveryPrice()
       });
     } catch(error) { requestQuote(error.message||'Для этих параметров нужен индивидуальный расчёт.');return; }
+    if(shelf&&shelf.total!==stavCalc.totalHeight){requestQuote('Проверьте общую высоту и размер нижней части.');return;}
     // All amounts come from the Stavropol engine. Supplier selection is metadata only.
-    var supplier = 'stavropol';
+    var supplier = stavCalc.supplier;
     var supplierQuote = {estimate:false};
     var price = stavCalc.total;
     var reinfKind = glueMount ? 'none' : window.MirrorSupplierPricing.reinforcementKind(state.reinf, state.shape, w, h, h2);
@@ -1015,7 +1011,7 @@
         {key:'profile-trip',name:'Поездка за уголком (включена в прайс)',sale:0,cost:0},
         {key:'customer-delivery',sale:orderDelivery,cost:null,expense:'delivery'},
         {key:'installation',sale:orderInstall,cost:null,expense:'install'}
-      ],mirror:{carry:window.MirrorCarry?window.MirrorCarry.read():null,shape:state.shape,name:SHAPE_NAMES[state.shape],width:w,height:h,height2:h2,supplierTariffVersion:2,supplier:supplier,productionDays:stavCalc.productionDays,productionDate:window.MirrorProductionDate.due(stavCalc.productionDays).label,leadTimeLabel:'до '+stavCalc.productionDays+' дней',hardwareTariffVersion:1,mirrorOptions:mirrorOptions,circleBlankVersion:1,componentTariffVersion:1,pricingVersion:2,evaTariffVersion:1,ledProfileTariffVersion:3,evoProfileTariffVersion:1,supplierCategory:state.supplierCategory,supplierCost:state.supplierCost,
+      ],mirror:{carry:window.MirrorCarry?window.MirrorCarry.read():null,shape:state.shape,name:SHAPE_NAMES[state.shape],width:w,height:h,height2:h2,shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,aluFrame:stavCalc.aluFrame,supplierTariffVersion:3,supplier:supplier,productionDays:stavCalc.productionDays,productionDate:window.MirrorProductionDate.due(stavCalc.productionDays).label,leadTimeLabel:'до '+stavCalc.productionDays+' дней',hardwareTariffVersion:1,mirrorOptions:mirrorOptions,circleBlankVersion:1,componentTariffVersion:1,pricingVersion:2,evaTariffVersion:1,ledProfileTariffVersion:3,evoProfileTariffVersion:1,supplierCategory:state.supplierCategory,supplierCost:state.supplierCost,
         size:window.MirrorSize.dimensions(sizeText.split(' · ')[0]),material:state.material,
         materialLabel:window.MirrorSupplierPricing.materials[state.material].label+(state.material==='decorative'?' · '+mirrorOptions.decor:''),stavropolTariffVersion:1,
         edge:state.edge,edgeLabel:window.MirrorCalcOptions.edgeLabel(EDGE_LABELS[state.edge],mirrorOptions,supplierQuote),light:state.light,ctrl:state.ctrl,clr:state.clr,
@@ -1160,7 +1156,7 @@
     var res = document.getElementById('calc-result');
     if (res && res.classList.contains('show')) calc(false);
   });
-  $all('input[name="option"][value="film"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"], input[name="option"][value="omit-alu-frame"], input[name="mount-method"]').forEach(function (r) {
+  $all('input[name="option"][value="film"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"]').forEach(function (r) {
     r.addEventListener('change', function () {
       readState();
       var res = document.getElementById('calc-result');
