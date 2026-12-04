@@ -602,7 +602,7 @@
       var h2Semi = window.MirrorSize.read(document.getElementById('height2')) || 800;
       var totalSemiH = h + h2Semi + (window.MirrorShelf ? window.MirrorShelf.height() : 0);
       if (lblW) lblW.textContent = window.MirrorSize.dimensions(w + ' мм');
-      if (lblH) lblH.textContent = window.MirrorSize.dimensions(h + ' + ' + h2Semi + ' = ' + totalSemiH + ' мм');
+      if (lblH) lblH.textContent = window.MirrorSize.dimensions(h + ' + ' + (window.MirrorShelf && window.MirrorShelf.height() ? window.MirrorShelf.height() + ' + ' : '') + h2Semi + ' = ' + totalSemiH + ' мм');
     } else {
       if (lblW) lblW.textContent = window.MirrorSize.dimensions(w + ' мм');
       if (lblH) lblH.textContent = window.MirrorSize.dimensions(h + ' мм');
@@ -1260,7 +1260,7 @@
       sizeText = 'Ø ' + w + ' мм · ' + SHAPE_NAMES[state.shape];
     } else if (state.shape === 'double' || state.shape === 'semidouble') {
       var h2r = window.MirrorSize.read(document.getElementById('height2')) || 0;
-      sizeText = h + '+' + h2r + ' × ' + w + ' мм · ' + SHAPE_NAMES[state.shape];
+      sizeText = h + '+' + (state.shape === 'semidouble' && window.MirrorShelf && window.MirrorShelf.height() ? window.MirrorShelf.height() + '+' : '') + h2r + ' × ' + w + ' мм · ' + SHAPE_NAMES[state.shape];
     } else {
       sizeText = h + ' × ' + w + ' мм · ' + SHAPE_NAMES[state.shape];
     }
