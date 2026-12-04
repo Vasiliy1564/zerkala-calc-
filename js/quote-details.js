@@ -43,6 +43,7 @@ function params(item){
  if(m.light)lines.push('Цвет света: '+({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+'.','Управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl)+'.');
  lines.push('Бронеплёнка: '+(m.film?'да':'нет')+'.','Подогрев: '+(m.heat?'да':'нет')+'.');
  if(m.carry&&m.carry.enabled)lines.push('Подъём: '+m.carry.floor+'-й этаж, '+(m.carry.method==='lift'?'на лифте (зеркало помещается)':'пешком')+'.');
+ if(m.shelfHeight)lines.push('Место под полку: '+(m.shelfHeight/10)+' см; ширина полки: '+(m.shelfWidth/10)+' см.');
  if(m.aluFrame)lines.push('Каркас из алюминиевого уголка: да.');
  if(m.ledProfile)lines.push('Светодиодная лента в профиле: да.');
  if(m.faceFrame&&m.faceFrame!=='none')lines.push('Лицевая рама: '+({black:'чёрная',white:'белая',gold:'золотая'}[m.faceFrame]||m.faceFrame)+'.');
@@ -91,6 +92,7 @@ function clientQuote(items,t){
    'Срок изготовления: '+(m.leadTimeLabel||'до 10 дней')+'.'];
   if(m.light)lines.push('Подсветка: '+({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+' свет. Управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl)+'.');
   else lines.push('Без подсветки.');
+  if(m.shelfHeight)lines.push('Место под полку: '+(m.shelfHeight/10)+' см; ширина полки: '+(m.shelfWidth/10)+' см.');
   if(m.aluFrame)lines.push('Каркас из алюминиевого уголка 1,5 мм.');
   if(m.film)lines.push('С бронеплёнкой.');
   if(m.heat)lines.push('С подогревом.');
