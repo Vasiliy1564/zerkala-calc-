@@ -207,6 +207,7 @@
   /* ============================================================
      КАЛЬКУЛЯТОР — актуальный прайс (см. PRICE выше)
      ============================================================ */
+  document.addEventListener('change',function(e){if(e.target.name==='mount-method'&&typeof window.calculateMirrorInPlace==='function')window.calculateMirrorInPlace();});
   var state = {
     shape: 'rect',
     light: true,
@@ -441,19 +442,15 @@
   function updateRequiredAngleFrame() {
     var cb = $('input[name="option"][value="alu-frame"]');
     if (!cb) return;
-    if (state.mountMethod === 'glue' && !state.light) {
-      cb.checked = false;
-      cb.disabled = true;
-      var glueLabel = document.querySelector('#aluFrameOpt span');
-      if (glueLabel) glueLabel.textContent = 'Каркас из алюминиевого уголка 1,5 мм (не нужен при приклеивании)';
-      return;
-    }
     var w = window.MirrorSize.read(document.getElementById('width')) || 0;
     var h = state.shape === 'circle'
       ? w
       : (window.MirrorSize.read(document.getElementById('height')) || 0);
     if (state.shape === 'double' || state.shape === 'semidouble')
       h += window.MirrorSize.read(document.getElementById('height2')) || 0;
+    if (!state.light && document.querySelector('input[name="mount-method"][value="glue"]:checked')) {
+      cb.checked=false;cb.disabled=true;return;
+    }
     var required = h >= 2000 || w > 1000;
     if (required) {
       if (cb.dataset.autoRequired !== '1')
@@ -481,16 +478,6 @@
     if (s) state.shape = s.value;
     var l = $('input[name="light"]:checked');
     if (l) state.light = l.value === 'on';
-    var glueRadio = $('input[name="mount-method"][value="glue"]');
-    var glueOption = document.getElementById('glueMountOpt');
-    if (glueOption) glueOption.style.display = state.light ? 'none' : '';
-    if (glueRadio) glueRadio.disabled = state.light;
-    if (state.light && glueRadio && glueRadio.checked) {
-      glueRadio.checked = false;
-      var fixingsRadio = $('input[name="mount-method"][value="fixings"]');
-      if (fixingsRadio) fixingsRadio.checked = true;
-    }
-    state.mountMethod = glueRadio && glueRadio.checked ? 'glue' : 'fixings';
     var c = $('input[name="ctrl"]:checked');
     if (c) state.ctrl = c.value;
     var cl = $('input[name="clr"]:checked');
@@ -512,6 +499,7 @@
     updateFacetFrameCompatibility();
     updateRequiredAngleFrame();
     state.aluFrame = opt('alu-frame');
+    state.mountMethod=document.querySelector('input[name="mount-method"]:checked')?.value||'fixings';
     state.ledProfile = state.light && opt('led-profile');
   }
 
@@ -538,7 +526,7 @@
     var h2El = document.getElementById('height2');
     if (hEl && wEl) {
       var totalHeight = window.MirrorSize.read(hEl) || 0;
-      if (state.shape === 'semidouble') totalHeight += h2El ? (window.MirrorSize.read(h2El) || 0) : 0;
+      if (state.shape === 'semidouble') totalHeight += (h2El ? (window.MirrorSize.read(h2El) || 0) : 0) + (window.MirrorShelf ? window.MirrorShelf.height() : 0);
       window.MirrorSize.write(wEl, totalHeight / 2);
     }
   }
@@ -612,7 +600,7 @@
       if (lblH) lblH.textContent = window.MirrorSize.dimensions(h + ' + ' + h2 + ' мм');
     } else if (state.shape === 'semidouble') {
       var h2Semi = window.MirrorSize.read(document.getElementById('height2')) || 800;
-      var totalSemiH = h + h2Semi;
+      var totalSemiH = h + h2Semi + (window.MirrorShelf ? window.MirrorShelf.height() : 0);
       if (lblW) lblW.textContent = window.MirrorSize.dimensions(w + ' мм');
       if (lblH) lblH.textContent = window.MirrorSize.dimensions(h + ' + ' + h2Semi + ' = ' + totalSemiH + ' мм');
     } else {
@@ -629,7 +617,7 @@
       aspect = 1;
     } else if (state.shape === 'semidouble') {
       var h2Aspect = window.MirrorSize.read(document.getElementById('height2')) || 800;
-      aspect = w / (h + h2Aspect);
+      aspect = w / (h + h2Aspect + (window.MirrorShelf ? window.MirrorShelf.height() : 0));
     } else {
       aspect = w / h;
     }
@@ -757,7 +745,7 @@
       /* Один цельный полукруг, разделённый горизонтальным монтажным стыком.
          Подсветка проходит только по внешнему контуру всей композиции. */
       var h2SD = window.MirrorSize.read(document.getElementById('height2')) || 800;
-      var totalHSD = h + h2SD;
+      var totalHSD = h + h2SD + (window.MirrorShelf ? window.MirrorShelf.height() : 0);
       var fitSD = fitBox(w / totalHSD);
       var bwSD = fitSD.w;
       var bhSD = fitSD.h;
@@ -776,7 +764,11 @@
       content = '<path class="mirror-body" d="' + pathSD + '" fill="url(#glassGrad)" stroke="#2a3a4e" stroke-width="1" />';
       splitOverlay = '<line class="mirror-split-gap" x1="' + splitLeftXSD + '" y1="' + splitYSD + '" x2="' + rightSD + '" y2="' + splitYSD + '" stroke="#eeeae2" stroke-width="3.2" />' +
         '<line class="mirror-split-edge" x1="' + splitLeftXSD + '" y1="' + splitYSD + '" x2="' + rightSD + '" y2="' + splitYSD + '" stroke="#68736d" stroke-width="0.75" opacity="0.9" />';
-    } else if (shape === 'double') {
+      if (window.MirrorShelf && window.MirrorShelf.height()) {
+        var shelfGapSD=bhSD*window.MirrorShelf.height()/totalHSD;
+        splitOverlay='<rect x="'+xSD+'" y="'+splitYSD+'" width="'+bwSD+'" height="'+shelfGapSD+'" fill="#eeeae2" />';
+      }
+          } else if (shape === 'double') {
       var h2v = window.MirrorSize.read(document.getElementById('height2')) || 600;
       var totalH = parseFloat(h) + parseFloat(h2v);
       var aspectD = parseFloat(w) / totalH;
@@ -1112,7 +1104,7 @@
     if (sizeError) { rejectSize(sizeError, scrollResult !== false); return; }
     // Do not quote a sheet that cannot be supplied by either Stavropol tariff.
     if (window.MirrorLeadTime && window.MirrorLeadTime.isStandardEligible() === false) {
-      rejectSize('Недопустимый размер. Максимальный размер одного полотна — 300 × 200 см. Необходим индивидуальный расчёт.', scrollResult !== false);
+      rejectSize('Недопустимый размер. Максимальный размер одного полотна — 320 × 200 см. Необходим индивидуальный расчёт.', scrollResult !== false);
       return;
     }
     setSizeError('');
@@ -1135,10 +1127,11 @@
     var price;
 
     if (!state.light) {
-      /* Прямоугольник +100%, фигурные и скруглённые +110%. */
-      var meterExtra = 0;
+      /* Прямоугольное зеркало без подсветки: наценка 100%.
+         Для фигурных форм и скругления наценка 115%; для двух частей сохраняется прежняя ставка. */
+      var meterExtra = shapeMeterSurcharge(state.shape);
       var basePlain = area * unitMirrorPrice + edgePer * (PRICE.edge + meterExtra);
-      var plainMultiplier = state.shape === 'rect' ? 2 : state.shape === 'double' ? 1.8 : 2.1;
+      var plainMultiplier = state.shape === 'rect' ? 2 : state.shape === 'double' ? 1.8 : 2.15;
       if (state.facet === 'none' || state.facet === 'grind') {
         if (state.facet === 'grind') basePlain = area * unitMirrorPrice + edgePer * (FACET_RATES.grind + meterExtra);
         price = basePlain * plainMultiplier;
@@ -1174,6 +1167,8 @@
       /* Дополнительные расходы — без наценки */
       var ledRollsLight = Math.ceil(ledPer / PRICE.ledRollLen);
       var costLEDLight = ledRollsLight * PRICE.ledRoll;
+      var mountsLight = Math.ceil(ledPer / PRICE.mountStep);
+      var costMountsLight = mountsLight * PRICE.mount;
       var costBlockLight = PRICE.block;
       var costSwitchLight = PRICE.switch;
       var costDeliveryLight = (state.facet === 'none' || state.facet === 'grind') ? PRICE.delivery : PRICE.facetDelivery;
@@ -1185,7 +1180,7 @@
       }
 
       var extrasLight = costLEDLight + costBlockLight + costSwitchLight
-        + costDeliveryLight + costInstallLight;
+        + costMountsLight + costDeliveryLight + costInstallLight;
 
       price = baseCostLight + markupLight + extrasLight;
     }
@@ -1226,10 +1221,8 @@
       price *= 1.2;
     }
 
-    /* Сохраняем прежние 2% только для зеркал с подсветкой. */
-    if (state.light) price *= 1.02;
-    var fasteners = state.mountMethod === 'glue' && !state.light ? 0 : area > 1.5 ? 4 : area > 1.2 ? 3 : 2;
-    price += fasteners * 150;
+    /* Дополнительные 2% ко всем итоговым расчётам, до округления. */
+    price *= 1.02;
 
     /* Доставка по маршруту: базовая стоимость и километры сверх первых пяти. */
     var deliveryRoute=window.MirrorDelivery?window.MirrorDelivery.getRoute():null;
@@ -1253,6 +1246,15 @@
       window.MirrorSize.read(document.getElementById('height2'))||0,state.light);
     price += clientDelivery;
 
+    var shelf=window.MirrorShelf?window.MirrorShelf.read():null;
+    var glueMount=!!document.querySelector('input[name="mount-method"][value="glue"]:checked');
+    var regionalPrice;
+    try {
+      regionalPrice=window.MirrorStavropolPricing.calculate({shape:state.shape,width:w,height:h,height2:window.MirrorSize.read(document.getElementById('height2'))||0,shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,material:'silver',light:state.light,install:state.install,film:state.film,heat:state.heat,ledProfile:state.ledProfile,faceFrame:state.faceFrame,aluFrame:state.aluFrame,mountMethod:glueMount?'glue':'fixings',facet:state.facet,deliveryPrice:clientDelivery});
+      if(shelf&&shelf.total!==regionalPrice.totalHeight)throw Error('Проверьте общую высоту и размер нижней части.');
+    } catch(e){rejectSize(e.message,scrollResult!==false);return;}
+    price=regionalPrice.total;
+    state.aluFrame=regionalPrice.aluFrame;
     var sizeText = '';
     if (state.shape === 'circle') {
       sizeText = 'Ø ' + w + ' мм · ' + SHAPE_NAMES[state.shape];
@@ -1273,15 +1275,15 @@
     // Expose the existing unit calculation as service components. No new tariffs.
     // Installation and procurement are already included before the existing
     // percentage adjustments; customer delivery and frame trips are included after.
-    var serviceFactor=1.06*(state.light?1.02:1);
+    var serviceFactor=1.06*1.02;
     if(state.shape==='double')serviceFactor*=1+2000/16469.75;
     if(state.shape==='semidouble')serviceFactor*=1.2;
     var roundingFactor=1;
     var procurementBase=state.light?costDeliveryLight:
       (state.facet!=='none'&&state.facet!=='grind'?PRICE.facetDelivery:0);
-    var procurement=(procurementBase*serviceFactor+(state.faceFrame!=='none'?400:0)+(state.aluFrame?ANGLE_FRAME.purchaseTrip:0))*roundingFactor;
+    var procurement=regionalPrice.procurement;
     var installBase=state.install?(state.light?costInstallLight:((area<=2)?Math.max(2000,area*1300):area*1500)):0;
-    var installCharge=installBase*serviceFactor*roundingFactor;
+    var installCharge=regionalPrice.installation;
     var deliveryCharge=clientDelivery;
     if(window.onPersonalCalculation)window.onPersonalCalculation({total:price,rows:[
       {key:'mirror',sale:price-procurement-deliveryCharge-installCharge,cost:null,expense:'mirror'},
@@ -1290,11 +1292,11 @@
       {key:'installation',sale:installCharge,cost:null,expense:'install'}
     ],mirror:{carry:window.MirrorCarry?window.MirrorCarry.read():null,ledProfileTariffVersion:1,evoProfileTariffVersion:1,shape:state.shape,name:SHAPE_NAMES[state.shape],width:w,height:h,
       height2:window.MirrorSize.read(document.getElementById('height2'))||0,
-      size:window.MirrorSize.dimensions(sizeText.split(' · ')[0]),materialLabel:'Зеркало, 4 мм',leadTimeLabel:window.MirrorLeadTime?window.MirrorLeadTime.currentLabel():'до 10 дней',
+      size:window.MirrorSize.dimensions(sizeText.split(' · ')[0]),materialLabel:'Зеркало, 4 мм',leadTimeLabel:'до '+regionalPrice.productionDays+' дней',shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,supplier:regionalPrice.supplier,
       edge:state.facet,edgeLabel:state.facet==='none'?'полировка':FACET_LABELS[state.facet],
       light:state.light,ctrl:state.ctrl,clr:state.clr,film:state.film,heat:state.heat,
-      ledProfile:state.ledProfile,aluFrame:state.aluFrame,faceFrame:state.faceFrame,
-      install:state.install,delivery:state.delivery,mountMethod:state.mountMethod,fasteners:fasteners,region:'stavropol',estimate:false}});
+      ledProfile:state.ledProfile,aluFrame:regionalPrice.aluFrame,faceFrame:state.faceFrame,
+      install:state.install,delivery:state.delivery,region:'stavropol',estimate:false}});
 
     document.getElementById('r-size').textContent = window.MirrorSize.dimensions(sizeText);
 
