@@ -25,7 +25,7 @@
  single.onclick=function(){
   var valid=typeof form.reportValidity!=='function'||form.reportValidity();if(!valid)return;
   window.calculateMirrorInPlace();
-  var text=window.getMirrorSelectionText?window.getMirrorSelectionText():'';
+  var text=window.getMirrorSelectionCopyText?window.getMirrorSelectionCopyText():'';
   if(!document.getElementById('r-sum').textContent.match(/\d/))text='';
   copy(text,single,status);
  };
@@ -33,7 +33,7 @@
  if(price){price.setAttribute('role','button');price.tabIndex=0;price.title='Скопировать подробный расчёт';price.setAttribute('aria-label','Скопировать расчёт выбранного зеркала');price.addEventListener('click',function(){single.click();});price.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();single.click();}});}
  var send=document.getElementById('order-send');if(send){
   var all=button('copy-order','Скопировать заказ для клиента'),notice=document.createElement('p');notice.id='copy-order-status';notice.setAttribute('role','status');notice.style.fontSize='12px';send.before(all,notice);
-  all.onclick=function(){copy(window.getMirrorOrderText?window.getMirrorOrderText():'',all,notice);};
+  all.onclick=function(){copy(window.getMirrorOrderCopyText?window.getMirrorOrderCopyText():'',all,notice);};
   var summary=document.getElementById('order-summary');
   summary.addEventListener('click',function(e){if(e.target.closest('[data-copy-order]'))all.click();});
   summary.addEventListener('keydown',function(e){if(e.target.closest('[data-copy-order]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();all.click();}});
