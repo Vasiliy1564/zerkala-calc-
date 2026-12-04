@@ -89,7 +89,7 @@ function clientQuote(items,t){
    'Размер: '+window.MirrorSize.dimensions(m.size)+'.',
    'Полотно: '+m.materialLabel+', кромка — '+m.edgeLabel+'.',
    'Срок изготовления: '+(m.leadTimeLabel||'до 10 дней')+'.'];
-  if(m.light)lines.push('Подсветка: '+({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+', управление — '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl)+'.');
+  if(m.light)lines.push('Подсветка: '+({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+' свет. Управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl)+'.');
   else lines.push('Без подсветки.');
   if(m.aluFrame)lines.push('Каркас из алюминиевого уголка 1,5 мм.');
   if(m.film)lines.push('С бронеплёнкой.');
@@ -103,7 +103,8 @@ function clientQuote(items,t){
  });
  var p=breakdown(t);
  if(t.deliveryRequested)parts.push(t.deliveryPending?'Доставка: стоимость уточняется.':'Доставка: '+money(p.delivery)+'.');
- parts.push((t.carryPending||t.deliveryPending?'Предварительная стоимость: ':'Итого: ')+money(p.total)+'.');
+ if(items.length>1||t.installedCount||t.deliveryRequested||t.carryRequested||p.total!==list[0].mirrorPrice)
+  parts.push((t.carryPending||t.deliveryPending?'Предварительная стоимость: ':'Итого: ')+money(p.total)+'.');
  return parts.join('\n\n');
 }
 window.MirrorOrderView={entries:entries,quote:quote,clientQuote:clientQuote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows,payment:payment,paymentRows:paymentRows};
