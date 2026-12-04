@@ -57,19 +57,18 @@ function calculate(o){
  var edgeRate=supplier===STAS?(Number(rates.edge)||supplier.edge):(Number(rates.maximEdge)||supplier.edge);
  var facetExtra=FACET[facet];
  if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
- var glass=area*glassRate,edge=per*(edgeRate+facetExtra+(figured?(Number(rates.shapeExtra)||100):0));
+ var glass=area*glassRate,edge=per*(edgeRate+facetExtra+(figured?(Number(rates.shapeExtra)||95):0));
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
- var markup=light?(1+(Number(figured?rates.figuredLightMarkup:rates.lightMarkup)||(figured?160:150))/100):(1+(Number(figured?rates.plainMarkup:rates.rectPlainMarkup)||(figured?110:100))/100);
- var production=(glass+edge)*markup+led+mounting;
+ var markup=light?(1+(Number(rates.lightMarkup)||150)/100):(1+(Number(figured?rates.plainMarkup:rates.rectPlainMarkup)||100)/100);
+ var production=((glass+edge)*markup+led+mounting)*(figured?1.1:1);
  if(o.film)production+=area*200;
  if(o.heat)production+=2500;
  if(o.ledProfile&&light)production+=per*250;
  var installBase=o.install?(light?Math.max(2500,Math.max(2000,area*1300)+500):Math.max(2000,area*1300)):0;
- var frameDisabled=!!o.frameDisabled;
- var required=!frameDisabled&&!glue&&(full>=2000||(full>=1990&&w>=1010));
- var aluFrame=!glue&&!frameDisabled&&(required||!!o.aluFrame),angleBars=aluFrame?bars(shape,w,h,h2,per):0;
+ var required=(full>=2000||w>1000)&&!glue;
+ var aluFrame=!glue&&(required||!!o.aluFrame),angleBars=aluFrame?bars(shape,w,h,h2,per):0;
  var angleTrip=aluFrame&&supplier===MAXIM?(Number(rates.frameTrip)||ANGLE.trip):0;
  var glassTrip=supplier===MAXIM?(Number(rates.maximTrip)||1000):0;
  var framePurchase=angleBars*3*(Number(rates.aluFrameRate)||ANGLE.rate);
@@ -77,10 +76,10 @@ function calculate(o){
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
  var faceFrameCost=faceFrameBars*(o.faceFrame==='gold'?800:400)*2;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
- var factor=1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100,installation=installBase*factor;
+ var factor=(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
- var total=(production+installBase+framePurchase+procurement+delivery)*factor;
+ var total=(production+installBase)*factor+framePurchase+procurement+delivery;
  return {total:total,glassCost:glass,edgeCost:edge,ledCost:led,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
 var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};

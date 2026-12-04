@@ -4,7 +4,7 @@
   function discountedQuote(text, percent) {
     var rate = Number(percent);
     if (!text || !Number.isFinite(rate) || rate <= 0 || rate > 100) return text;
-    var simple = /(^|\n)(Итого|Зеркало [^\n]+) — ([\d\s\u00a0\u202f]+) ₽(?=\n|$)/g;
+    var simple = /(^|\n)(Итого|Предварительный итог|Зеркало [^\n]+) — ([\d\s\u00a0\u202f]+) ₽(?=\n|$)/g;
     var simpleMatch, lastSimple;
     while ((simpleMatch = simple.exec(text))) lastSimple = simpleMatch;
     if (lastSimple) {

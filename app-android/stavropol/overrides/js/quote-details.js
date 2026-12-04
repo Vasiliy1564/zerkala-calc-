@@ -73,13 +73,35 @@ function quote(items,t,title){
 }
 function clientQuote(items,t){
  if(!items.length||t.mixedRegions||t.needsQuote)return '';
- var list=entries(items,t),lines=[];
- if(items.length===1)return 'Зеркало '+window.MirrorSize.dimensions(items[0].data.mirror.size)+' — '+money(t.total);
- list.forEach(function(entry){lines.push('Зеркало '+window.MirrorSize.dimensions(entry.item.data.mirror.size)+' — '+money(entry.display));});
- lines.push('Итого — '+money(t.total));
+ var list=entries(items,t),p=breakdown(t),lines=[];
+ list.forEach(function(entry){
+  var m=entry.item.data.mirror,size=window.MirrorSize.dimensions(m.size),title='Зеркало '+size;
+  if(entry.item.qty>1)title+=' · '+entry.item.qty+' шт.';
+  lines.push(title+' — '+money(entry.mirrorPrice));
+  var included=[];
+  if(m.materialLabel)included.push(m.materialLabel);
+  if(m.edgeLabel)included.push('кромка: '+m.edgeLabel.toLowerCase());
+  if(m.light){included.push('LED-подсветка');if(m.clr)included.push(({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+' свет');if(m.ctrl)included.push('управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl));}
+  if(m.film)included.push('бронеплёнка');
+  if(m.heat)included.push('подогрев');
+  if(m.aluFrame)included.push('каркас из алюминиевого уголка 1,5 мм');
+  if(m.ledProfile)included.push('лента в профиле');
+  if(m.faceFrame&&m.faceFrame!=='none')included.push('лицевая рама: '+({black:'чёрная',white:'белая',gold:'золотая'}[m.faceFrame]||m.faceFrame));
+  if(m.mirrorOptions&&window.MirrorCalcOptions){var sand=window.MirrorCalcOptions.sandLabel(m.mirrorOptions);if(sand)included.push('пескоструй: '+sand);}
+  if(m.shelfHeight)included.push('место под полку '+(m.shelfHeight/10)+' см');
+  if(included.length)lines.push('В стоимость зеркала входит: '+included.join(', ')+'.');
+ });
+ if(t.installedCount)lines.push('Установка — '+money(p.installation));
+ if(t.deliveryRequested)lines.push('Доставка — '+(t.deliveryPending?'уточняется':money(p.delivery)));
+ if(t.carryRequested)lines.push('Подъём — '+(t.carryPending?'уточняется':money(p.carry)));
+ var totalLabel=t.deliveryPending||t.carryPending?'Предварительный итог':t.installedCount?'Зеркало с установкой':'Итого';
+ if(t.deliveryRequested&&!t.deliveryPending)totalLabel=t.installedCount?'Зеркало с установкой и доставкой':'Зеркало с доставкой';
+ lines.push(totalLabel+' — '+money(p.total));
  return lines.join('\n');
 }
-window.MirrorOrderView={entries:entries,quote:quote,clientQuote:clientQuote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows};
+function payment(t){if(!t||t.needsQuote||t.mixedRegions||!Number.isFinite(Number(t.total))||Number(t.total)<0)return null;var total=Math.round(Number(t.total)),deposit=Math.round(total*.7);return {deposit:deposit,balance:total-deposit,preliminary:!!(t.deliveryPending||t.carryPending)};}
+function paymentRows(t){var x=payment(t);if(!x)return '';if(!document.getElementById('mirror-payment-summary-style')){var style=document.createElement('style');style.id='mirror-payment-summary-style';style.textContent='.payment-summary{margin:14px 0 4px;padding:14px 16px;border:1px solid rgba(160,138,102,.36);border-radius:12px;background:rgba(195,160,102,.1)}.payment-summary-title{margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.payment-summary-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}.payment-summary-line strong{font-size:17px;white-space:nowrap}';document.head.appendChild(style);}return '<div class="payment-summary" role="group" aria-label="Условия оплаты"><div class="payment-summary-title">Оплата заказа</div><div class="payment-summary-line"><span>Предоплата 70%</span><strong>'+money(x.deposit)+'</strong></div><div class="payment-summary-line"><span>Остаток 30%</span><strong>'+money(x.balance)+'</strong></div></div>';}
+window.MirrorOrderView={entries:entries,quote:quote,clientQuote:clientQuote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows,payment:payment,paymentRows:paymentRows};
 })();
 
 
