@@ -47,6 +47,7 @@ function render(){
 }
 window.onPersonalCalculation=function(data){current=data&&data.mirror?JSON.parse(JSON.stringify(data)):null;if(!current){selectedPrices.hidden=true;selectedPrices.innerHTML='';}};
 window.getMirrorSelectionText=function(){var qty=quantity();if(!current||!qty)return '';var selected=[{qty:qty,data:current}];return window.MirrorOrderView.quote(selected,window.MirrorOrderPricing.calculate(selected,{}),'Расчёт выбранного зеркала');};
+window.getMirrorSelectionCopyText=function(){var qty=quantity();if(!current||!qty)return '';var selected=[{qty:qty,data:current}];return window.MirrorOrderView.clientQuote(selected,window.MirrorOrderPricing.calculate(selected,{}));};
 function resetEdit(){editing=-1;$('order-add').textContent='Добавить в корзину';cancel.hidden=true;}
 function edit(index){
  var item=items[index],m=item.data.mirror;if(window.MirrorCarry)window.MirrorCarry.restore(m.carry);
@@ -71,6 +72,7 @@ $('order-items').addEventListener('change',function(e){if(!e.target.matches('[da
 $('order-calculate').onclick=function(){render();$('order-summary').scrollIntoView({behavior:'smooth',block:'center'});};
 $('order-clear').onclick=function(){if(window.confirm('Очистить все зеркала в заказе?')){items=[];resetEdit();render();$('order-status').textContent='Заказ очищен.';}};
 window.getMirrorOrderText=function(){return window.MirrorOrderView.quote(items,calculate(),'Заказ зеркал');};
+window.getMirrorOrderCopyText=function(){return window.MirrorOrderView.clientQuote(items,calculate());};
 $('order-send').onclick=function(){var text=window.getMirrorOrderText();if(text)window.open('https://max.ru/u/f9LHodD0cOLbb_I_NfS4ans5ICo43Baa1UqtWuFJuR82JHYzk0Y3OhzIpvI?text='+encodeURIComponent(text),'_blank','noopener');};
 $('order-send-mikhail').onclick=function(){var text=window.getMirrorOrderText();if(text)window.open('https://max.ru/u/f9LHodD0cOJfR3SWfCr0PAAJnlcPjnyOzhZYPpAWjhF-csqm7yrpZdJDnBQ?text='+encodeURIComponent(text),'_blank','noopener');};
 try{var saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))items=saved.filter(function(item){return item&&Number.isInteger(item.qty)&&item.qty>0&&item.qty<=999&&item.data&&item.data.mirror&&Array.isArray(item.data.rows)&&Number.isFinite(item.data.total);});}catch(e){items=[];}resetEdit();render();
