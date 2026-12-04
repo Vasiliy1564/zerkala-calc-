@@ -66,7 +66,14 @@ function quote(items,t,title){
 
  return lines.join('\n');
 }
-window.MirrorOrderView={entries:entries,quote:quote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows};
+function clientQuote(items,t){
+ if(!items.length||t.mixedRegions||t.needsQuote)return '';
+ var list=entries(items,t),lines=[];
+ list.forEach(function(entry,i){var m=entry.item.data.mirror,size=m.size&&window.MirrorSize?window.MirrorSize.dimensions(m.size):'';lines.push((items.length>1?(i+1)+'. ':'')+(m.name||'Зеркало')+(entry.item.qty>1?' — '+entry.item.qty+' шт.':'')+(size?' · '+size:'')+' — '+money(entry.display));});
+ if(items.length>1)lines.push('Итого: '+money(t.total));
+ return lines.join('\n');
+}
+window.MirrorOrderView={entries:entries,quote:quote,clientQuote:clientQuote,itemText:itemText,money:money,deliveryText:deliveryText,breakdown:breakdown,priceRows:priceRows};
 })();
 
 
