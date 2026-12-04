@@ -1,130 +1,85 @@
-/* Stavropol prices copied from the active zerkalo-calc-v2 calculator, 2026-11-21.
-   Presentation is intentionally independent of supplier pricing and site design. */
+/* Stavropol customer pricing. Dimensions are millimetres; amounts are roubles. */
 (function(root){
 'use strict';
-var BASE={mirror:1500,edge:150,markup:1.5,ledRoll:700,ledRollLen:5,block:500,switch:500,mount:50,mountStep:2,delivery:300,facetDelivery:1000};
-var FACETS={none:150,grind:200,'10':200,'20':250,'25':300};
-var ANGLE={barLength:3000,rate:80,trip:500};
-var SUPPORTED={rect:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
-function shapeExtra(shape){return ['circle','oval','capsule','semicircle','semidouble'].indexOf(shape)>=0?95:0;}
-function sizeExtra(w,h){var n=Math.max(w,h);return n<=2000?0:n<=2500?1200:3000;}
-function perimeter(shape,w,h,h2){
- var totalH=h+(/double/.test(shape)?h2:0);
+var STAS={long:2500,short:1600,glass:1650,edge:150,days:7};
+var MAXIM={long:3200,short:2000,glass:1550,edge:90,days:10};
+var ANGLE={barLength:3000,rate:100,trip:500};
+var FACET={none:0,grind:50,'10':50,'20':100,'25':150};
+var SHAPES={rect:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
+function fit(w,h,s){return Math.max(w,h)<=s.long&&Math.min(w,h)<=s.short;}
+function perimeter(shape,w,h,h2,gap){
+ var full=h+(shape==='double'||shape==='semidouble'?h2:0)+gap;
  if(shape==='circle')return Math.PI*w/1000;
- if(shape==='capsule'){var a=Math.min(w,h),b=Math.max(w,h);return (Math.PI*a+2*(b-a))/1000;}
- if(shape==='oval'){var a=w/2,b=h/2,q=Math.pow(a-b,2)/Math.pow(a+b,2);return Math.PI*(a+b)*(1+3*q/(10+Math.sqrt(4-3*q)))/1000;}
+ if(shape==='oval'){var a=w/2,b=h/2,q=((a-b)/(a+b))**2;return Math.PI*(a+b)*(1+3*q/(10+Math.sqrt(4-3*q)))/1000;}
+ if(shape==='capsule'){var short=Math.min(w,h),long=Math.max(w,h);return (Math.PI*short+2*(long-short))/1000;}
  if(shape==='semicircle'||shape==='semidouble'){
-  var r=totalH/2,v=Math.PI*r+totalH;
-  if(shape==='semidouble')v+=2*(r+Math.sqrt(Math.max(0,r*r-Math.pow(h-r,2))));
-  return v/1000;
- }
- return 2*(w+totalH+(shape==='double'?w:0))/1000;
-}
-function minimumBars(pieces,barLength){
- pieces=pieces.filter(function(n){return n>0;}).sort(function(a,b){return b-a;});
- if(!pieces.length)return 0;
- var bins=[],best=pieces.length;
- function pack(i){
-  if(i===pieces.length){best=Math.min(best,bins.length);return;}
-  if(bins.length>=best)return;
-  var seen={};
-  for(var j=0;j<bins.length;j++){
-   if(seen[bins[j]]||bins[j]+pieces[i]>barLength)continue;
-   seen[bins[j]]=true;bins[j]+=pieces[i];pack(i+1);bins[j]-=pieces[i];
+  var radius=full/2,edge=Math.PI*radius+full;
+  if(shape==='semidouble'){
+   if(gap){
+    // The waste removes the curved and straight sides; two cut edges remain.
+    var start=Math.acos(1-2*h/full),end=Math.acos(1-2*(h+gap)/full);
+    edge-=radius*(end-start)+gap;
+    for(var y of [h,h+gap]){
+     var norm=(y-radius)/radius;
+     edge+=w*Math.sqrt(Math.max(0,1-norm*norm));
+    }
+   }else edge+=2*w*Math.sqrt(Math.max(0,1-((h-radius)/radius)**2));
   }
-  bins.push(pieces[i]);pack(i+1);bins.pop();
+  return edge/1000;
  }
- pack(0);return best;
+ return (shape==='double'?2*(2*w+h+h2):2*(w+h))/1000;
 }
-function segment(side,barLength,pieces){
- side=Math.max(0,Math.round(side));
- while(side>0){var piece=Math.min(side,barLength);pieces.push(piece);side-=piece;}
-}
-function angleBars(shape,w,h,h2,per){
+function bars(shape,w,h,h2,per){
  if(shape!=='rect'&&shape!=='rounded'&&shape!=='double')return Math.ceil(per*1000/ANGLE.barLength);
- var sides=shape==='double'?[w,w,w,w,h,h,h2,h2]:[w,w,h,h],pieces=[];
- sides.forEach(function(side){segment(side,ANGLE.barLength,pieces);});
- return minimumBars(pieces,ANGLE.barLength);
+ var sides=shape==='double'?[w,w,h,h,w,w,h2,h2]:[w,w,h,h],bins=[];
+ sides.sort(function(a,b){return b-a;});
+ sides.forEach(function(side){while(side>0){var piece=Math.min(side,3000),slot=bins.findIndex(function(x){return x+piece<=3000;});if(slot<0)bins.push(piece);else bins[slot]+=piece;side-=piece;}});
+ return bins.length;
 }
-function frontFrameBars(shape,w,h,h2){
- var usable=2700,pieces=[];
- if(shape==='rect'||shape==='double'){
-  var sides=shape==='double'?[w,w,h,h,w,w,h2,h2]:[w,w,h,h];
-  sides.forEach(function(side){segment(side,usable,pieces);});
-  return minimumBars(pieces,usable);
- }
- return Math.ceil((perimeter(shape,w,h,h2)*1000-0.000001)/usable);
-}
-function calc(input){
- var o=input||{},shape=o.shape,w=Number(o.width),h=Number(o.height),h2=Number(o.height2)||0;
- if(!SUPPORTED[shape])throw Error('Для выбранной формы нужна индивидуальная смета по Ставрополю.');
- if(o.material&&o.material!=='silver')throw Error('Для этого полотна нет подтверждённой ставропольской цены. Уточните стоимость у мастера.');
- if(o.sand&&o.sand!=='none')throw Error('Стоимость рисунка или световых полос уточняется по эскизу.');
- var facet=String(o.facet===undefined?'none':o.facet);
- if(facet==='0')facet='none';
- if(!Object.prototype.hasOwnProperty.call(FACETS,facet))throw Error('Для выбранного фацета пока нет ставропольского тарифа.');
- var split=shape==='double'||shape==='semidouble';
- if(!(w>=300 && (split?h>=10&&h2>=10:h>=300)))throw Error(split?'Укажите ширину от 30 см и высоту каждой части от 1 см.':'Размер цельного полотна должен быть от 30 см по каждой стороне.');
+function calculate(o){
+ o=o||{};var shape=o.shape,w=Number(o.width),h=Number(o.height),h2=Number(o.height2)||0;
+ if(!SHAPES[shape])throw Error('Для этой формы требуется индивидуальный расчёт.');
+ if(o.material&&o.material!=='silver')throw Error('Для этого полотна требуется индивидуальный расчёт.');
+ if(o.sand&&o.sand!=='none')throw Error('Пескоструйный рисунок рассчитывается по эскизу.');
  if(shape==='circle')h=w;
- var totalH=h+(/double/.test(shape)?h2:0),area=w*totalH/1000000,per=2*(w+totalH)/1000;
- if(shape==='circle'){area=w*w/1000000;per=4*w/1000;}
- if(shape==='double'){area=w*totalH/1000000;per=2*(w+totalH)/1000;}
- var fit=function(a,b,longSide,shortSide){return Math.min(a,b)<=shortSide&&Math.max(a,b)<=longSide;};
- // Supplier formats are limits for EACH manufactured piece, not the assembled composition.
- var pieces=[{w:w,h:h}];if(shape==='double'||shape==='semidouble')pieces.push({w:w,h:h2});
- var eligibleExpress=pieces.every(function(piece){return fit(piece.w,piece.h,2500,1600);});
- var eligibleStandard=pieces.every(function(piece){return fit(piece.w,piece.h,3000,2000);});
- if(!eligibleStandard)throw Error('Максимальный формат одного полотна — 300 × 200 см. Для большего размера нужна индивидуальная смета.');
- if(o.leadTime==='express'&&!eligibleExpress)throw Error('До 7 дней доступно только для полотна не больше 250 × 160 см. Выберите до 10 дней.');
- var quick=o.leadTime==='standard'?false:eligibleExpress;
- var supplierRate=quick?1650:BASE.mirror;
- var leadTime=quick?'express':'standard',productionDays=quick?7:10;
- var light=!!o.light,install=!!o.install,glue=!light&&o.mountMethod==='glue',multiplier=1.06*(light?1.02:1);
- if(shape==='double')multiplier*=1+2000/16469.75;
- if(shape==='semidouble')multiplier*=1.2;
- var edgeCost=per*(FACETS[facet]+(light?shapeExtra(shape):0)),baseCost=area*supplierRate+edgeCost;
- var deliveryFromSupplier=0,installationBase=0,price=0;
- var normalInstall=(area<=2)?Math.max(2000,area*1300):area*1500;
- if(!light){
-  price=baseCost*(shape==='rect'?2:shape==='double'?1.8:2.1);
-  if(facet!=='none'&&facet!=='grind'){deliveryFromSupplier=BASE.facetDelivery;price+=deliveryFromSupplier;}
-  if(install){installationBase=normalInstall;price+=installationBase;}
- } else {
-  deliveryFromSupplier=facet==='none'||facet==='grind'?BASE.delivery:BASE.facetDelivery;
-  if(install)installationBase=Math.max(2500,normalInstall+500);
-  price=baseCost*(shape==='rect'||shape==='double'?1+BASE.markup:2.6)+Math.ceil(per/BASE.ledRollLen)*BASE.ledRoll+
-    BASE.block+BASE.switch+
-    deliveryFromSupplier+installationBase;
- }
- price+=sizeExtra(w,totalH);
- if(o.film)price+=area*200;
- if(o.heat)price+=2500;
- if(o.ledProfile&&light)price+=per*250;
- price*=multiplier;
- var fasteners=glue?0:area>1.5?4:area>1.2?3:2;
- var fastenerCharge=fasteners*150;
- price+=fastenerCharge;
+ var split=shape==='double'||shape==='semidouble';
+ var gap=shape==='semidouble'?Number(o.shelfHeight)||0:0;
+ if(!Number.isFinite(w)||!Number.isFinite(h)||!Number.isFinite(h2)||!Number.isFinite(gap)||w<300||h<300||(split&&h2<300)||gap<0)throw Error('Размер каждой цельной части должен быть от 30 см.');
+ if(gap&&(!Number.isFinite(Number(o.shelfWidth))||Number(o.shelfWidth)<300||Number(o.shelfWidth)>w))throw Error('Ширина полки должна быть от 30 см до ширины зеркала.');
+ var full=h+(split?h2:0)+gap;
+ var pieces=split&&!gap?[[w,h],[w,h2]]:[[w,full]];
+ var supplier=pieces.every(function(p){return fit(p[0],p[1],STAS);})?STAS:MAXIM;
+ if(!pieces.every(function(p){return fit(p[0],p[1],supplier);}))throw Error('Размер заготовки превышает 320 × 200 см. Нужен индивидуальный расчёт.');
+ var area=w*full/1e6,per=perimeter(shape,w,h,h2,gap),figured=shape!=='rect'&&shape!=='double';
+ var facet=String(o.facet===undefined?'none':o.facet);if(facet==='0')facet='none';
+ if(!Object.prototype.hasOwnProperty.call(FACET,facet))throw Error('Уточните обработку кромки.');
+ var rates=o.rates||{},glassRate=supplier===STAS?(Number(rates.mirror)||supplier.glass):(Number(rates.maximMirror)||supplier.glass);
+ var edgeRate=supplier===STAS?(Number(rates.edge)||supplier.edge):(Number(rates.maximEdge)||supplier.edge);
+ var facetExtra=FACET[facet];
+ if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
+ var glass=area*glassRate,edge=per*(edgeRate+facetExtra+(figured?(Number(rates.shapeExtra)||95):0));
+ var light=!!o.light,glue=!light&&o.mountMethod==='glue';
+ var mounting=glue?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
+ var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
+ var markup=light?(1+(Number(rates.lightMarkup)||150)/100):(1+(Number(figured?rates.plainMarkup:rates.rectPlainMarkup)||100)/100);
+ var production=((glass+edge)*markup+led+mounting)*(figured?1.1:1);
+ if(o.film)production+=area*200;
+ if(o.heat)production+=2500;
+ if(o.ledProfile&&light)production+=per*250;
+ var installBase=o.install?(light?Math.max(2500,Math.max(2000,area*1300)+500):Math.max(2000,area*1300)):0;
+ var required=(full>=2000||w>1000)&&!glue;
+ var aluFrame=!glue&&(required||!!o.aluFrame),angleBars=aluFrame?bars(shape,w,h,h2,per):0;
+ var angleTrip=aluFrame&&supplier===MAXIM?(Number(rates.frameTrip)||ANGLE.trip):0;
+ var glassTrip=supplier===MAXIM?(Number(rates.maximTrip)||1000):0;
+ var framePurchase=angleBars*3*(Number(rates.aluFrameRate)||ANGLE.rate);
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
- var frontBars=0;
- if(frontFrame){
-  if(shape!=='rect'&&shape!=='double')throw Error('Лицевая алюминиевая рама доступна только для прямоугольных зеркал.');
-  frontBars=frontFrameBars(shape,w,h,h2);
-  var framePurchase=frontBars*500;
-  price+=framePurchase+Math.max(1500,framePurchase)+400;
- }
- var required=totalH>=2000||w>1000,aluFrame=!glue&&!o.omitAluFrame&&(required||!!o.aluFrame),aluminumBars=0;
- if(aluFrame){aluminumBars=angleBars(shape,w,h,h2,per);price+=aluminumBars*3*ANGLE.rate+ANGLE.trip;}
- if(light)price+=root.MirrorEvoProfile.charge(shape,w,h,h2,true);
+ if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=Math.ceil(per/2.7)*500+1500+400;}
+ var factor=(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
+ var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
- price+=delivery;
- var procurement=deliveryFromSupplier*multiplier+(frontFrame?400:0)+(aluFrame?ANGLE.trip:0);
- var installation=installationBase*multiplier;
- return {total:price,area:area,perimeter:per,totalHeight:totalH,requiredFrame:required,leadTime:leadTime,productionDays:productionDays,supplierRate:supplierRate,eligibleExpress:eligibleExpress,
-  aluFrame:aluFrame,angleBars:aluminumBars,angleCharge:aluFrame?aluminumBars*3*ANGLE.rate+ANGLE.trip:0,
-  fasteners:fasteners,fastenerCharge:fastenerCharge,mountMethod:glue?'glue':'fixings',
-  faceFrameBars:frontBars,facet:facet,delivery:delivery,procurement:procurement,installation:installation,
-  mirror:price-delivery-procurement-installation,serviceFactor:multiplier,roundingFactor:1};
+ var total=(production+installBase)*factor+framePurchase+procurement+delivery;
+ return {total:total,glassCost:glass,edgeCost:edge,ledCost:led,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
-var api={calculate:calc,angleBars:angleBars,frontFrameBars:frontFrameBars,constants:{base:BASE,angle:ANGLE}};
+var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MirrorStavropolPricing=api;
 })(typeof window==='object'?window:globalThis);
