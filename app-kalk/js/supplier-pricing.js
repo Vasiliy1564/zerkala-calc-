@@ -157,12 +157,12 @@ function purchasingTrip(width,height){
 }
 // Обязательное усиление и крепления, правила владельца от 17.11.2026.
 var REINF={angle:{label:'уголок 20×20×1,5 мм',rate:170},tube:{label:'труба 20×20×2 мм',rate:370}};
-function rearProfile(kind,shape,width,height,height2){
+function rearProfile(kind,shape,width,height,height2,light){
  var w=Number(width),h=shape==='circle'?w:Number(height);
  if(shape==='double'||shape==='semidouble')h+=Number(height2||0);
  kind=Math.max(w,h)>2500?'tube':'angle';
- var metres=2*(w+h)/1000;
- return {metres:metres,cost:metres*REINF[kind].rate,kind:kind};
+ var metres=2*(w+h)/1000,rate=kind==='angle'&&light?70:REINF[kind].rate;
+ return {metres:metres,cost:metres*rate,kind:kind,rate:rate};
 }
 function reinforcementKind(choice,shape,width,height,height2){
  var w=Number(width),h=shape==='circle'?w:Number(height);
@@ -201,7 +201,7 @@ function refreshHardwareCalculation(data){
  var oldRear=oldKind==='none'?0:Math.round(per*(oldKind==='tube'?366.5:141)+300);
  var oldFrame=0;
  if(m.faceFrame&&m.faceFrame!=='none')oldFrame=frameStock(m.shape,w,h,h2).bars*({white:396,black:373,gold:315}[m.faceFrame]||0)+({white:600,black:600,gold:990}[m.faceFrame]||0);
- var rear=rearProfile(null,m.shape,w,h,h2),mounts=rearMounts(m.shape,w,h,h2),frame=faceFrame(m.shape,w,h,h2,m.faceFrame);
+ var rear=rearProfile(null,m.shape,w,h,h2,m.light),mounts=rearMounts(m.shape,w,h,h2),frame=faceFrame(m.shape,w,h,h2,m.faceFrame);
  var delta=rear.cost+mounts.cost+frame.cost-oldRear-oldFrame;
  var rows=data.rows.map(function(row){return row.key==='mirror'?Object.assign({},row,{sale:row.sale+delta}):Object.assign({},row);});
  return Object.assign({},data,{rows:rows,total:data.total+delta,mirror:Object.assign({},m,{hardwareTariffVersion:1,reinf:rear.kind})});

@@ -1047,7 +1047,7 @@
     var glueMount = !!document.querySelector('input[name="mount-method"][value="glue"]:checked');
     var reinfKind = glueMount ? 'none' : window.MirrorSupplierPricing.reinforcementKind(state.reinf, state.shape, w, h, h2);
     if (!glueMount) {
-      price += window.MirrorSupplierPricing.rearProfile(reinfKind, state.shape, w, h, h2).cost;
+      price += window.MirrorSupplierPricing.rearProfile(reinfKind, state.shape, w, h, h2, state.light).cost;
       price += window.MirrorSupplierPricing.rearMounts(state.shape, w, h, h2).cost;
     }
     var profileTrip = 500;

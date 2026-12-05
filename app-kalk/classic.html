@@ -284,14 +284,14 @@ function markup(light,shape){return rectangular(shape)?(light?1.5:1):(light?1.6:
 function purchasingTrip(width,height){
  var mm=Math.max(Number(width),Number(height));return mm<=1800?500:mm<=2000?1400:mm<=2500?2100:2600;
 }
-// Усиление сзади (опция): уголок 20×20×1,5 — 141 ₽/м, труба 20×20×2 — 366,5 ₽/м, плюс 300 ₽ за поездку.
+// Усиление сзади: уголок 70 ₽/м для зеркал с подсветкой, прежний тариф без LED; труба 366,5 ₽/м, плюс поездка.
 var REINF={angle:{label:'уголок 20×20×1,5 мм',rate:141},tube:{label:'труба 20×20×2 мм',rate:366.5}};
-function rearProfile(kind,shape,width,height,height2){
+function rearProfile(kind,shape,width,height,height2,light){
  var t=REINF[kind];if(!t)return {metres:0,cost:0};
  var w=Number(width),h=shape==='circle'?w:Number(height);
  if(shape==='double'||shape==='semidouble')h+=Number(height2||0);
- var metres=2*(w+h)/1000;
- return {metres:metres,cost:Math.round(metres*t.rate+300)};
+ var metres=2*(w+h)/1000,rate=kind==='angle'&&light?70:t.rate;
+ return {metres:metres,cost:Math.round(metres*rate+300),rate:rate};
 }
 function reinforcementKind(choice,shape,width,height,height2){
  var w=Number(width),h=shape==='circle'?w:Number(height);
@@ -712,7 +712,7 @@ function compute(s){
  var longer=Math.max(sides[0],sides[1]),shorter=Math.min(sides[0],sides[1]);
  var trip=SP.purchasingTrip(longer,shorter);price+=trip;
  var reinfKind=SP.reinforcementKind(s.reinf,shape,w,h,h2);
- var rearProf=SP.rearProfile(reinfKind,shape,w,h,h2).cost;price+=rearProf;
+ var rearProf=SP.rearProfile(reinfKind,shape,w,h,h2,light).cost;price+=rearProf;
  var install=s.install?(function(b){return light?Math.max(2500,b+500):b;})(q.area<=2?Math.max(2000,q.area*1300):q.area*1500)*(1.06*1.02*(s.shape==='double'?1+2000/16469.75:s.shape==='semidouble'?1.2:1))+300+q.area*150:0;price+=install;
  var wantDelivery=s.delivery||s.install;
  var km=num(s.km);kmValue=km>0?km:null;
