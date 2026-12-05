@@ -52,20 +52,22 @@ function calculate(o){
  var supplier=pieces.every(function(p){return fit(p[0],p[1],STAS);})?STAS:MAXIM;
  if(!pieces.every(function(p){return fit(p[0],p[1],supplier);}))throw Error('Размер заготовки превышает 320 × 200 см. Нужен индивидуальный расчёт.');
  var area=w*full/1e6,per=perimeter(shape,w,h,h2,gap),figured=shape!=='rect'&&shape!=='double';
+ // Фигурную деталь считаем из прямоугольной заготовки; обработка по её периметру.
+ var edgePer=figured?2*(w+full)/1000:per;
  var facet=String(o.facet===undefined?'none':o.facet);if(facet==='0')facet='none';
  if(!Object.prototype.hasOwnProperty.call(FACET,facet))throw Error('Уточните обработку кромки.');
  var rates=o.rates||{},glassRate=supplier===STAS?(Number(rates.mirror)||supplier.glass):(Number(rates.maximMirror)||supplier.glass);
- var edgeRate=supplier===STAS?(Number(rates.edge)||supplier.edge):(Number(rates.maximEdge)||supplier.edge);
+ var edgeRate=figured?(Number(rates.edge)||STAS.edge):(supplier===STAS?(Number(rates.edge)||supplier.edge):(Number(rates.maximEdge)||supplier.edge));
  var facetExtra=FACET[facet];
  if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
- var glass=area*glassRate,edge=per*(edgeRate+facetExtra+(figured?(Number(rates.shapeExtra)||95):0));
+ var glass=area*glassRate,edge=edgePer*(edgeRate+facetExtra);
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
- var markup=light?(1+(Number(rates.lightMarkup)||150)/100):(1+(Number(figured?rates.plainMarkup:rates.rectPlainMarkup)||100)/100);
- var production=((glass+edge)*markup+led+mounting)*(figured?1.1:1);
+ var markup=figured?(1+(Number(rates.figuredMarkup)||165)/100):(light?(1+(Number(rates.lightMarkup)||150)/100):(1+(Number(rates.rectPlainMarkup)||100)/100));
+ var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;
  var floatingLightCost=o.floatingLight?area*1600:0;
  if(o.heat)production+=2500;
@@ -84,7 +86,7 @@ function calculate(o){
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
  var total=(production+installBase)*factor+framePurchase+procurement+delivery+floatingLightCost;
- return {total:total,glassCost:glass,edgeCost:edge,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
+ return {total:total,glassCost:glass,edgeCost:edge,edgePerimeter:edgePer,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
 var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MirrorStavropolPricing=api;
