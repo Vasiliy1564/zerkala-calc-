@@ -5,11 +5,12 @@ var STAS={long:2500,short:1600,glass:1650,edge:150,days:7};
 var MAXIM={long:3200,short:2000,glass:1550,edge:90,days:10};
 var ANGLE={barLength:3000,rate:100,trip:500};
 var FACET={none:0,grind:50,'10':50,'20':100,'25':150};
-var SHAPES={rect:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
+var SHAPES={rect:1,arch:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
 function fit(w,h,s){return Math.max(w,h)<=s.long&&Math.min(w,h)<=s.short;}
 function perimeter(shape,w,h,h2,gap){
  var full=h+(shape==='double'||shape==='semidouble'?h2:0)+gap;
  if(shape==='circle')return Math.PI*w/1000;
+ if(shape==='arch'){var radius=w/2;if(h<radius)throw Error('Для арочного зеркала высота должна быть не меньше половины ширины.');return (Math.PI*radius+2*(h-radius)+w)/1000;}
  if(shape==='oval'){var a=w/2,b=h/2,q=((a-b)/(a+b))**2;return Math.PI*(a+b)*(1+3*q/(10+Math.sqrt(4-3*q)))/1000;}
  if(shape==='capsule'){var short=Math.min(w,h),long=Math.max(w,h);return (Math.PI*short+2*(long-short))/1000;}
  if(shape==='semicircle'||shape==='semidouble'){
