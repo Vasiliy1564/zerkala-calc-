@@ -857,7 +857,12 @@
     var edgePer;
     var ledPer;
 
-    if (shape === 'rect' || shape === 'rounded' || shape === 'arch' || shape === 'curved') {
+    if (shape === 'arch') {
+      area = (w * h) / 1000000;
+      var archRadius = w / 2;
+      per = (Math.PI * archRadius + 2 * (h - archRadius) + w) / 1000;
+      maxD = Math.max(w, h);
+    } else if (shape === 'rect' || shape === 'rounded' || shape === 'curved') {
       area = (w * h) / 1000000;
       per = 2 * (w + h) / 1000;
       maxD = Math.max(w, h);
