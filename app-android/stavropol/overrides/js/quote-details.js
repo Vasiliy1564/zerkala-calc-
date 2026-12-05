@@ -45,6 +45,7 @@ function params(item){
  if(m.mirrorOptions&&window.MirrorCalcOptions&&window.MirrorCalcOptions.sandLabel(m.mirrorOptions))lines.push('Пескоструйная обработка: '+window.MirrorCalcOptions.sandLabel(m.mirrorOptions)+'.');
  if(m.light)lines.push('Цвет света: '+({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+'.','Управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl)+'.');
  lines.push('Бронеплёнка: '+(m.film?'да':'нет')+'.','Подогрев: '+(m.heat?'да':'нет')+'.');
+ if(m.floatingLight)lines.push('Парящая подсветка: удаление амальгамы сзади зеркала.');
  if(m.carry&&m.carry.enabled)lines.push('Подъём: '+m.carry.floor+'-й этаж, '+(m.carry.method==='lift'?'на лифте (зеркало помещается)':'пешком')+'.');
  if(m.shelfHeight)lines.push('Место под полку: '+(m.shelfHeight/10)+' см; ширина полки: '+(m.shelfWidth/10)+' см.');
  if(m.aluFrame)lines.push('Каркас из алюминиевого уголка: да.');
@@ -83,6 +84,7 @@ function clientQuote(items,t){
   if(m.edgeLabel)included.push('кромка: '+m.edgeLabel.toLowerCase());
   if(m.light){included.push('LED-подсветка');if(m.clr)included.push(({warm:'тёплый',neutral:'нейтральный',cold:'холодный'}[m.clr]||m.clr)+' свет');if(m.ctrl)included.push('управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl));}
   if(m.film)included.push('бронеплёнка');
+  if(m.floatingLight)included.push('парящая подсветка (удаление амальгамы)');
   if(m.heat)included.push('подогрев');
   if(m.aluFrame)included.push('каркас из алюминиевого уголка 1,5 мм');
   if(m.ledProfile)included.push('лента в профиле');
