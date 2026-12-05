@@ -340,7 +340,7 @@
 
   /* Надбавка за фигурную форму к погонному метру обработки кромки */
   function shapeMeterSurcharge(shape) {
-    return (shape === 'circle' || shape === 'oval' || shape === 'capsule' || shape === 'semicircle' || shape === 'semidouble') ? 95 : 0;
+    return (shape === 'circle' || shape === 'oval' || shape === 'capsule' || shape === 'arch' || shape === 'semicircle' || shape === 'semidouble') ? 95 : 0;
   }
 
   /* Доплата за большую сторону: до 2000 мм включительно — 0 ₽,
@@ -1093,6 +1093,9 @@
     }
     if (!Number.isFinite(w) || w < 300 || (!split && state.shape !== 'circle' && (!Number.isFinite(h) || h < 300))) {
       return 'Недопустимый размер цельного полотна — от 30 см по каждой стороне.';
+    }
+    if (state.shape === 'arch' && h < w / 2) {
+      return 'Для арочного зеркала высота должна быть не меньше половины ширины.';
     }
     return '';
   }
