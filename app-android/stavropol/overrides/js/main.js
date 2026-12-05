@@ -221,6 +221,7 @@
     clr: 'warm',
     edge: 'polish',
     film: false,
+    floatingLight: false,
     heat: false,
     reinf: 'auto',
     delivery: false,
@@ -375,6 +376,7 @@
       return !!(o && o.checked);
     }
     state.film = opt('film');
+    state.floatingLight = opt('floating-light');
     state.heat = opt('heat');
     var reinfSel = document.getElementById('reinf');
     state.reinf = reinfSel ? reinfSel.value : 'auto';
@@ -974,7 +976,7 @@
       if (!window.MirrorStavropolPricing) throw Error('Ставропольский прайс не загрузился.');
       stavCalc = window.MirrorStavropolPricing.calculate({
         shape:state.shape, width:w, height:h, height2:h2, material:state.material,
-        light:state.light, install:state.install, film:state.film, heat:state.heat,
+        light:state.light, install:state.install, film:state.film, floatingLight:state.floatingLight, heat:state.heat,
         ledProfile:state.ledProfile, faceFrame:state.faceFrame,
         leadTime:window.MirrorStavLead?window.MirrorStavLead.selected():'express',
         aluFrame:selectedFrame,mountMethod:glueMount?'glue':'fixings',shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,sand:mirrorOptions.sand,
@@ -1018,7 +1020,7 @@
         size:window.MirrorSize.dimensions(sizeText.split(' · ')[0]),material:state.material,
         materialLabel:window.MirrorSupplierPricing.materials[state.material].label+(state.material==='decorative'?' · '+mirrorOptions.decor:''),stavropolTariffVersion:1,
         edge:state.edge,edgeLabel:window.MirrorCalcOptions.edgeLabel(EDGE_LABELS[state.edge],mirrorOptions,supplierQuote),light:state.light,ctrl:state.ctrl,clr:state.clr,
-        film:state.film,heat:state.heat,reinf:reinfKind,mountMethod:glueMount?'glue':'fixings',ledProfile:state.ledProfile,faceFrame:state.faceFrame,
+        film:state.film,floatingLight:state.floatingLight,heat:state.heat,reinf:reinfKind,mountMethod:glueMount?'glue':'fixings',ledProfile:state.ledProfile,faceFrame:state.faceFrame,
         install:state.install,delivery:state.delivery,region:deliveryRegion(),estimate:supplierQuote.estimate
       }});
     }
@@ -1053,6 +1055,7 @@
     if (state.film) {
       inc += row('Бронеплёнка', 'да');
     }
+    if (state.floatingLight) inc += row('Парящая подсветка — удаление амальгамы', fmt(stavCalc.floatingLightCost) + ' ₽ (' + area.toFixed(2) + ' м² × 1 600 ₽/м²)');
     if (state.heat) {
       inc += row('Подогрев 400×600 мм', 'да');
     }
@@ -1075,6 +1078,7 @@
     details.push(EDGE_LABELS[state.edge]);
     if (state.install) details.push('с установкой');
     if (state.film) details.push('с бронеплёнкой');
+    if (state.floatingLight) details.push('парящая подсветка — удаление амальгамы');
     if (state.ledProfile) details.push('со светодиодной лентой в алюминиевом профиле');
     if(stavCalc.aluFrame)details.push('алюминиевый каркас сзади');
     details.push('изготовление до '+stavCalc.productionDays+' дней');
@@ -1159,7 +1163,7 @@
     var res = document.getElementById('calc-result');
     if (res && res.classList.contains('show')) calc(false);
   });
-  $all('input[name="option"][value="film"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"]').forEach(function (r) {
+  $all('input[name="option"][value="film"], input[name="option"][value="floating-light"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"]').forEach(function (r) {
     r.addEventListener('change', function () {
       readState();
       var res = document.getElementById('calc-result');
