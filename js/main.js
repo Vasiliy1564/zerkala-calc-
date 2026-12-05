@@ -419,6 +419,14 @@
         radio.parentElement.style.cursor = radio.disabled ? 'not-allowed' : '';
       }
     });
+    var info = document.getElementById('edgeInfo');
+    if (info) {
+      info.textContent = hasFrame ? 'Обработка кромки не требуется для зеркала в раме'
+        : state.facet === 'grind' ? 'Шлифовка'
+        : state.facet === 'none' ? 'Полировка кромки включена'
+        : 'Фацет ' + state.facet + ' мм';
+      info.classList.toggle('gold', !hasFrame && state.facet !== 'none' && state.facet !== 'grind');
+    }
   }
 
   function scrollToMirrorPreview() {

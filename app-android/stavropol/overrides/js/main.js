@@ -345,7 +345,7 @@
       if (radio.parentElement) radio.parentElement.style.opacity = '';
     });
     var info = document.getElementById('edgeInfo');
-    if (info) info.textContent = 'Выбрана ' + (treatment === 'grind' ? 'обработка от порезов' : 'полировка');
+    if (info) info.textContent = state.faceFrame!=='none' ? 'Обработка кромки не требуется для зеркала в раме' : 'Выбрана ' + (treatment === 'grind' ? 'обработка от порезов' : 'полировка');
   }
 
   function readState() {

@@ -58,6 +58,8 @@ function calculate(o){
  var facetExtra=FACET[facet];
  if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
  var glass=area*glassRate,edge=per*(edgeRate+facetExtra+(figured?(Number(rates.shapeExtra)||95):0));
+ var frontFrame=o.faceFrame&&o.faceFrame!=='none';
+ if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
@@ -72,7 +74,6 @@ function calculate(o){
  var angleTrip=aluFrame&&supplier===MAXIM?(Number(rates.frameTrip)||ANGLE.trip):0;
  var glassTrip=supplier===MAXIM?(Number(rates.maximTrip)||1000):0;
  var framePurchase=angleBars*3*(Number(rates.aluFrameRate)||ANGLE.rate);
- var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
  var faceFrameCost=faceFrameBars*(o.faceFrame==='gold'?800:400)*2;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}

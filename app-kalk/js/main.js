@@ -345,7 +345,7 @@
       if (radio.parentElement) radio.parentElement.style.opacity = '';
     });
     var info = document.getElementById('edgeInfo');
-    if (info) info.textContent = 'Выбрана ' + (treatment === 'grind' ? 'шлифовка' : 'полировка');
+    if (info) info.textContent = state.faceFrame!=='none' ? 'Обработка кромки не требуется для зеркала в раме' : 'Выбрана ' + (treatment === 'grind' ? 'шлифовка' : 'полировка');
   }
 
   function readState() {
@@ -1009,6 +1009,7 @@
     var mirrorOptions = window.MirrorCalcOptions.read();
     var supplier = window.MirrorSupplierPricing.selectSupplier(state.shape,w,state.shape==='circle'?w:h,h2);
     var supplierQuote = window.MirrorSupplierPricing.lookup(state.shape, state.material, w, state.shape === 'circle' ? w : h, state.edge, h2,{category:state.supplierCategory,cost:state.supplierCost,machine:mirrorOptions.machine,supplier:supplier});
+    if(state.faceFrame!=='none'&&!supplierQuote.needsQuote){supplierQuote=Object.assign({},supplierQuote,{cost:supplierQuote.materialCost,edgeCost:0,shapeCost:0,billedMetres:0});}
     if (supplierQuote.needsQuote) {
       requestQuote(state.shape==='curved'?'Стоимость сложного контура — после расчёта производителя.':'Для этой формы, материала или обработки стоимость согласуем по эскизу и прайсу поставщика.'); return;
     }
@@ -1018,7 +1019,7 @@
     ledPer = supplierQuote.perimeter;
     var markedBase = supplierQuote.cost * (1 + window.MirrorSupplierPricing.markup(state.light, state.shape));
     var facetPurchase,sandPurchase;
-    try{facetPurchase=window.MirrorCalcOptions.facetCost(mirrorOptions,supplierQuote);sandPurchase=window.MirrorCalcOptions.sandCost(mirrorOptions,supplierQuote);}
+    try{facetPurchase=state.faceFrame==='none'?window.MirrorCalcOptions.facetCost(mirrorOptions,supplierQuote):0;sandPurchase=window.MirrorCalcOptions.sandCost(mirrorOptions,supplierQuote);}
     catch(error){requestQuote(error.message);return;}
     // The touch sensor needs a separate cleared-amalgam window at either supplier.
     var sensorPurchase=state.light&&state.ctrl==='touch'?600:0;
