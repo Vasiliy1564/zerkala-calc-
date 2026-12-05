@@ -215,6 +215,7 @@
     clr: 'warm',
     facet: 'none',
     film: false,
+    floatingLight: false,
     heat: false,
     delivery: false,
     faceFrame: 'none',
@@ -497,6 +498,7 @@
       return !!(o && o.checked);
     }
     state.film = opt('film');
+    state.floatingLight = opt('floating-light');
     state.heat = opt('heat');
     state.install = opt('install');
     state.delivery = opt('delivery');
@@ -1265,7 +1267,7 @@
     var glueMount=!!document.querySelector('input[name="mount-method"][value="glue"]:checked');
     var regionalPrice;
     try {
-      regionalPrice=window.MirrorStavropolPricing.calculate({shape:state.shape,width:w,height:h,height2:window.MirrorSize.read(document.getElementById('height2'))||0,shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,material:'silver',light:state.light,install:state.install,film:state.film,heat:state.heat,ledProfile:state.ledProfile,faceFrame:state.faceFrame,aluFrame:state.aluFrame,mountMethod:glueMount?'glue':'fixings',facet:state.facet,deliveryPrice:clientDelivery});
+      regionalPrice=window.MirrorStavropolPricing.calculate({shape:state.shape,width:w,height:h,height2:window.MirrorSize.read(document.getElementById('height2'))||0,shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,material:'silver',light:state.light,install:state.install,film:state.film,floatingLight:state.floatingLight,heat:state.heat,ledProfile:state.ledProfile,faceFrame:state.faceFrame,aluFrame:state.aluFrame,mountMethod:glueMount?'glue':'fixings',facet:state.facet,deliveryPrice:clientDelivery});
       if(shelf&&shelf.total!==regionalPrice.totalHeight)throw Error('Проверьте общую высоту и размер нижней части.');
     } catch(e){rejectSize(e.message,scrollResult!==false);return;}
     price=regionalPrice.total;
@@ -1335,6 +1337,7 @@
     if (state.film) {
       inc += row('Бронеплёнка', 'да');
     }
+    if (state.floatingLight) inc += row('Парящая подсветка — удаление амальгамы', fmt(regionalPrice.floatingLightCost) + ' ₽ (' + fmt(area) + ' м² × 1 600 ₽/м²)');
     if (state.heat) {
       inc += row('Подогрев 400×600 мм', 'да');
     }
@@ -1356,6 +1359,7 @@
     details.push(FACET_LABELS[state.facet]);
     if (state.install) details.push('с установкой');
     if (state.film) details.push('с бронеплёнкой');
+    if (state.floatingLight) details.push('парящая подсветка — удаление амальгамы');
     if (state.faceFrame !== 'none') details.push('алюминиевая рама — ' + FACE_FRAME_LABELS[state.faceFrame]);
     if (state.aluFrame) details.push('с каркасом из алюминиевого уголка 1,5 мм');
     if (state.ledProfile) details.push('со светодиодной лентой в алюминиевом профиле');
@@ -1408,7 +1412,7 @@
       if (res && res.classList.contains('show')) calc(false);
     });
   });
-  $all('input[name="option"][value="film"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="alu-frame"], input[name="option"][value="led-profile"]').forEach(function (r) {
+  $all('input[name="option"][value="film"], input[name="option"][value="floating-light"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="alu-frame"], input[name="option"][value="led-profile"]').forEach(function (r) {
     r.addEventListener('change', function () {
       readState();
       var res = document.getElementById('calc-result');
