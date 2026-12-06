@@ -106,6 +106,9 @@ function clientQuote(items,t){
  if(t.carryRequested)lines.push('Подъём — '+(t.carryPending?'уточняется':money(p.carry)));
  var totalLabel=t.deliveryPending||t.carryPending?'Предварительный итог':t.installedCount?'Зеркало с установкой':'Итого';
  if(t.deliveryRequested&&!t.deliveryPending)totalLabel=t.installedCount?'Зеркало с установкой и доставкой':'Зеркало с доставкой';
+ lines.push('Гарантия на зеркальное полотно — 5 лет.');
+ if(items.some(function(item){return !!item.data.mirror.light;}))lines.push('Гарантия на LED-подсветку — 1,5 года.');
+ if(t.installedCount)lines.push('Гарантия на монтаж — 2 года.');
  lines.push(totalLabel+' — '+money(p.total));
  return lines.join('\n');
 }
