@@ -20,15 +20,15 @@ function carryPrice(mm,options){
 }
 
 function refreshProfileCalculation(data){
- if(!data||!data.mirror||!Array.isArray(data.rows)||data.mirror.ledProfileTariffVersion===1)return data;
+ if(!data||!data.mirror||!Array.isArray(data.rows)||data.mirror.ledProfileTariffVersion===2)return data;
  var m=data.mirror,w=Number(m.width),h=m.shape==='circle'?w:Number(m.height),h2=Number(m.height2)||0,delta=0;
  if(m.ledProfile&&m.light&&w>0&&h>0){
   var per=m.shape==='double'?2*(2*w+h+h2)/1000:2*(w+h+(m.shape==='semidouble'?h2:0))/1000;
   var factor=1.06*1.02*(m.shape==='double'?1+2000/16469.75:m.shape==='semidouble'?1.2:1);
-  delta=per*(250-600)*factor;
+  delta=per*(m.ledProfileTariffVersion===1?50:(300-600)*factor);
  }
  var rows=data.rows.map(function(row){return row.key==='mirror'?Object.assign({},row,{sale:row.sale+delta}):Object.assign({},row);});
- return Object.assign({},data,{rows:rows,total:data.total+delta,mirror:Object.assign({},m,{ledProfileTariffVersion:1})});
+ return Object.assign({},data,{rows:rows,total:data.total+delta,mirror:Object.assign({},m,{ledProfileTariffVersion:2})});
 }
 function refreshServices(data){
  data=refreshProfileCalculation(data);
