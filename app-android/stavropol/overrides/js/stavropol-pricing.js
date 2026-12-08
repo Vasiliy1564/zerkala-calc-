@@ -71,7 +71,7 @@ function calculate(o){
  if(o.film)production+=area*200;
  var floatingLightCost=o.floatingLight?area*1600:0;
  if(o.heat)production+=2500;
- if(o.ledProfile&&light)production+=per*250;
+ if(o.ledProfile&&light)production+=per*300;
  var installBase=o.install?(light?Math.max(2500,Math.max(2000,area*1300)+500):Math.max(2000,area*1300)):0;
  var required=(full>=2000||w>1000)&&!glue;
  var aluFrame=!glue&&(required||!!o.aluFrame),angleBars=aluFrame?bars(shape,w,h,h2,per):0;
