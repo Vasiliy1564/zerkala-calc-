@@ -24,6 +24,10 @@ test('heating boundary, glue and independent services',()=>{
  near(p.calculate({...o,heat:true}).total-p.calculate(o).total,1500);
  // The heating element includes a separate 500 ₽ button when LED is present.
  near(p.calculate({...o,height:1101,heat:true}).total-p.calculate({...o,height:1101}).total,2000);
+ const noLight={shape:'rect',width:600,light:false,facet:'none'};
+ // The 500 ₽ heating button is separate from the 1 000/1 500 ₽ heater.
+ near(p.calculate({...noLight,height:1100,heat:true}).total-p.calculate({...noLight,height:1100}).total,1500);
+ near(p.calculate({...noLight,height:1101,heat:true}).total-p.calculate({...noLight,height:1101}).total,2000);
  const plain={shape:'rect',width:1400,height:2220,light:false,mountMethod:'glue'};
  assert.equal(p.calculate(plain).aluFrame,false);
  near(p.calculate({...plain,install:true}).total-p.calculate(plain).total,3.108*1300);
