@@ -12,7 +12,7 @@ function mount(){
  row.after(box);
  var frame=el('aluFrameOpt');
  if(frame&&!document.querySelector('[name="mount-method"]')){
-  var method=document.createElement('div');method.id='mountMethodOpt';method.className='field mount-method-choice';method.innerHTML='<label>Способ крепления</label><div class="options options--grid"><label><input type="radio" name="mount-method" value="fixings" checked><span>На крепёж</span></label><label><input type="radio" name="mount-method" value="glue"><span>На клей</span></label></div>';frame.before(method);
+  var method=document.createElement('div');method.id='mountMethodOpt';method.className='field mount-method-choice';method.innerHTML='<label>Способ крепления</label><div class="options options--grid"><label><input type="radio" name="mount-method" value="fixings" checked><span>На крепёж</span></label><label><input type="radio" name="mount-method" value="glue"><span>На клей</span></label></div>';var extraOptions=form.querySelector('.options--checks');if(extraOptions)extraOptions.after(method);else frame.before(method);
  }
  var busy=false;
  function sync(){
