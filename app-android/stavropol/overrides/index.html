@@ -167,6 +167,33 @@ body{padding-bottom:0!important}
 .owner-sides input{width:22px;height:22px}
 </style>
 <link rel="stylesheet" href="css/supplier-choice.css"><link rel="stylesheet" href="css/sand-preview.css"><link rel="stylesheet" href="css/calculator-clarity.css?v=20261120-2">
+<style id="compact-light-choice-20261208">
+#illuminationMode{margin:0 0 14px!important}
+#illuminationMode>.options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;width:100%!important}
+#illuminationMode>.options>label{display:block!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
+#illuminationMode>.options>label>input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+#illuminationMode>.options>label>span{display:flex!important;min-height:42px!important;height:100%!important;align-items:center!important;justify-content:center!important;padding:7px 5px!important;border:1px solid rgba(185,190,196,.3)!important;border-radius:7px!important;background:transparent!important;color:inherit!important;text-align:center!important;font-size:clamp(12px,3.2vw,14px)!important;font-weight:500!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important}
+#illuminationMode>.options>label>span small{font-size:10px!important;line-height:1.15!important;opacity:.82}
+#illuminationMode>.options>label:has(input:checked)>span{background:#d0b28b!important;border-color:#d0b28b!important;color:#241a10!important;box-shadow:none!important}
+#illuminationMode>.options>label:focus-within{outline:0!important;box-shadow:none!important}
+#illuminationMode>.options>label>input:focus-visible+span{outline:2px solid #d0b28b!important;outline-offset:2px!important}
+#quote-form .options--checks{gap:7px!important}
+#mountMethodOpt{grid-column:1/-1!important;display:block!important;width:100%!important;min-width:0!important;margin:2px 0!important;padding:0!important}
+#mountMethodOpt>.options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;width:100%!important;margin-top:5px!important}
+#mountMethodOpt>.options>label{display:block!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#mountMethodOpt>.options>label>input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+#mountMethodOpt>.options>label>span{display:flex!important;min-height:40px!important;align-items:center!important;justify-content:center!important;padding:7px 8px!important;border:1px solid rgba(185,190,196,.3)!important;border-radius:7px!important;background:transparent!important;color:inherit!important;text-align:center!important;font-size:13px!important;line-height:1.2!important;box-shadow:none!important}
+#mountMethodOpt>.options>label:has(input:checked)>span{background:rgba(208,178,139,.18)!important;border-color:#d0b28b!important;color:inherit!important}
+#mountMethodOpt>.options>label:focus-within{outline:0!important;box-shadow:none!important}
+#quote-form .options--checks>label{min-height:42px!important;height:auto!important;padding:8px 10px!important;border-width:1px!important;border-radius:7px!important;font-size:13px!important;line-height:1.25!important;box-shadow:none!important}
+#quote-form .options--checks>label:has(input:checked){background:rgba(208,178,139,.18)!important;border-color:#d0b28b!important;color:inherit!important}
+#quote-form .options--checks>label:focus-within{outline:0!important;box-shadow:none!important}
+@media(max-width:390px){#illuminationMode>.options{gap:5px!important}#illuminationMode>.options>label>span{padding:6px 3px!important;font-size:11px!important}}
+
+html#ql.ql #quote-form .options label:has(input:checked),#quote-form .options label:has(input:checked){background:rgba(208,178,139,.18)!important;border-color:#d0b28b!important;color:inherit!important;box-shadow:none!important}
+html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .options label:has(input:checked) span{background:transparent!important;color:inherit!important;border-color:transparent!important;box-shadow:none!important}
+#quote-form .options label:focus-within{outline:0!important;box-shadow:none!important}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">К содержимому</a>
@@ -454,12 +481,14 @@ body{padding-bottom:0!important}
 </div>
 <p class="form-hint" id="w2hint">Ширина нижней части = ширине верхней</p>
 </div>
-<div class="field">
+<div class="field" id="illuminationMode">
 <label>Подсветка</label>
-<div class="options">
-<label><input checked="" name="light" type="radio" value="on"/><span>С LED-подсветкой</span></label>
-<label><input name="light" type="radio" value="off"/><span>Без подсветки</span></label>
+<div class="options" role="radiogroup" aria-label="Вариант подсветки">
+<label><input checked="" name="light-mode" type="radio" value="floating"/><span>Парящая</span></label>
+<label><input name="light-mode" type="radio" value="front"/><span>Фронтальная<br/></span></label>
+<label><input name="light-mode" type="radio" value="off"/><span>Без подсветки</span></label>
 </div>
+<div hidden="" aria-hidden="true"><input checked="" name="light" type="radio" value="on"/><input name="light" type="radio" value="off"/><input checked="" name="light-type" type="radio" value="floating"/><input name="light-type" type="radio" value="front"/></div>
 </div>
 <div class="field" id="blockLight">
 <label>Управление</label>
@@ -481,8 +510,8 @@ body{padding-bottom:0!important}
 <div class="field">
 <label>Кромка</label>
 <div class="options">
-<label><input name="edge" type="radio" value="grind"/><span>Шлифовка 80 ₽/м</span></label>
-<label><input checked="" name="edge" type="radio" value="polish"/><span>Полировка 120 ₽/м</span></label>
+<label><input name="edge" type="radio" value="grind"/><span>Шлифовка</span></label>
+<label><input checked="" name="edge" type="radio" value="polish"/><span>Полировка</span></label>
 </div>
 </div>
 <div class="field">
@@ -492,9 +521,9 @@ body{padding-bottom:0!important}
 <div class="install-info hidden" id="installInfo">С подсветкой — установка на крепёж. Без подсветки — на крепёж или приклеивание. При выборе установки доставка включается автоматически. Если зеркало забираете сами, снимите галочку с доставки.</div>
 <label id="deliveryOpt"><input name="option" type="checkbox" value="delivery"/><span>Доставка</span></label><div class="field" hidden="" id="deliveryRegionField"><label for="delivery-region">Куда доставить?</label><select id="delivery-region" style="width:100%;padding:12px;font:inherit"><option value="stavropol">Ставрополь</option><option value="region">По Ставропольскому краю</option><option value="other">Другой адрес — отдельно</option></select></div>
 <label id="filmOpt"><input name="option" type="checkbox" value="film"/><span>Бронеплёнка</span></label>
-<div class="field" id="frontLightOpt"><label>Тип подсветки</label><div class="options"><label><input checked="" name="light-type" type="radio" value="floating"/><span>Парящая</span></label><label><input name="light-type" type="radio" value="front"/><span>Фронтальная — удаление амальгамы, +1 600 ₽/м²</span></label></div></div>
-<label id="aluFrameOpt"><input name="option" type="checkbox" value="alu-frame"/><span>Задний алюминиевый каркас — 90 ₽/м</span></label><label id="ledProfileOpt"><input name="option" type="checkbox" value="led-profile"/><span>Светодиодная лента в профиле</span></label>
-<label><input name="option" type="checkbox" value="heat"/><span>Подогрев: до 110 см — 1 000 ₽, выше — 1 500 ₽; отдельная сенсорная кнопка</span></label>
+
+<label id="aluFrameOpt"><input name="option" type="checkbox" value="alu-frame"/><span>Задний алюминиевый каркас</span></label><label id="ledProfileOpt"><input name="option" type="checkbox" value="led-profile"/><span>Светодиодная лента в профиле</span></label>
+<label><input name="option" type="checkbox" value="heat"/><span>Подогрев · отдельная сенсорная кнопка</span></label>
 </div>
 </div>
 <div class="field" id="reinfOpt">
@@ -901,7 +930,7 @@ body{padding-bottom:0!important}
       <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
 </a>
 </div>
-<script defer="" src="js/supplier-pricing.js?v=20261119-supplier-v2"></script><script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/mirror-options.js?v=20261120-parity"></script><script defer="" src="js/order-pricing.js?v=20261208-profile-300"></script><script defer src="js/delivery-route.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer="" src="js/supplier-choice.js?v=20261119-2"></script><script defer src="js/evo-profile.js?v=20261126-1"></script><script defer src="js/stavropol-pricing.js?v=20261208-pricing-v2"></script><script defer src="js/stav-lead-choice.js?v=20261126-min30-v1"></script><script defer src="js/shelf-option.js?v=20261204-shelf-v1"></script><script defer src="js/main.js?v=20261208-pricing-v2"></script><script defer="" src="js/studio.js?v=material-preview-20261102"></script>
+<script defer="" src="js/supplier-pricing.js?v=20261119-supplier-v2"></script><script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/mirror-options.js?v=20261120-parity"></script><script defer="" src="js/order-pricing.js?v=20261208-profile-300"></script><script defer src="js/delivery-route.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer="" src="js/supplier-choice.js?v=20261119-2"></script><script defer src="js/evo-profile.js?v=20261126-1"></script><script defer src="js/stavropol-pricing.js?v=20261208-pricing-v2"></script><script defer src="js/stav-lead-choice.js?v=20261126-min30-v1"></script><script defer src="js/shelf-option.js?v=20261208-compact-mount-v1"></script><script defer src="js/main.js?v=20261208-light-switch-v1"></script><script defer="" src="js/studio.js?v=material-preview-20261102"></script>
 <script defer="" src="js/quote-details.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/order.js?v=20261204-delivery-separate-v2"></script>
 <script defer="" src="js/comfort.js?v=installed-delivery-20261103-motion2"></script><script defer="" src="js/copy-calculation.js?v=client-copy-20261204-v2"></script><script defer src="js/owner-discount.js?v=client-copy-20261204-v2"></script><script defer="" src="js/keyboard.js?v=keyboard-resize-20261029"></script> <script defer="" src="js/client-tools.js?v=contact-20261103"></script>
 <script>window.MIRROR_APP_MODE=true</script><script defer="True" src="js/motion-site.js?v=20261119-preview"></script><script defer="True" src="js/motion-scene.js?v=20261105-1"></script><script defer src="js/max-bot-contact.js?v=20261105-1"></script>
