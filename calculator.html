@@ -472,18 +472,19 @@ html{scroll-padding-top:16px}#quote-form{scroll-margin-top:0}body{background:#ff
                 <label><input type="radio" name="clr" value="warm" checked><span>Тёплый</span></label>
                 <label><input type="radio" name="clr" value="cold"><span>Холодный</span></label>
                 <label><input type="radio" name="clr" value="neutral"><span>Нейтральный</span></label>
+                <label><input type="radio" name="clr" value="tri"><span>Трёхцветная — тёплый, нейтральный и холодный; две сенсорные кнопки</span></label>
               </div>
             </div>
 
             <div class="field">
               <label>Кромка</label>
-              <div class="edge-info" id="edgeInfo">Полировка кромки включена</div>
+              <div class="edge-info" id="edgeInfo">Полировка 120 ₽/м</div>
               <div class="options">
                 <label><input type="radio" name="facet" value="none" checked><span>Полировка</span></label>
                 <label><input type="radio" name="facet" value="grind"><span>Шлифовка</span></label>
                 <label><input type="radio" name="facet" value="10"><span>Фацет 10 мм</span></label>
+                <label><input type="radio" name="facet" value="15"><span>Фацет 15 мм</span></label>
                 <label><input type="radio" name="facet" value="20"><span>Фацет 20 мм</span></label>
-                <label><input type="radio" name="facet" value="25"><span>Фацет 25 мм</span></label>
               </div>
               <p class="form-hint">Фацет и рама несовместимы — выберите один вариант. Чтобы выбрать фацет, снимите раму.</p>
             </div>
@@ -492,13 +493,13 @@ html{scroll-padding-top:16px}#quote-form{scroll-margin-top:0}body{background:#ff
               <label>Дополнительно</label>
               <div class="options options--checks">
                 <label id="installOpt"><input type="checkbox" name="option" value="install"><span>Установка</span></label>
-                <div class="install-info hidden" id="installInfo"><strong>Варианты установки:</strong><br>С подсветкой — только на крепёж.<br>Без подсветки — на крепёж или приклеить.<br>Бронеплёнку можно заказать отдельно, без установки.<br>Доставка и подъём выбираются отдельно.<br><strong>Важно:</strong> стоимость установки в калькуляторе действует в Ставрополе. Выезд в другой город края рассчитывается отдельно.</div>
+                <div class="install-info hidden" id="installInfo"><strong>Варианты установки:</strong><br>С подсветкой — только на крепёж.<br>Без подсветки — на крепёж или приклеить.<br>Бронеплёнку можно заказать отдельно, без установки.<br>При выборе установки доставка включается автоматически; если клиент забирает зеркало сам, снимите галочку с доставки.<br><strong>Важно:</strong> стоимость установки в калькуляторе действует в Ставрополе. Выезд в другой город края рассчитывается отдельно.</div>
                 <label id="deliveryOpt"><input type="checkbox" name="option" value="delivery"><span>Доставка</span></label>
                 <label id="filmOpt"><input type="checkbox" name="option" value="film"><span>Бронеплёнка</span></label>
-                <label id="floatingLightOpt"><input type="checkbox" name="option" value="floating-light"><span>Парящая подсветка — удаление амальгамы, 1 600 ₽/м²</span></label>
+                <div class="field" id="frontLightOpt"><label>Тип подсветки</label><div class="options"><label><input type="radio" name="light-type" value="floating" checked><span>Парящая</span></label><label><input type="radio" name="light-type" value="front"><span>Фронтальная — удаление амальгамы, +1 600 ₽/м²</span></label></div></div>
                 <label id="aluFrameOpt"><input type="checkbox" name="option" value="alu-frame"><span>Каркас из алюминиевого уголка 1,5 мм</span></label>
                 <label id="ledProfileOpt"><input type="checkbox" name="option" value="led-profile"><span>Светодиодная лента в профиле</span></label>
-                <label><input type="checkbox" name="option" value="heat"><span>Подогрев 400×600 мм</span></label>
+                <label><input type="checkbox" name="option" value="heat"><span>Подогрев: до 110 см — 1 000 ₽, выше — 1 500 ₽</span></label>
               </div>
             </div>
 
@@ -913,7 +914,7 @@ html{scroll-padding-top:16px}#quote-form{scroll-margin-top:0}body{background:#ff
       <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
 </a>
 </div>
-<script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/order-pricing.js?v=20261208-profile-300"></script><script defer="" src="js/delivery-route.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/delivery-map.js?v=stav-area50-20261124"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer src="js/lead-time.js?v=20261204-suppliers-v1"></script><script defer src="js/stavropol-pricing.js?v=20261208-profile-300"></script><script defer src="js/shelf-option.js?v=20261204-shelf-v1"></script><script defer="" src="js/main.js?v=20261208-profile-300"></script>
+<script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/order-pricing.js?v=20261208-profile-300"></script><script defer="" src="js/delivery-route.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/delivery-map.js?v=stav-area50-20261124"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer src="js/lead-time.js?v=20261204-suppliers-v1"></script><script defer src="js/stavropol-pricing.js?v=20261208-pricing-v2"></script><script defer src="js/shelf-option.js?v=20261204-shelf-v1"></script><script defer="" src="js/main.js?v=20261208-pricing-v2"></script>
 <script defer="" src="js/quote-details.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/order.js?v=20261204-delivery-separate-v2"></script><script defer src="js/calculator-interface.js?v=install-address-scroll-20261124"></script>
 <script defer="" src="js/comfort.js?v=installed-delivery-20261103-motion2"></script><script defer="" src="js/copy-calculation.js?v=20261204-client-copy-v2"></script><script defer="" src="js/keyboard.js?v=keyboard-resize-20261029"></script> <script defer="" src="js/client-tools.js?v=stav-20261121"></script>
 <script defer="True" src="js/motion-site.js?v=20261119-clarity1"></script><script defer="True" src="js/motion-scene.js?v=20261105-1"></script><script defer src="js/max-bot-contact.js?v=20261119-clarity1"></script>

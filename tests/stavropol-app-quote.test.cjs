@@ -7,12 +7,12 @@ const { discountedQuote } = require('../app-android/stavropol/overrides/js/owner
 test('default polishing does not add a facet surcharge to an 180 × 80 lit mirror', () => {
   const main = readFileSync(require.resolve('../app-android/stavropol/overrides/js/main.js'), 'utf8');
   assert.match(main, /edge: 'polish'/);
-  assert.match(main, /facet:mirrorOptions\.facet==='0'\?'none':mirrorOptions\.facet/);
+  assert.match(main, /state\.edge\.includes\('grind'\)\?'grind':'none'/);
   global.MirrorEvoProfile = { charge: () => 0 };
   assert.equal(Math.round(pricing.calculate({
     shape: 'rect', width: 800, height: 1800, material: 'silver', light: true,
     leadTime: 'express', facet: 'none'
-  }).total), 11612);
+  }).total), 8928);
 });
 
 test('discounted app quote updates the 70% prepayment and 30% balance', () => {

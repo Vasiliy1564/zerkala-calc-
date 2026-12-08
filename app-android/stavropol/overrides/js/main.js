@@ -221,7 +221,7 @@
     clr: 'warm',
     edge: 'polish',
     film: false,
-    floatingLight: false,
+    frontLight: false,
     heat: false,
     reinf: 'auto',
     delivery: false,
@@ -340,10 +340,11 @@
     var curved = state.shape !== 'rect' && state.shape !== 'double';
     var selected=$('input[name="edge"]:checked');
     var treatment = selected ? selected.value : 'grind';
+    if(curved){var gr=$('input[name="edge"][value="grind"]');if(gr)gr.checked=true;treatment='grind';document.querySelectorAll('input[name="mirror-facet"]').forEach(function(f){f.checked=f.value==='0';});}
     state.edge = (curved ? 'curved-' : '') + treatment;
     $all('input[name="edge"]').forEach(function (radio) {
-      radio.disabled = false;
-      if (radio.parentElement) radio.parentElement.style.opacity = '';
+      radio.disabled = curved && radio.value !== 'grind';
+      if (radio.parentElement) radio.parentElement.style.opacity = radio.disabled?'0.45':'';
     });
     var info = document.getElementById('edgeInfo');
     if (info) info.textContent = state.faceFrame!=='none' ? 'Обработка кромки не требуется для зеркала в раме' : 'Выбрана ' + (treatment === 'grind' ? 'обработка от порезов' : 'полировка');
@@ -369,6 +370,7 @@
     if (c) state.ctrl = c.value;
     var cl = $('input[name="clr"]:checked');
     if (cl) state.clr = cl.value;
+    if(state.clr==='tri'){state.ctrl='touch';var touch=$('input[name="ctrl"][value="touch"]');if(touch)touch.checked=true;}
     var f = $('input[name="edge"]:checked');
     if (f) state.edge = f.value;
     function opt(v) {
@@ -376,8 +378,9 @@
       return !!(o && o.checked);
     }
     state.film = opt('film');
-    state.floatingLight = opt('floating-light');
+    state.frontLight = !!$('input[name="light-type"][value="front"]:checked');
     state.heat = opt('heat');
+    state.aluFrame=opt('alu-frame');
     var reinfSel = document.getElementById('reinf');
     state.reinf = reinfSel ? reinfSel.value : 'auto';
     state.install = opt('install');
@@ -968,7 +971,7 @@
     var mirrorOptions = window.MirrorCalcOptions.read();
     var shelf=window.MirrorShelf?window.MirrorShelf.read():null;
     var glueMount=!!document.querySelector('input[name="mount-method"][value="glue"]:checked');
-    var selectedFrame=!!document.querySelector('input[name="option"][value="alu-frame"]:checked');
+    var selectedFrame=state.aluFrame;
     // The price in this Stavropol owner app is *only* provided by the verified
     // regional price engine. Never fall back to St Petersburg supplier prices.
     var stavCalc;
@@ -976,11 +979,11 @@
       if (!window.MirrorStavropolPricing) throw Error('Ставропольский прайс не загрузился.');
       stavCalc = window.MirrorStavropolPricing.calculate({
         shape:state.shape, width:w, height:h, height2:h2, material:state.material,
-        light:state.light, install:state.install, film:state.film, floatingLight:state.floatingLight, heat:state.heat,
+        light:state.light, install:state.install, film:state.film, frontLight:state.frontLight,clr:state.clr, heat:state.heat,
         ledProfile:state.ledProfile, faceFrame:state.faceFrame,
         leadTime:window.MirrorStavLead?window.MirrorStavLead.selected():'express',
         aluFrame:selectedFrame,mountMethod:glueMount?'glue':'fixings',shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,sand:mirrorOptions.sand,
-        facet:mirrorOptions.facet==='0'?'none':mirrorOptions.facet,
+        facet:mirrorOptions.facet==='0'?(state.edge.includes('grind')?'grind':'none'):mirrorOptions.facet,
         deliveryPrice:clientDeliveryPrice()
       });
     } catch(error) { requestQuote(error.message||'Для этих параметров нужен индивидуальный расчёт.');return; }
@@ -1020,7 +1023,7 @@
         size:window.MirrorSize.dimensions(sizeText.split(' · ')[0]),material:state.material,
         materialLabel:window.MirrorSupplierPricing.materials[state.material].label+(state.material==='decorative'?' · '+mirrorOptions.decor:''),stavropolTariffVersion:1,
         edge:state.edge,edgeLabel:window.MirrorCalcOptions.edgeLabel(EDGE_LABELS[state.edge],mirrorOptions,supplierQuote),light:state.light,ctrl:state.ctrl,clr:state.clr,
-        film:state.film,floatingLight:state.floatingLight,heat:state.heat,reinf:reinfKind,mountMethod:glueMount?'glue':'fixings',ledProfile:state.ledProfile,faceFrame:state.faceFrame,
+        film:state.film,frontLight:state.frontLight,lightType:state.frontLight?'front':'floating',heat:state.heat,reinf:reinfKind,mountMethod:glueMount?'glue':'fixings',ledProfile:state.ledProfile,faceFrame:state.faceFrame,
         install:state.install,delivery:state.delivery,region:deliveryRegion(),estimate:supplierQuote.estimate
       }});
     }
@@ -1055,9 +1058,9 @@
     if (state.film) {
       inc += row('Бронеплёнка', 'да');
     }
-    if (state.floatingLight) inc += row('Парящая подсветка — удаление амальгамы', fmt(stavCalc.floatingLightCost) + ' ₽ (' + area.toFixed(2) + ' м² × 1 600 ₽/м²)');
+    if (state.frontLight) inc += row('Фронтальная подсветка — удаление амальгамы', fmt(stavCalc.floatingLightCost) + ' ₽ (' + area.toFixed(2) + ' м² × 1 600 ₽/м²)');
     if (state.heat) {
-      inc += row('Подогрев 400×600 мм', 'да');
+      inc += row('Подогрев', 'да');
     }
 
     inc += row('Срок изготовления', 'до '+stavCalc.productionDays+' дней');
@@ -1065,7 +1068,7 @@
     if (state.ledProfile) inc += row('Светодиодная лента в профиле', 'да');
     if(stavCalc.aluFrame)inc += row('Алюминиевый каркас сзади',stavCalc.angleBars+' планок · включён');
     else inc += row('Алюминиевый каркас сзади','не требуется для выбранного размера');
-    if (state.faceFrame !== 'none') inc += row('Алюминиевая рама', FACE_FRAME_LABELS[state.faceFrame]);
+    if (state.faceFrame !== 'none') inc += row('Алюминиевая рама 10 × 10 мм', FACE_FRAME_LABELS[state.faceFrame]);
     if (supplierQuote.estimate) inc += '<p class="figure-price-note">Точная стоимость после согласования контура и заготовки. Установка и доставка — по выбранным условиям.</p>';
     document.getElementById('r-inc').innerHTML = inc;
 
@@ -1078,11 +1081,11 @@
     details.push(EDGE_LABELS[state.edge]);
     if (state.install) details.push('с установкой');
     if (state.film) details.push('с бронеплёнкой');
-    if (state.floatingLight) details.push('парящая подсветка — удаление амальгамы');
+    if (state.frontLight) details.push('фронтальная подсветка — удаление амальгамы');
     if (state.ledProfile) details.push('со светодиодной лентой в алюминиевом профиле');
     if(stavCalc.aluFrame)details.push('алюминиевый каркас сзади');
     details.push('изготовление до '+stavCalc.productionDays+' дней');
-    if (state.delivery || state.install) details.push('доставка: ' + deliveryDescription());
+    if (state.delivery) details.push('доставка: ' + deliveryDescription());
 
     if (state.faceFrame !== 'none') details.push('алюминиевая рама — ' + FACE_FRAME_LABELS[state.faceFrame]);
     var ctaText = '';
@@ -1149,7 +1152,7 @@
     r.addEventListener('change', onEdgeChange);
   });
   $all('input[name="option"][value="install"]').forEach(function (r) {
-    r.addEventListener('change', function () {
+    r.addEventListener('change', function () {var d=$('input[name="option"][value="delivery"]');if(r.checked&&d&&!d.checked)d.checked=true;
       readState();
       updateFilmAvailability();
       /* Мгновенный пересчёт итоговой цены, если результат уже показан */
@@ -1163,7 +1166,7 @@
     var res = document.getElementById('calc-result');
     if (res && res.classList.contains('show')) calc(false);
   });
-  $all('input[name="option"][value="film"], input[name="option"][value="floating-light"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"]').forEach(function (r) {
+  $all('input[name="option"][value="film"], input[name="light-type"], input[name="option"][value="alu-frame"], input[name="option"][value="heat"], input[name="option"][value="delivery"], input[name="option"][value="led-profile"]').forEach(function (r) {
     r.addEventListener('change', function () {
       readState();
       var res = document.getElementById('calc-result');

@@ -4,7 +4,7 @@
 var STAS={long:2500,short:1600,glass:1650,edge:150,days:7};
 var MAXIM={long:3200,short:2000,glass:1550,edge:90,days:10};
 var ANGLE={barLength:3000,rate:100,trip:500};
-var FACET={none:0,grind:50,'10':50,'20':100,'25':150};
+var FACET={none:120,grind:80,'10':120,'15':150,'20':200};
 var SHAPES={rect:1,arch:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
 function fit(w,h,s){return Math.max(w,h)<=s.long&&Math.min(w,h)<=s.short;}
 function perimeter(shape,w,h,h2,gap){
@@ -56,33 +56,33 @@ function calculate(o){
  var edgePer=figured?2*(w+full)/1000:per;
  var facet=String(o.facet===undefined?'none':o.facet);if(facet==='0')facet='none';
  if(!Object.prototype.hasOwnProperty.call(FACET,facet))throw Error('Уточните обработку кромки.');
+ if(figured&&facet!=='grind')facet='grind';
  var rates=o.rates||{},glassRate=supplier===STAS?(Number(rates.mirror)||supplier.glass):(Number(rates.maximMirror)||supplier.glass);
- var edgeRate=figured?(Number(rates.edge)||STAS.edge):(supplier===STAS?(Number(rates.edge)||supplier.edge):(Number(rates.maximEdge)||supplier.edge));
- var facetExtra=FACET[facet];
- if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
- var glass=area*glassRate,edge=edgePer*(edgeRate+facetExtra);
+ var edgeRate=Number(rates[facet==='none'?'edge':facet==='grind'?'grind':'facet'+facet]);
+ if(!Number.isFinite(edgeRate)||edgeRate<=0)edgeRate=FACET[facet];
+ var glass=area*glassRate,edge=edgePer*edgeRate;
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
- var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
- var markup=figured?(1+(Number(rates.figuredMarkup)||165)/100):(light?(1+(Number(rates.lightMarkup)||150)/100):(1+(Number(rates.rectPlainMarkup)||100)/100));
+ var tricolor=light&&(o.tricolor||o.clr==='tri'||o.color==='tri');
+ var led=light?(per*(tricolor?2200:(Number(rates.ledRoll)||700))/(Number(rates.ledLen)||5)+(Number(rates.block)||800)+(Number(rates.switch)||500)*((tricolor?2:1)+(o.heat?1:0))):(o.heat?(Number(rates.switch)||500):0);
+ var markup=light?2.3:2;
  var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;
- var floatingLightCost=o.floatingLight?area*1600:0;
- if(o.heat)production+=2500;
+ var floatingLightCost=light&&(o.frontLight||o.lightType==='front')?area*1600:0;
+ if(o.heat)production+=full<=1100?1000:1500;
  if(o.ledProfile&&light)production+=per*300;
  var installBase=o.install?(light?Math.max(2500,Math.max(2000,area*1300)+500):Math.max(2000,area*1300)):0;
  var required=(full>=2000||w>1000)&&!glue;
  var aluFrame=!glue&&(required||!!o.aluFrame),angleBars=aluFrame?bars(shape,w,h,h2,per):0;
- var angleTrip=aluFrame&&supplier===MAXIM?(Number(rates.frameTrip)||ANGLE.trip):0;
+ var angleTrip=0;
  var glassTrip=supplier===MAXIM?(Number(rates.maximTrip)||1000):0;
- var frameRate=light?70:(Number(rates.aluFrameRate)||ANGLE.rate);
- var framePurchase=angleBars*3*frameRate;
+ var framePurchase=aluFrame?per*90:0;
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
- var faceFrameCost=faceFrameBars*(o.faceFrame==='gold'?800:400)*2;
+ var faceFrameCost=frontFrame?per*(o.faceFrame==='gold'?400:220):0;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
- var factor=light?1:(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
+ var factor=1,installation=installBase;
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
  var total=(production+installBase)*factor+framePurchase+procurement+delivery+floatingLightCost;

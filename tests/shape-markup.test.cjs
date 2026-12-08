@@ -27,7 +27,7 @@ test('Stavropol site and Android override agree, and delivery is outside markup'
     for(const light of [false,true]){
       const input={shape,width:800,height:1400,height2:600,light,leadTime:'express',deliveryPrice:700};
       const a=site.calculate(input),b=app.calculate(input);
-      assert.ok(Math.abs((b.total-a.total)-(light?global.MirrorEvoProfile.charge(shape,800,1400,600,true):0))<1e-8,shape);
+      assert.ok(Math.abs(b.total-a.total)<1e-8,shape);
       assert.ok(Math.abs(site.calculate({...input,deliveryPrice:1000}).total-a.total-300)<1e-8,shape);
       assert.ok(Math.abs(app.calculate({...input,deliveryPrice:1000}).total-b.total-300)<1e-8,shape);
     }
