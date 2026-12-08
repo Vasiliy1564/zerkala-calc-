@@ -268,7 +268,8 @@ function refreshCleanBaseCalculation(data){
  if(q.needsQuote)return data;
  var base=q.cost*(1+markup(m.light,m.shape));
  var led=m.light?Math.ceil(q.perimeter/5)*600+650+500:0;
- var extras=(m.film?q.area*500:0)+(m.heat?2500:0)+(m.ledProfile&&m.light?q.perimeter*600:0);
+ var heatHeight=m.shape==='circle'?w:(m.shape==='double'||m.shape==='semidouble'?h+h2:h);
+ var extras=(m.film?q.area*500:0)+(m.heat?(heatHeight<=1100?1000:1500):0)+(m.ledProfile&&m.light?q.perimeter*600:0);
  var legacy=base+led+extras+q.packagingCost+reinforcement(m.shape,w,h,h2).cost;
  if(m.light)legacy+=q.perimeter*1010/6+Math.ceil(q.perimeter/2)*50;
  legacy*=1.06*q.splitFactor*1.02;
