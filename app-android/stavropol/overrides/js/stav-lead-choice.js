@@ -31,8 +31,8 @@ function refresh(){
  if(note){
   note.textContent=!status.valid?'Укажите корректные размеры для выбора срока.':
    !status.standard?'Формат больше 320 × 200 см — стоимость и срок согласуются индивидуально.':
-   !status.express?'По размеру подходит Максим: 1 550 ₽/м², до 10 дней.':
-   'По размеру подходит Стас: 1 650 ₽/м², до 7 дней.';
+   !status.express?'Для этого размера доступно изготовление до 10 дней.':
+   'Для этого размера доступно изготовление до 7 дней.';
  }
 }
 function updateResultIfShown(){
@@ -44,8 +44,8 @@ function mount(){
  var field=document.createElement('div');field.id='stav-lead-choice';field.className='field supplier-choice';field.setAttribute('role','group');field.setAttribute('aria-label','Выбор срока изготовления зеркала');
  field.innerHTML='<div class="stav-lead-caption">Срок изготовления и стоимость полотна</div>'+
   '<div class="stav-lead-options">'+
-  '<label><input id="stav-lead-express" type="radio" name="stavLeadTime" value="express" checked><span><b>До 7 дней</b><small>1 650 ₽/м²</small><small>макс. 250 × 160 см</small></span></label>'+
-  '<label><input id="stav-lead-standard" type="radio" name="stavLeadTime" value="standard"><span><b>До 10 дней</b><small>1 550 ₽/м²</small><small>макс. 320 × 200 см</small></span></label></div>'+
+  '<label><input id="stav-lead-express" type="radio" name="stavLeadTime" value="express" checked><span><b>До 7 дней</b><small>макс. 250 × 160 см</small></span></label>'+
+  '<label><input id="stav-lead-standard" type="radio" name="stavLeadTime" value="standard"><span><b>До 10 дней</b><small>макс. 320 × 200 см</small></span></label></div>'+
   '<div id="stav-lead-status" class="stav-lead-status" aria-live="polite"></div>'+
   '<p id="stav-lead-note" class="form-hint" aria-live="polite"></p>';
  form.prepend(field);
