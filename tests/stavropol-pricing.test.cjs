@@ -33,3 +33,16 @@ test('heating boundary, glue and independent services',()=>{
  near(p.calculate({...plain,install:true}).total-p.calculate(plain).total,3.108*1300);
  near(p.calculate({...plain,deliveryPrice:500}).total-p.calculate(plain).total,500);
 });
+
+test('front frame price reverses a negative frame difference and leaves positive premium unchanged',()=>{
+ const o={shape:'rect',width:800,height:700,light:true,facet:'none',clr:'tri',heat:true,install:false};
+ const plain=p.calculate({...o,faceFrame:'none'});
+ const black=p.calculate({...o,faceFrame:'black'});
+ const gold=p.calculate({...o,faceFrame:'gold'});
+ near(plain.total,8553.2);
+ near(black.total,8721.2);
+ near(black.total-plain.total,plain.total-8385.2);
+ assert.equal(black.frameParityAdjustment,336);
+ assert.equal(gold.frameParityAdjustment,0);
+ assert.ok(gold.total>plain.total);
+});

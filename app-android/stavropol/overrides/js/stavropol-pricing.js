@@ -86,7 +86,13 @@ function calculate(o){
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
  var total=(production+installBase)*factor+framePurchase+procurement+delivery+floatingLightCost;
- return {total:total,glassCost:glass,edgeCost:edge,edgePerimeter:edgePer,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
+ var frameParityAdjustment=0;
+ if(frontFrame){
+  var withoutFrame=calculate(Object.assign({},o,{faceFrame:'none'}));
+  if(total<withoutFrame.total)frameParityAdjustment=2*(withoutFrame.total-total);
+  total+=frameParityAdjustment;
+ }
+ return {total:total,glassCost:glass,edgeCost:edge,edgePerimeter:edgePer,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production+frameParityAdjustment,frameParityAdjustment:frameParityAdjustment,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
 var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MirrorStavropolPricing=api;
