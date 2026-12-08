@@ -1,6 +1,21 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const pricing = require('../js/stavropol-pricing.js');
+const orders = require('../js/order-pricing.js');
+
+test('200 × 100 cm black framed mirror: LED profile follows all 6 metres at 300 ₽/m', () => {
+  const options = { shape: 'rect', width: 1000, height: 2000, light: true, faceFrame: 'black' };
+  const plain = pricing.calculate(options);
+  const profiled = pricing.calculate({ ...options, ledProfile: true });
+  assert.equal(plain.total, 13770);
+  assert.equal(profiled.perimeter, 6);
+  assert.equal(profiled.total - plain.total, 1800);
+  assert.equal(profiled.total, 15570);
+  const old = { total: 15270, rows: [{ key: 'mirror', sale: 15270 }], mirror: { ...options, ledProfile: true, ledProfileTariffVersion: 1 } };
+  const refreshed = orders.refreshServices(old);
+  assert.equal(refreshed.total, 15570);
+  assert.equal(orders.refreshServices(refreshed).total, 15570);
+});
 
 test('160 × 60 cm polished rectangle: 100% without light, 150% with light', () => {
   const mirror = { shape: 'rect', width: 600, height: 1600, facet: 'none', leadTime: 'express' };
