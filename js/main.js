@@ -329,8 +329,9 @@
     markup: 1.5,
     ledRoll: 700,
     ledRollLen: 5,
+    tricolorRoll: 2400,
     block: 500,
-    switch: 500,
+    switch: 700,
     mount: 50,
     mountStep: 2,
     delivery: 300,
@@ -657,7 +658,7 @@
     var clr = state.clr;
     var facet = state.facet;
 
-    var colors = { warm: '#ffd28a', cold: '#bbddff', neutral: '#ffffff' };
+    var colors = { warm: '#ffd28a', cold: '#bbddff', neutral: '#ffffff', tri: '#e8d2a8' };
     var glowColor = colors[clr] || colors.neutral;
     var facetW = { none: 0, grind: 0, 10: 3, 15: 5, 20: 6 }[facet] || 0;
 
@@ -1193,8 +1194,8 @@
       var markupLight = baseCostLight * ((state.shape === 'rect' || state.shape === 'double') ? PRICE.markup : 1.6);
 
       /* Дополнительные расходы — без наценки */
-      var ledRollsLight = Math.ceil(ledPer / PRICE.ledRollLen);
-      var costLEDLight = ledRollsLight * PRICE.ledRoll;
+      var ledRollsLight = Math.ceil(Math.max(ledPer, PRICE.ledRollLen) / PRICE.ledRollLen);
+      var costLEDLight = ledRollsLight * (state.clr === 'tri' ? PRICE.tricolorRoll : PRICE.ledRoll);
       var mountsLight = Math.ceil(ledPer / PRICE.mountStep);
       var costMountsLight = mountsLight * PRICE.mount;
       var costBlockLight = PRICE.block;
@@ -1278,7 +1279,7 @@
     var glueMount=!!document.querySelector('input[name="mount-method"][value="glue"]:checked');
     var regionalPrice;
     try {
-      regionalPrice=window.MirrorStavropolPricing.calculate({shape:state.shape,width:w,height:h,height2:window.MirrorSize.read(document.getElementById('height2'))||0,shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,material:'silver',light:state.light,install:state.install,film:state.film,frontLight:state.frontLight,clr:state.clr,heat:state.heat,ledProfile:state.ledProfile,faceFrame:state.faceFrame,aluFrame:state.aluFrame,mountMethod:glueMount?'glue':'fixings',facet:state.facet,deliveryPrice:clientDelivery});
+      regionalPrice=window.MirrorStavropolPricing.calculate({shape:state.shape,width:w,height:h,height2:window.MirrorSize.read(document.getElementById('height2'))||0,shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,material:'silver',light:state.light,install:state.install,film:state.film,frontLight:state.frontLight,ctrl:state.ctrl,clr:state.clr,heat:state.heat,ledProfile:state.ledProfile,faceFrame:state.faceFrame,aluFrame:state.aluFrame,mountMethod:glueMount?'glue':'fixings',facet:state.facet,deliveryPrice:clientDelivery});
       if(shelf&&shelf.total!==regionalPrice.totalHeight)throw Error('Проверьте общую высоту и размер нижней части.');
     } catch(e){rejectSize(e.message,scrollResult!==false);return;}
     price=regionalPrice.total;
@@ -1296,7 +1297,7 @@
        Показываем только размер, форму, подсветку и опции.
        Себестоимость, наценка, комплектующие, доставка,
        доплаты и прибыль — только во внутреннем расчёте выше. */
-    var CLR_LABELS = { warm: 'тёплый', cold: 'холодный', neutral: 'нейтральный', tri: 'трёхцветный', tri: 'трёхцветный' };
+    var CLR_LABELS = { warm: 'тёплый', cold: 'холодный', neutral: 'нейтральный', tri: 'трёхцветный' };
     var CTRL_LABELS = { wave: 'взмах рукой', touch: 'сенсор на зеркале', remote: 'пульт ДУ', smart: 'Wi-Fi / умный дом' };
     var FACET_LABELS = { none: 'полировка', grind: 'шлифовка', '10': 'фацет 10 мм', '15': 'фацет 15 мм', '20': 'фацет 20 мм' };
 

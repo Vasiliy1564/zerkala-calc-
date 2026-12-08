@@ -66,7 +66,7 @@ function calculate(o){
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var tricolor=light&&(o.tricolor||o.clr==='tri'||o.color==='tri');
- var led=light?(per*(tricolor?2400:(Number(rates.ledRoll)||700))/(Number(rates.ledLen)||5)+(Number(rates.block)||800)+(Number(rates.switch)||500)*((tricolor?2:1)+(o.heat?1:0))):(o.heat?(Number(rates.switch)||500):0);
+ var led=light?(Math.ceil(Math.max(per,Number(rates.ledLen)||5)/(Number(rates.ledLen)||5))*(tricolor?2400:(Number(rates.ledRoll)||700))+(Number(rates.block)||800)+(Number(rates.switch)||700)*(1+(o.heat?1:0))):(o.heat?(Number(rates.switch)||700):0);
  var markup=light?2.3:2;
  var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;

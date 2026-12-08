@@ -254,8 +254,9 @@
     markup: 1.50,
     ledRoll: 600,
     ledRollLen: 5,
+    tricolorRoll: 2400,
     block: 650,
-    switch: 500,
+    switch: 700,
     purchaseTrip: 350
   };
 
@@ -533,7 +534,7 @@
     var hasLight = state.light;
     var clr = state.clr;
 
-    var colors = { warm: '#ffd28a', cold: '#bbddff', neutral: '#ffffff' };
+    var colors = { warm: '#ffd28a', cold: '#bbddff', neutral: '#ffffff', tri: '#e8d2a8' };
     var glowColor = colors[clr] || colors.neutral;
 
     var cx = VB_W / 2;
@@ -978,7 +979,7 @@
       if (!window.MirrorStavropolPricing) throw Error('Ставропольский прайс не загрузился.');
       stavCalc = window.MirrorStavropolPricing.calculate({
         shape:state.shape, width:w, height:h, height2:h2, material:state.material,
-        light:state.light, install:state.install, film:state.film, frontLight:state.frontLight,clr:state.clr, heat:state.heat,
+        light:state.light, install:state.install, film:state.film, frontLight:state.frontLight,ctrl:state.ctrl,clr:state.clr, heat:state.heat,
         ledProfile:state.ledProfile, faceFrame:state.faceFrame,
         leadTime:window.MirrorStavLead?window.MirrorStavLead.selected():'express',
         aluFrame:selectedFrame,mountMethod:glueMount?'glue':'fixings',shelfHeight:shelf?shelf.height:0,shelfWidth:shelf?shelf.width:0,sand:mirrorOptions.sand,
@@ -1006,7 +1007,7 @@
        Показываем только размер, форму, подсветку и опции.
        Себестоимость, наценка, комплектующие, доставка,
        доплаты и прибыль — только во внутреннем расчёте выше. */
-    var CLR_LABELS = { warm: 'тёплый 3000 K', cold: 'холодный 6500 K', neutral: 'дневной 4000 K' };
+    var CLR_LABELS = { warm: 'тёплый 3000 K', cold: 'холодный 6500 K', neutral: 'дневной 4000 K', tri: 'трёхцветный' };
     var CTRL_LABELS = { wave: 'взмах рукой', touch: 'сенсор на зеркале', remote: 'пульт ДУ', smart: 'Wi-Fi / умный дом' };
 
     if (window.onPersonalCalculation) {

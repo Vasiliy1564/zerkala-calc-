@@ -93,7 +93,7 @@ function clientQuote(items,t){
   var included=[];
   if(m.materialLabel)included.push(m.materialLabel);
   if(m.edgeLabel)included.push('кромка: '+m.edgeLabel.toLowerCase());
-  if(m.light){included.push((m.lightType==='front'?'фронтальная':'парящая')+' LED-подсветка');if(m.clr==='tri')included.push('две сенсорные кнопки для света');if(m.clr)included.push(({warm:'тёплый',neutral:'нейтральный',cold:'холодный',tri:'трёхцветный',tri:'трёхцветный'}[m.clr]||m.clr)+' свет');if(m.ctrl)included.push('управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl));}
+  if(m.light){included.push((m.lightType==='front'?'фронтальная':'парящая')+' LED-подсветка');if(m.clr)included.push(({warm:'тёплый',neutral:'нейтральный',cold:'холодный',tri:'трёхцветный'}[m.clr]||m.clr)+' свет');if(m.ctrl)included.push('управление: '+({wave:'взмах рукой',touch:'сенсор',remote:'пульт',smart:'Wi-Fi'}[m.ctrl]||m.ctrl));}
   if(m.film)included.push('бронеплёнка');
   if(m.heat)included.push('подогрев с отдельной сенсорной кнопкой');
   if(m.aluFrame)included.push('каркас из алюминиевого уголка 1,5 мм');
