@@ -1030,9 +1030,11 @@
     if (state.film) {
       price += geo.area * (supplierQuote.pricingMode === 'stavropol' ? 200 : 500);
     }
-    /* Подогрев: фиксированная доплата */
+    /* Подогрев: до 110 см включительно — 1 000 ₽, выше — 1 500 ₽. */
     if (state.heat) {
-      price += 2500;
+      var heatHeight = state.shape === 'circle' ? w
+        : (state.shape === 'double' || state.shape === 'semidouble' ? h + h2 : h);
+      price += heatHeight <= 1100 ? 1000 : 1500;
     }
 
     /* Дополнительные алюминиевые опции — по расчётному периметру,

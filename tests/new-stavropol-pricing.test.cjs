@@ -13,9 +13,9 @@ test('222 × 140 cm faceted mirror uses 130% on sheet and treatment, LED and fra
 test('170 × 80 arch: grind only, tricolour and heating add three switches',()=>{
  const base={shape:'arch',width:800,height:1700,light:true,facet:'none',clr:'tri',heat:true};
  const r=p.calculate(base);
- assert.equal(Math.round(r.total),11930);
+ assert.equal(Math.round(r.total),12116);
  near(r.edgeCost,5*80);
- near(r.ledCost,r.perimeter*440+800+3*500);
+ near(r.ledCost,r.perimeter*480+800+3*500);
  near(p.calculate({...base,facet:'20'}).total,r.total);
  near(p.calculate({...base,aluFrame:true}).total-r.total,r.perimeter*90);
 });
