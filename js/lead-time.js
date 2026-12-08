@@ -32,7 +32,7 @@ function refresh(){
  rush.disabled=can===false;normal.disabled=can!==false||standardEligibility()===false;
  rush.checked=can!==false;normal.checked=can===false&&standardEligibility()!==false;
  [rush,normal].forEach(function(input){var card=input.closest('.lead-time-card');if(card)card.classList.toggle('lead-time-selected',input.checked);});
- if(note)note.textContent=can===false?(normal.disabled?'Размер больше 320 × 200 см — нужна индивидуальная смета.':'По размеру подходит Максим: 1 550 ₽/м², до 10 дней.'):'По размеру подходит Стас: 1 650 ₽/м², до 7 дней.';
+ if(note)note.textContent=can===false?(normal.disabled?'Размер больше 320 × 200 см — нужна индивидуальная смета.':'Для этого размера доступно изготовление до 10 дней.'):'Для этого размера доступно изготовление до 7 дней.';
 }
 function purchaseRate(){refresh();return eligibility()===false?STANDARD:(selected()==='express'?EXPRESS:STANDARD);}
 function currentLabel(){refresh();return selected()==='express'?'до 7 дней':'до 10 дней';}
