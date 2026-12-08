@@ -364,8 +364,8 @@
     state.supplierCost=supplierCost&&supplierCost.value!==''?Number(supplierCost.value):null;
     var material = $('input[name="material"]:checked');
     state.material = material ? material.value : 'silver';
-    var l = $('input[name="light"]:checked');
-    if (l) state.light = l.value === 'on';
+    var mode = $('input[name="light-mode"]:checked');
+    if (mode) { state.light = mode.value !== 'off'; state.frontLight = mode.value === 'front'; }
     var c = $('input[name="ctrl"]:checked');
     if (c) state.ctrl = c.value;
     var cl = $('input[name="clr"]:checked');
@@ -378,7 +378,6 @@
       return !!(o && o.checked);
     }
     state.film = opt('film');
-    state.frontLight = !!$('input[name="light-type"][value="front"]:checked');
     state.heat = opt('heat');
     state.aluFrame=opt('alu-frame');
     var reinfSel = document.getElementById('reinf');
@@ -1058,7 +1057,7 @@
     if (state.film) {
       inc += row('Бронеплёнка', 'да');
     }
-    if (state.frontLight) inc += row('Фронтальная подсветка — удаление амальгамы', fmt(stavCalc.floatingLightCost) + ' ₽ (' + area.toFixed(2) + ' м² × 1 600 ₽/м²)');
+    if (state.frontLight) inc += row('Фронтальная подсветка', 'с удалением амальгамы');
     if (state.heat) {
       inc += row('Подогрев', 'да');
     }
@@ -1142,8 +1141,24 @@
   $all('input[name="shape"]').forEach(function (r) {
     r.addEventListener('change', function () { pickShape(r.value); });
   });
-  $all('input[name="light"]').forEach(function (r) {
-    r.addEventListener('change', function () { setLight(r.value === 'on'); });
+  $all('input[name="light-mode"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var on = r.value !== 'off';
+      var lit = $('input[name="light"][value="on"]');
+      var unlit = $('input[name="light"][value="off"]');
+      var floating = $('input[name="light-type"][value="floating"]');
+      var front = $('input[name="light-type"][value="front"]');
+      if (lit) lit.checked = on;
+      if (unlit) unlit.checked = !on;
+      if (floating) floating.checked = r.value === 'floating';
+      if (front) front.checked = r.value === 'front';
+      state.frontLight = r.value === 'front';
+      setLight(on);
+      readState();
+      renderMirrorSvg();
+      var res = document.getElementById('calc-result');
+      if (res && res.classList.contains('show')) calc(false);
+    });
   });
   $all('input[name="clr"]').forEach(function (r) {
     r.addEventListener('change', function () { readState(); renderMirrorSvg(); });
