@@ -70,7 +70,9 @@ function calculate(o){
  var markup=light?2.3:2;
  var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;
- var floatingLightCost=light&&(o.frontLight||o.lightType==='front')?area*1600:0;
+ var floatingLightCost=light&&(o.frontLight||o.lightType==='front')?area*2000:0;
+ var oversizedPiece=pieces.some(function(piece){var longSide=Math.max(piece[0],piece[1]),shortSide=Math.min(piece[0],piece[1]);return longSide>2500||shortSide>1600;});
+ var facetTripCost=!frontFrame&&facet!=='none'&&facet!=='grind'&&oversizedPiece?700:0;
  if(o.heat)production+=full<=1100?1000:1500;
  if(o.ledProfile&&light)production+=per*300;
  var installBase=o.install?(light?Math.max(2500,Math.max(2000,area*1300)+500):Math.max(2000,area*1300)):0;
@@ -85,7 +87,7 @@ function calculate(o){
  var factor=1,installation=installBase;
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
- var total=(production+installBase)*factor+framePurchase+procurement+delivery+floatingLightCost;
+ var total=(production+installBase)*factor+framePurchase+procurement+delivery+floatingLightCost+facetTripCost;
  var frameParityAdjustment=0;
  if(frontFrame){
   var withoutFrame=calculate(Object.assign({},o,{faceFrame:'none'}));
