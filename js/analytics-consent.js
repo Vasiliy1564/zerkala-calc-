@@ -3,12 +3,14 @@
   var script = document.currentScript;
   if (!script || window.ZerkaloAnalyticsConsent) return;
   var cfg = script.dataset;
+  var isStavropolSite = /^(www\.)?zerkalo-pro-stavropol\.ru$/.test(location.hostname);
+  var counter = isStavropolSite ? '110977686' : cfg.counter;
   var version = cfg.version || '2026-11-04.2';
   var key = 'zerkalo-analytics-consent';
   var days = 180;
   var loaded = false;
   var panel;
-  var ready = cfg.enabled === 'true' && /^\d+$/.test(cfg.counter || '') &&
+  var ready = cfg.enabled === 'true' && /^\d+$/.test(counter || '') &&
     cfg.operatorName && cfg.operatorAddress && cfg.operatorContact &&
     cfg.policyUrl && cfg.consentUrl;
 
@@ -58,8 +60,8 @@
       m[i].l=1*new Date();
       for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
       k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a);
-    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id='+cfg.counter,'ym');
-    window.ym(Number(cfg.counter), 'init', {
+    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id='+counter,'ym');
+    window.ym(Number(counter), 'init', {
       webvisor: false, clickmap: false, trackLinks: true,
       accurateTrackBounce: true,
       // Keep free-form query parameters and fragments out of analytics URLs.
@@ -72,7 +74,7 @@
     write('rejected');
     clearCookies();
     if (loaded && window.ym) {
-      window.ym(Number(cfg.counter), 'destruct');
+      window.ym(Number(counter), 'destruct');
       // Reload removes the already-loaded third-party runtime.
       location.reload();
       return;
