@@ -8,7 +8,7 @@ test('222 × 140 cm faceted mirror uses 130% on sheet and treatment, LED and fra
  near(r.total,18676.86);
  near(r.glassCost,5128.2);near(r.edgeCost,1448);near(r.ledCost,2900);near(r.angleCharge,651.6);
  near(p.calculate({...o,facet:'15'}).total-r.total,-7.24*50*2.3);
- near(p.calculate({...o,frontLight:true}).total-r.total,3.108*1600);
+ near(p.calculate({...o,frontLight:true}).total-r.total,3.108*2000);
 });
 test('170 × 80 arch: tricolour uses one 5 m roll and one color button; heater has its own button',()=>{
  const base={shape:'arch',width:800,height:1700,light:true,facet:'none',clr:'tri',heat:true};
@@ -32,6 +32,16 @@ test('heating boundary, glue and independent services',()=>{
  assert.equal(p.calculate(plain).aluFrame,false);
  near(p.calculate({...plain,install:true}).total-p.calculate(plain).total,3.108*1300);
  near(p.calculate({...plain,deliveryPrice:500}).total-p.calculate(plain).total,500);
+});
+
+test('oversized sheet trip fee is one-time, facet-only, and silent',()=>{
+ const o={shape:'rect',width:800,height:2600,light:false,facet:'10',frameDisabled:true,install:false};
+ const extras=r=>r.total-r.productionCost*r.serviceFactor-r.procurement-r.delivery-r.installation;
+ const faceted=p.calculate(o),plain=p.calculate({...o,facet:'none'});
+ near(extras(faceted)-extras(plain),700);
+ const boundary={...o,height:2500};
+ near(extras(p.calculate(boundary))-extras(p.calculate({...boundary,facet:'none'})),0);
+ assert.equal(Object.prototype.hasOwnProperty.call(faceted,'facetTripCost'),false);
 });
 
 test('front frame price reverses a negative frame difference and leaves positive premium unchanged',()=>{
