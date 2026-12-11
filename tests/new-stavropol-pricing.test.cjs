@@ -2,18 +2,18 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const p=require('../js/stavropol-pricing.js');
 const near=(a,b)=>assert.ok(Math.abs(a-b)<0.02,`${a} != ${b}`);
-test('222 × 140 cm faceted mirror uses 130% on sheet and treatment, LED and frame by metre',()=>{
+test('222 × 140 cm faceted mirror uses 150% on sheet and treatment, LED and frame by metre',()=>{
  const o={shape:'rect',width:1400,height:2220,light:true,facet:'20'};
  const r=p.calculate(o);
- near(r.total,18676.86);
+ near(r.total,19992.1);
  near(r.glassCost,5128.2);near(r.edgeCost,1448);near(r.ledCost,2900);near(r.angleCharge,651.6);
- near(p.calculate({...o,facet:'15'}).total-r.total,-7.24*50*2.3);
+ near(p.calculate({...o,facet:'15'}).total-r.total,-7.24*50*2.5);
  near(p.calculate({...o,frontLight:true}).total-r.total,3.108*2000);
 });
 test('170 × 80 arch: tricolour uses one 5 m roll and one color button; heater has its own button',()=>{
  const base={shape:'arch',width:800,height:1700,light:true,facet:'none',clr:'tri',heat:true};
  const r=p.calculate(base);
- assert.equal(Math.round(r.total),12181);
+ assert.equal(Math.round(r.total),12710);
  near(r.edgeCost,5*80);
  near(r.ledCost,2400+800+2*700);
  near(p.calculate({...base,facet:'20'}).total,r.total);
@@ -45,10 +45,19 @@ test('front frame price reverses a negative frame difference and leaves positive
  const plain=p.calculate({...o,faceFrame:'none'});
  const black=p.calculate({...o,faceFrame:'black'});
  const gold=p.calculate({...o,faceFrame:'gold'});
- near(plain.total,8553.2);
- near(black.total,8721.2);
- near(black.total-plain.total,plain.total-8385.2);
- assert.equal(black.frameParityAdjustment,336);
+ near(plain.total,8810);
+ near(black.total,9050);
+ near(black.total-plain.total,plain.total-8570);
+ assert.equal(black.frameParityAdjustment,480);
  assert.equal(gold.frameParityAdjustment,0);
  assert.ok(gold.total>plain.total);
+});
+
+test('180 × 80 cm lit rectangle uses 150% on glass and polishing, with two LED rolls',()=>{
+ const o={shape:'rect',width:800,height:1800,light:true,ctrl:'wave',clr:'warm'};
+ const r=p.calculate(o);
+ near(r.glassCost+r.edgeCost,3000);
+ near(r.ledCost,2900);
+ near(r.total,10400);
+ near(p.calculate({...o,frontLight:true}).total-r.total,2880);
 });
