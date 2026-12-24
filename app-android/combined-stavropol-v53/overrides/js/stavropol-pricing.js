@@ -56,18 +56,19 @@ function calculate(o){
  var edgePer=figured?2*(w+full)/1000:per;
  var facet=String(o.facet===undefined?'none':o.facet);if(facet==='0')facet='none';
  if(!Object.prototype.hasOwnProperty.call(FACET,facet))throw Error('Уточните обработку кромки.');
- var rates=o.rates||{},glassRate=supplier===STAS?(Number(rates.mirror)||supplier.glass):(Number(rates.maximMirror)||supplier.glass);
- var edgeRate=figured?(Number(rates.edge)||STAS.edge):(supplier===STAS?(Number(rates.edge)||supplier.edge):(Number(rates.maximEdge)||supplier.edge));
+ var rates=o.rates||{}, cloud=root.MirrorCloudTariffs||{sheet:1650,edge:150,curvedSheetMultiplier:1.12,lightMultiplier:2.5,unlitMultiplier:2};
+ var glassRate=supplier===STAS?(Number(rates.mirror)||cloud.sheet):(Number(rates.maximMirror)||cloud.sheet);
+ var edgeRate=figured?(Number(rates.edge)||cloud.edge):(supplier===STAS?(Number(rates.edge)||cloud.edge):(Number(rates.maximEdge)||cloud.edge));
  var facetExtra=FACET[facet];
  if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
  // Доплата 12% только к полотну фигурного зеркала.
- var glass=area*glassRate*(figured?1.12:1),edge=edgePer*(edgeRate+facetExtra);
+ var glass=area*glassRate*(figured?cloud.curvedSheetMultiplier:1),edge=edgePer*(edgeRate+facetExtra);
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
- var markup=light?2.5:2;
+ var markup=light?cloud.lightMultiplier:cloud.unlitMultiplier;
  var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;
  var floatingLightCost=(o.frontLight||o.lightType==='front'||o.floatingLight)?area*2000:0; var oversizedPiece=pieces.some(function(piece){var longSide=Math.max(piece[0],piece[1]),shortSide=Math.min(piece[0],piece[1]);return longSide>2500||shortSide>1600;}); var facetTripCost=facet!=='none'&&facet!=='grind'&&oversizedPiece?700:0;

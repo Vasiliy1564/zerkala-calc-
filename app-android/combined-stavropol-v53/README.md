@@ -22,3 +22,9 @@ python3 tools/android/build-offline-apk.py \
 ```
 
 The previous 5.2 private signing key was unavailable, so 5.3 uses package ID `ru.zerkalopro.stavropolcalculator.v53` and alias `ZerkaloProStavropolV53`. The release-key backup is kept outside this repository. Use that same key for later updates to package `.v53`.
+
+## Cloud tariff updates (next APK)
+
+The mirror calculator loads the public tariff configuration from `https://zerkalo-pro-stavropol.ru/app-update/tariffs.js` over HTTPS. The file is the cloud tariff source for the combined app: set `sheet` (RUB/m²), `edge` (RUB/m), `curvedSheetMultiplier`, `lightMultiplier` and `unlitMultiplier` and increment the integer `version` for every price change. Keep the two websites' pricing in sync when changing tariffs. The app uses the last validated tariff from localStorage offline, otherwise its built-in default, and rejects invalid or older versions.
+
+This changes only mirror pricing; the glass-shelf page remains untouched. The APK must be rebuilt once from the existing combined template and signed with its original release key. Verify Android INTERNET permission and online/offline behavior on the installed APK before release. Earlier installed copies cannot acquire this new update mechanism without that one APK update.
