@@ -13,8 +13,8 @@ test('222 × 140 cm faceted mirror uses 150% on sheet and treatment, LED and fra
 test('170 × 80 arch: tricolour uses one 5 m roll and one color button; heater has its own button',()=>{
  const base={shape:'arch',width:800,height:1700,light:true,facet:'none',clr:'tri',heat:true};
  const r=p.calculate(base);
- assert.equal(Math.round(r.total),13632);
- near(r.edgeCost,5*80);
+ assert.equal(Math.round(r.total),14258);
+ near(r.edgeCost,5*150);
  near(r.ledCost,2400+800+2*700);
  near(p.calculate({...base,facet:'20'}).total,r.total);
  near(p.calculate({...base,aluFrame:true}).total-r.total,r.perimeter*90);
@@ -49,10 +49,10 @@ test('front frame price reverses a negative frame difference and leaves positive
  const plain=p.calculate({...o,faceFrame:'none'});
  const black=p.calculate({...o,faceFrame:'black'});
  const gold=p.calculate({...o,faceFrame:'gold'});
- near(plain.total,8810);
- near(black.total,9050);
+ near(plain.total,9035);
+ near(black.total,9500);
  near(black.total-plain.total,plain.total-8570);
- assert.equal(black.frameParityAdjustment,480);
+ assert.equal(black.frameParityAdjustment,930);
  assert.equal(gold.frameParityAdjustment,0);
  assert.ok(gold.total>plain.total);
 });

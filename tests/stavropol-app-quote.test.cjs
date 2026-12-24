@@ -12,7 +12,7 @@ test('default polishing does not add a facet surcharge to an 180 × 80 lit mirro
   assert.equal(Math.round(pricing.calculate({
     shape: 'rect', width: 800, height: 1800, material: 'silver', light: true,
     leadTime: 'express', facet: 'none'
-  }).total), 10400);
+  }).total), 10790);
 });
 
 test('discounted app quote updates the 70% prepayment and 30% balance', () => {
@@ -28,11 +28,21 @@ test('discounted app quote updates the 70% prepayment and 30% balance', () => {
 test('Android applies curved surcharge to mirror sheet only',()=>{
  const o={shape:'rounded',width:700,height:1900,light:true,facet:'grind'};
  const r=pricing.calculate(o);
- assert.ok(Math.abs(r.glassCost-r.area*r.supplierRate*1.25)<0.01);
- assert.ok(Math.abs(r.edgeCost-r.edgePerimeter*80)<0.01);
- assert.ok(Math.abs(r.productionCost-(r.glassCost+r.edgeCost)*2.35-r.ledCost)<0.01);
+ assert.ok(Math.abs(r.glassCost-r.area*r.supplierRate*1.12)<0.01);
+ assert.ok(Math.abs(r.edgeCost-r.edgePerimeter*150)<0.01);
+ assert.ok(Math.abs(r.productionCost-(r.glassCost+r.edgeCost)*2.5-r.ledCost)<0.01);
  const unlit=pricing.calculate({...o,light:false});
  assert.ok(Math.abs(unlit.productionCost-(unlit.glassCost+unlit.edgeCost)*2-unlit.mountCharge)<0.01);
  const straight=pricing.calculate({...o,shape:'rect'});
  assert.ok(Math.abs(straight.glassCost-straight.area*straight.supplierRate)<0.01);
+});
+
+ test('Combined app mirror calculator uses 1650 / 150, 12% sheet surcharge and correct markups',()=>{
+ const p=require('../app-android/combined-stavropol-v53/overrides/js/stavropol-pricing.js');
+ for(const shape of ['rect','arch','rounded'])for(const light of [false,true]){
+  const r=p.calculate({shape,width:800,height:1800,light,facet:'none'});
+  assert.ok(Math.abs(r.glassCost-r.area*1650*(shape==='rect'?1:1.12))<0.01);
+  assert.ok(Math.abs(r.edgeCost-r.edgePerimeter*150)<0.01);
+  assert.ok(Math.abs(r.productionCost-(r.glassCost+r.edgeCost)*(light?2.5:2)-r.ledCost-r.mountCharge)<0.01);
+ }
 });

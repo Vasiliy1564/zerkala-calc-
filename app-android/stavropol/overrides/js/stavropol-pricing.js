@@ -2,9 +2,9 @@
 (function(root){
 'use strict';
 var STAS={long:2500,short:1600,glass:1650,edge:150,days:7};
-var MAXIM={long:3200,short:2000,glass:1550,edge:90,days:10};
+var MAXIM={long:3200,short:2000,glass:1650,edge:150,days:10};
 var ANGLE={barLength:3000,rate:100,trip:500};
-var FACET={none:120,grind:80,'10':120,'15':150,'20':200};
+var FACET={none:150,grind:150,'10':120,'15':150,'20':200};
 var SHAPES={rect:1,arch:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
 function fit(w,h,s){return Math.max(w,h)<=s.long&&Math.min(w,h)<=s.short;}
 function perimeter(shape,w,h,h2,gap){
@@ -61,15 +61,15 @@ function calculate(o){
  var edgeRate=Number(rates[facet==='none'?'edge':facet==='grind'?'grind':'facet'+facet]);
  if(!Number.isFinite(edgeRate)||edgeRate<=0)edgeRate=FACET[facet];
  // Доплата за криволинейный раскрой применяется только к стоимости полотна.
- var glass=area*glassRate*(figured?1.25:1),edge=edgePer*edgeRate;
+ var glass=area*glassRate*(figured?1.12:1),edge=edgePer*edgeRate;
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var tricolor=light&&(o.tricolor||o.clr==='tri'||o.color==='tri');
  var led=light?(Math.ceil(Math.max(per,Number(rates.ledLen)||5)/(Number(rates.ledLen)||5))*(tricolor?2400:(Number(rates.ledRoll)||700))+(Number(rates.block)||800)+(Number(rates.switch)||700)*(1+(o.heat?1:0))):(o.heat?(Number(rates.switch)||700):0);
- // 135% для фигурных с подсветкой, 150% для прямых; без подсветки 100%.
- var markup=light?(figured?2.35:2.5):2;
+ // 150% для всех зеркал с подсветкой; без подсветки 100%.
+ var markup=light?2.5:2;
  var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;
  var floatingLightCost=light&&(o.frontLight||o.lightType==='front')?area*2000:0;

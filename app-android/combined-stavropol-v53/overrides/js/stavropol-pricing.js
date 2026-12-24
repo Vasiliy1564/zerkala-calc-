@@ -2,9 +2,9 @@
 (function(root){
 'use strict';
 var STAS={long:2500,short:1600,glass:1650,edge:150,days:7};
-var MAXIM={long:3200,short:2000,glass:1550,edge:90,days:10};
+var MAXIM={long:3200,short:2000,glass:1650,edge:150,days:10};
 var ANGLE={barLength:3000,rate:100,trip:500};
-var FACET={none:0,grind:50,'10':50,'20':100,'25':150};
+var FACET={none:0,grind:0,'10':50,'20':100,'25':150};
 var SHAPES={rect:1,arch:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
 function fit(w,h,s){return Math.max(w,h)<=s.long&&Math.min(w,h)<=s.short;}
 function perimeter(shape,w,h,h2,gap){
@@ -60,13 +60,14 @@ function calculate(o){
  var edgeRate=figured?(Number(rates.edge)||STAS.edge):(supplier===STAS?(Number(rates.edge)||supplier.edge):(Number(rates.maximEdge)||supplier.edge));
  var facetExtra=FACET[facet];
  if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
- var glass=area*glassRate,edge=edgePer*(edgeRate+facetExtra);
+ // Доплата 12% только к полотну фигурного зеркала.
+ var glass=area*glassRate*(figured?1.12:1),edge=edgePer*(edgeRate+facetExtra);
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
- var markup=figured?(1+(Number(rates.figuredMarkup)||165)/100):(light?(1+(Number(rates.lightMarkup)||150)/100):(1+(Number(rates.rectPlainMarkup)||100)/100));
+ var markup=light?2.5:2;
  var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;
  var floatingLightCost=(o.frontLight||o.lightType==='front'||o.floatingLight)?area*2000:0; var oversizedPiece=pieces.some(function(piece){var longSide=Math.max(piece[0],piece[1]),shortSide=Math.min(piece[0],piece[1]);return longSide>2500||shortSide>1600;}); var facetTripCost=facet!=='none'&&facet!=='grind'&&oversizedPiece?700:0;
