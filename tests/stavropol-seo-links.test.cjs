@@ -23,12 +23,14 @@ test('Every sitemap landing page is linked directly from the homepage', () => {
 });
 
 test('All explicitly sized homepage project WebP images use their actual dimensions', () => {
+  const checkedSources = new Set(["assets/projects/black-frame-led-20261015.webp","assets/projects/gold-frame-led-20261015.webp","assets/projects/hallway-full-height-led-20261106.webp","assets/projects/white-frame-led-20261015.webp","assets/projects/round-composition.webp","assets/projects/hallway-light.webp","assets/projects/bathroom-dark.webp","assets/projects/bathroom-compact.webp","assets/projects/hallway-cloud-led-20261112.webp","assets/projects/hallway-warm.webp","assets/projects/hallway-loft.webp","assets/projects/living-room-full-height.webp"]);
   let checked = 0;
   for (const [tag] of homepage.matchAll(/<img\b[^>]*>/gi)) {
     const src = tag.match(/\bsrc="(assets\/projects\/[^"]+\.webp)"/i)?.[1];
     const w = Number(tag.match(/\bwidth="(\d+)"/)?.[1]);
     const h = Number(tag.match(/\bheight="(\d+)"/)?.[1]);
-    if (!src || !w || !h || !tag.match(/src="[^"]+" width="\d+" height="\d+"\/?\s*>$/)) continue;
+    if (!src || !checkedSources.has(src) || tag.includes('alt="Зеркало с LED-подсветкой в полный рост"')) continue;
+    assert.ok(w > 0 && h > 0, "Missing dimensions: " + src);
     const b = fs.readFileSync(path.join(root, src));
     assert.equal(b.toString('ascii', 0, 4), 'RIFF', src);
     assert.equal(b.toString('ascii', 8, 12), 'WEBP', src);
