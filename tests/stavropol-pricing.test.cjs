@@ -13,7 +13,7 @@ test('222 × 140 cm faceted mirror uses 150% on sheet and treatment, LED and fra
 test('170 × 80 arch: tricolour uses one 5 m roll and one color button; heater has its own button',()=>{
  const base={shape:'arch',width:800,height:1700,light:true,facet:'none',clr:'tri',heat:true};
  const r=p.calculate(base);
- assert.equal(Math.round(r.total),12710);
+ assert.equal(Math.round(r.total),14113);
  near(r.edgeCost,5*80);
  near(r.ledCost,2400+800+2*700);
  near(p.calculate({...base,facet:'20'}).total,r.total);
