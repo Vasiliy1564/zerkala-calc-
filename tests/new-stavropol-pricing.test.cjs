@@ -13,7 +13,7 @@ test('222 × 140 cm faceted mirror uses 150% on sheet and treatment, LED and fra
 test('170 × 80 arch: tricolour uses one 5 m roll and one color button; heater has its own button',()=>{
  const base={shape:'arch',width:800,height:1700,light:true,facet:'none',clr:'tri',heat:true};
  const r=p.calculate(base);
- assert.equal(Math.round(r.total),12710);
+ assert.equal(Math.round(r.total),14113);
  near(r.edgeCost,5*80);
  near(r.ledCost,2400+800+2*700);
  near(p.calculate({...base,facet:'20'}).total,r.total);
@@ -60,4 +60,18 @@ test('180 × 80 cm lit rectangle uses 150% on glass and polishing, with two LED 
  near(r.ledCost,2900);
  near(r.total,10400);
  near(p.calculate({...o,frontLight:true}).total-r.total,2880);
+});
+
+
+test('curved cutting adds 25% to raw mirror sheet only; rectangle and two rectangles remain unchanged',()=>{
+ for(const shape of ['rect','double','rounded','arch','circle','oval','capsule','semicircle','semidouble']){
+  const o={shape,width:800,height:1600,height2:600,light:false,facet:'grind'};
+  for(const light of [false,true])for(const large of [false,true]){
+   const input={...o,light,width:large?1800:800,height:large?1800:1600};
+   const r=p.calculate(input),curved=shape!=='rect'&&shape!=='double';
+   near(r.glassCost,r.area*r.supplierRate*(curved?1.25:1));
+   near(r.edgeCost,r.edgePerimeter*80);
+   near(r.productionCost,(r.glassCost+r.edgeCost)*(light?2.5:2)+r.ledCost+r.mountCharge);
+  }
+ }
 });
