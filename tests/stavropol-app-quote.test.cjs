@@ -23,3 +23,13 @@ test('discounted app quote updates the 70% prepayment and 30% balance', () => {
   assert.match(actual, /Остаток 30%: 3\s135 ₽/);
   assert.match(actual, /Кромка: полировка/);
 });
+
+
+test('Android applies curved surcharge to mirror sheet only',()=>{
+ const o={shape:'rounded',width:700,height:1900,light:true,facet:'grind'};
+ const r=pricing.calculate(o);
+ assert.ok(Math.abs(r.glassCost-r.area*r.supplierRate*1.25)<0.01);
+ assert.ok(Math.abs(r.edgeCost-r.edgePerimeter*80)<0.01);
+ const straight=pricing.calculate({...o,shape:'rect'});
+ assert.ok(Math.abs(straight.glassCost-straight.area*straight.supplierRate)<0.01);
+});
