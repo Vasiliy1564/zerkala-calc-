@@ -60,7 +60,8 @@ function calculate(o){
  var rates=o.rates||{},glassRate=supplier===STAS?(Number(rates.mirror)||supplier.glass):(Number(rates.maximMirror)||supplier.glass);
  var edgeRate=Number(rates[facet==='none'?'edge':facet==='grind'?'grind':'facet'+facet]);
  if(!Number.isFinite(edgeRate)||edgeRate<=0)edgeRate=FACET[facet];
- var glass=area*glassRate,edge=edgePer*edgeRate;
+ // Доплата за криволинейный раскрой применяется только к стоимости полотна.
+ var glass=area*glassRate*(figured?1.25:1),edge=edgePer*edgeRate;
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
