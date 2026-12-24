@@ -40,17 +40,18 @@ test('oversized sheet trip fee is one-time, facet-only, and silent',()=>{
  assert.equal(Object.prototype.hasOwnProperty.call(faceted,'facetTripCost'),false);
 });
 
-test('front frame price reverses a negative frame difference and leaves positive premium unchanged',()=>{
- const o={shape:'rect',width:800,height:700,light:true,facet:'none',clr:'tri',heat:true,install:false};
- const plain=p.calculate({...o,faceFrame:'none'});
- const black=p.calculate({...o,faceFrame:'black'});
- const gold=p.calculate({...o,faceFrame:'gold'});
- near(plain.total,9035);
- near(black.total,9500);
- near(black.total-plain.total,plain.total-8570);
- assert.equal(black.frameParityAdjustment,930);
- assert.equal(gold.frameParityAdjustment,0);
- assert.ok(gold.total>plain.total);
+test('face frame is an exact per-metre surcharge, with no change to mirror base price',()=>{
+ for(const size of [[600,1800],[600,900],[800,700]])for(const light of [false,true])for(const heat of [false,true]){
+  const o={shape:'rect',width:size[0],height:size[1],light,facet:'none',clr:'warm',heat,install:false};
+  const plain=p.calculate({...o,faceFrame:'none'});
+  for(const [color,rate] of [['black',300],['white',300],['gold',450]]){
+   const framed=p.calculate({...o,faceFrame:color});
+   near(framed.faceFrameCost,plain.perimeter*rate);
+   near(framed.total-plain.total,plain.perimeter*rate);
+   near(framed.edgeCost,plain.edgeCost);
+   near(framed.frameParityAdjustment,0);
+  }
+ }
 });
 
 test('180 × 80 cm lit rectangle uses 150% on glass and polishing, with two LED rolls',()=>{

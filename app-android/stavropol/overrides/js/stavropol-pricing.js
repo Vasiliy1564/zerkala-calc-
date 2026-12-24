@@ -63,7 +63,7 @@ function calculate(o){
  // Доплата за криволинейный раскрой применяется только к стоимости полотна.
  var glass=area*glassRate*(figured?1.12:1),edge=edgePer*edgeRate;
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
- if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
+ if(frontFrame&&figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
  var tricolor=light&&(o.tricolor||o.clr==='tri'||o.color==='tri');
@@ -84,18 +84,13 @@ function calculate(o){
  var glassTrip=supplier===MAXIM?(Number(rates.maximTrip)||1000):0;
  var framePurchase=aluFrame?per*90:0;
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
- var faceFrameCost=frontFrame?per*(o.faceFrame==='gold'?400:220):0;
+ var faceFrameCost=frontFrame?per*(o.faceFrame==='gold'?450:300):0;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
  var factor=1,installation=installBase;
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
  var total=(production+installBase)*factor+framePurchase+procurement+delivery+floatingLightCost+facetTripCost;
  var frameParityAdjustment=0;
- if(frontFrame){
-  var withoutFrame=calculate(Object.assign({},o,{faceFrame:'none'}));
-  if(total<withoutFrame.total)frameParityAdjustment=2*(withoutFrame.total-total);
-  total+=frameParityAdjustment;
- }
  return {total:total,glassCost:glass,edgeCost:edge,edgePerimeter:edgePer,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production+frameParityAdjustment,frameParityAdjustment:frameParityAdjustment,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
 var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
