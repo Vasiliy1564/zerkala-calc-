@@ -13,7 +13,7 @@ test('222 × 140 cm faceted mirror uses 150% on sheet and treatment, LED and fra
 test('170 × 80 arch: tricolour uses one 5 m roll and one color button; heater has its own button',()=>{
  const base={shape:'arch',width:800,height:1700,light:true,facet:'none',clr:'tri',heat:true};
  const r=p.calculate(base);
- assert.equal(Math.round(r.total),14113);
+ assert.equal(Math.round(r.total),13632);
  near(r.edgeCost,5*80);
  near(r.ledCost,2400+800+2*700);
  near(p.calculate({...base,facet:'20'}).total,r.total);
@@ -71,7 +71,7 @@ test('curved cutting adds 25% to raw mirror sheet only; rectangle and two rectan
    const r=p.calculate(input),curved=shape!=='rect'&&shape!=='double';
    near(r.glassCost,r.area*r.supplierRate*(curved?1.25:1));
    near(r.edgeCost,r.edgePerimeter*80);
-   near(r.productionCost,(r.glassCost+r.edgeCost)*(light?2.5:2)+r.ledCost+r.mountCharge);
+   near(r.productionCost,(r.glassCost+r.edgeCost)*(light?(curved?2.35:2.5):2)+r.ledCost+r.mountCharge);
   }
  }
 });
