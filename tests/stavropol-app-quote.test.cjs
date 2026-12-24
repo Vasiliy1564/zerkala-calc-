@@ -30,6 +30,9 @@ test('Android applies curved surcharge to mirror sheet only',()=>{
  const r=pricing.calculate(o);
  assert.ok(Math.abs(r.glassCost-r.area*r.supplierRate*1.25)<0.01);
  assert.ok(Math.abs(r.edgeCost-r.edgePerimeter*80)<0.01);
+ assert.ok(Math.abs(r.productionCost-(r.glassCost+r.edgeCost)*2.35-r.ledCost)<0.01);
+ const unlit=pricing.calculate({...o,light:false});
+ assert.ok(Math.abs(unlit.productionCost-(unlit.glassCost+unlit.edgeCost)*2-unlit.mountCharge)<0.01);
  const straight=pricing.calculate({...o,shape:'rect'});
  assert.ok(Math.abs(straight.glassCost-straight.area*straight.supplierRate)<0.01);
 });
