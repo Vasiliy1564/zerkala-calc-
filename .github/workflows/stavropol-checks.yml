@@ -1,0 +1,50 @@
+name: Stavropol site checks
+on:
+  push:
+    branches: [main, 'ci/**', 'seo/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    name: Site and calculator regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run existing automated tests
+        run: node --test tests/*.test.cjs
+      - name: Verify sitemap targets and canonical URLs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          class Canonical(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.urls = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'link' and 'canonical' in a.get('rel', '').split():
+                      self.urls.append(a.get('href'))
+          ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = ET.parse('sitemap.xml').findall('.//s:loc', ns)
+          assert urls, 'Empty sitemap'
+          for loc in urls:
+              url = loc.text
+              u = urlsplit(url)
+              assert u.scheme == 'https' and u.netloc == 'zerkalo-pro-stavropol.ru', url
+              p = Path(u.path.lstrip('/') or 'index.html')
+              assert p.is_file(), f'Missing: {p}'
+              parser = Canonical()
+              parser.feed(p.read_text(encoding='utf-8'))
+              assert parser.urls == [url], f'Canonical mismatch: {p}: {parser.urls}'
+              print('OK', url)
+          PY
