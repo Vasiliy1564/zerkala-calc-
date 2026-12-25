@@ -1,0 +1,32 @@
+name: Stavropol IndexNow
+on:
+  push:
+    branches: [main, 'seo/**']
+    paths:
+      - '*.html'
+      - 'sitemap.xml'
+      - 'd67a4cbc49ce3911417850346c01ec364834747840ad1c293c6e52cfd078ea57.txt'
+      - 'tools/indexnow_stavropol.py'
+      - '.github/workflows/indexnow-stavropol.yml'
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate or submit changed sitemap URLs
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$BEFORE" = '0000000000000000000000000000000000000000' ]; then
+            BEFORE=$(git rev-parse HEAD^)
+          fi
+          if [ "$GITHUB_REF" = 'refs/heads/main' ]; then
+            python3 tools/indexnow_stavropol.py --before "$BEFORE" --submit
+          else
+            python3 tools/indexnow_stavropol.py --before "$BEFORE"
+          fi
