@@ -36,6 +36,7 @@ function refresh(){
  timer=w.setTimeout(finish,5000);d.head.appendChild(tag);
 }
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',function(){status();refresh();},{once:true});else{status();refresh();}
+w.setInterval(function(){if(!d.hidden)refresh();},60000);
 w.addEventListener('online',function(){lastAttempt=0;refresh();});
 d.addEventListener('visibilitychange',function(){if(!d.hidden)refresh();});
 })(window,document);

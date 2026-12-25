@@ -4,7 +4,7 @@
 var STAS={long:2500,short:1600,glass:1650,edge:150,days:7};
 var MAXIM={long:3200,short:2000,glass:1650,edge:150,days:10};
 var ANGLE={barLength:3000,rate:100,trip:500};
-var FACET={none:0,grind:0,'10':50,'20':100,'25':150};
+var FACET={none:150,grind:150,'5':120,'10':120,'15':150,'20':200,'25':300};
 var SHAPES={rect:1,arch:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
 function fit(w,h,s){return Math.max(w,h)<=s.long&&Math.min(w,h)<=s.short;}
 function perimeter(shape,w,h,h2,gap){
@@ -56,40 +56,43 @@ function calculate(o){
  var edgePer=figured?2*(w+full)/1000:per;
  var facet=String(o.facet===undefined?'none':o.facet);if(facet==='0')facet='none';
  if(!Object.prototype.hasOwnProperty.call(FACET,facet))throw Error('Уточните обработку кромки.');
- var rates=o.rates||{}, cloud=root.MirrorCloudTariffs||{sheet:1650,edge:150,curvedSheetMultiplier:1.12,lightMultiplier:2.5,unlitMultiplier:2};
+ if(figured&&facet!=='grind')facet='grind';
+ var rates=o.rates||{},cloud=root.MirrorCloudTariffs||{sheet:1650,edge:150,curvedSheetMultiplier:1.12,lightMultiplier:2.5,unlitMultiplier:2};
  var glassRate=supplier===STAS?(Number(rates.mirror)||cloud.sheet):(Number(rates.maximMirror)||cloud.sheet);
- var edgeRate=figured?(Number(rates.edge)||cloud.edge):(supplier===STAS?(Number(rates.edge)||cloud.edge):(Number(rates.maximEdge)||cloud.edge));
- var facetExtra=FACET[facet];
- if(facet!=='none'&&rates.edge){var custom=facet==='grind'?rates.grind:rates['facet'+facet];if(Number.isFinite(Number(custom)))facetExtra=Number(custom)-Number(rates.edge);}
- // Доплата 12% только к полотну фигурного зеркала.
- var glass=area*glassRate*(figured?cloud.curvedSheetMultiplier:1),edge=edgePer*(edgeRate+facetExtra);
+ var edgeRate=Number(rates[facet==='none'?'edge':facet==='grind'?'grind':'facet'+facet]);
+ if(!Number.isFinite(edgeRate)||edgeRate<=0)edgeRate=(facet==='none'||facet==='grind')?cloud.edge:FACET[facet];
+ // Доплата за криволинейный раскрой применяется только к стоимости полотна.
+ var glass=area*glassRate*(figured?cloud.curvedSheetMultiplier:1),edge=edgePer*edgeRate;
  var frontFrame=o.faceFrame&&o.faceFrame!=='none';
- if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');edge=0;}
+ if(frontFrame&&figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');
  var light=!!o.light,glue=!light&&o.mountMethod==='glue';
  var mounting=glue||light?0:(area>1.5?4:area>1.2?3:2)*(Number(rates.mount)||150);
- var led=light?(Math.ceil(per/(Number(rates.ledLen)||5))*(Number(rates.ledRoll)||700)+(Number(rates.block)||800)+(Number(rates.switch)||500)):0;
+ var tricolor=light&&(o.tricolor||o.clr==='tri'||o.color==='tri');
+ var led=light?(Math.ceil(Math.max(per,Number(rates.ledLen)||5)/(Number(rates.ledLen)||5))*(tricolor?2400:(Number(rates.ledRoll)||700))+(Number(rates.block)||800)+(Number(rates.switch)||700)*(1+(o.heat?1:0))):(o.heat?(Number(rates.switch)||700):0);
+ // 150% для всех зеркал с подсветкой; без подсветки 100%.
  var markup=light?cloud.lightMultiplier:cloud.unlitMultiplier;
  var production=(glass+edge)*markup+led+mounting;
  if(o.film)production+=area*200;
- var floatingLightCost=(o.frontLight||o.lightType==='front'||o.floatingLight)?area*2000:0; var oversizedPiece=pieces.some(function(piece){var longSide=Math.max(piece[0],piece[1]),shortSide=Math.min(piece[0],piece[1]);return longSide>2500||shortSide>1600;}); var facetTripCost=facet!=='none'&&facet!=='grind'&&oversizedPiece?700:0;
- if(o.heat)production+=2500;
+ var floatingLightCost=light&&(o.frontLight||o.lightType==='front')?area*2000:0;
+ var oversizedPiece=pieces.some(function(piece){var longSide=Math.max(piece[0],piece[1]),shortSide=Math.min(piece[0],piece[1]);return longSide>2500||shortSide>1600;});
+ var facetTripCost=facet!=='none'&&facet!=='grind'&&oversizedPiece?700:0;
+ if(o.heat)production+=full<=1100?1000:1500;
  if(o.ledProfile&&light)production+=per*300;
  var installBase=o.install?(light?Math.max(2500,Math.max(2000,area*1300)+500):Math.max(2000,area*1300)):0;
- var frameDisabled=!!o.frameDisabled;
- var required=!frameDisabled&&!glue&&(full>=2000||w>1000);
- var aluFrame=!frameDisabled&&!glue&&(required||!!o.aluFrame),angleBars=aluFrame?bars(shape,w,h,h2,per):0;
- var angleTrip=aluFrame&&supplier===MAXIM?(Number(rates.frameTrip)||ANGLE.trip):0;
+ var required=!o.frameDisabled&&(full>=2000||w>1000)&&!glue;
+ var aluFrame=!o.frameDisabled&&!glue&&(required||!!o.aluFrame),angleBars=aluFrame?bars(shape,w,h,h2,per):0;
+ var angleTrip=0;
  var glassTrip=supplier===MAXIM?(Number(rates.maximTrip)||1000):0;
- var frameRate=light?70:(Number(rates.aluFrameRate)||ANGLE.rate);
- var framePurchase=angleBars*3*frameRate;
+ var framePurchase=aluFrame?per*90:0;
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
- var faceFrameCost=faceFrameBars*(o.faceFrame==='gold'?800:400)*2;
+ var faceFrameCost=frontFrame?per*(o.faceFrame==='gold'?450:300):0;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
- var factor=light?1:(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
+ var factor=1,installation=installBase;
  var procurement=glassTrip+angleTrip;
  var delivery=Number(o.deliveryPrice)||0;
  var total=(production+installBase)*factor+framePurchase+procurement+delivery+floatingLightCost+facetTripCost;
- return {total:total,glassCost:glass,edgeCost:edge,edgePerimeter:edgePer,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
+ var frameParityAdjustment=0;
+ return {total:total,glassCost:glass,edgeCost:edge,edgePerimeter:edgePer,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production+frameParityAdjustment,frameParityAdjustment:frameParityAdjustment,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
 var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MirrorStavropolPricing=api;
