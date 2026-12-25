@@ -976,7 +976,7 @@
       if (!window.MirrorStavropolPricing) throw Error('Ставропольский прайс не загрузился.');
       stavCalc = window.MirrorStavropolPricing.calculate({
         shape:state.shape, width:w, height:h, height2:h2, material:state.material,
-        light:state.light, lightType:state.lightType, frontLight:state.light&&state.lightType==='front',
+        light:state.light, lightType:state.lightType, frontLight:state.light&&state.lightType==='front', clr:state.clr,
         install:state.install, film:state.film, heat:state.heat,
         ledProfile:state.ledProfile, faceFrame:state.faceFrame,
         leadTime:window.MirrorStavLead?window.MirrorStavLead.selected():'express',
