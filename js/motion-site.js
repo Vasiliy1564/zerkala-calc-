@@ -68,6 +68,8 @@ function render(){
  for(const id of ids){markup=markup.replaceAll('id="'+id+'"','id="motion_'+id+'"').replaceAll('url(#'+id+')','url(#motion_'+id+')');}
  let model=mirror.querySelector('.motion-model');if(!model){model=document.createElementNS('http://www.w3.org/2000/svg','svg');model.classList.add('motion-model');model.setAttribute('aria-hidden','true');mirror.prepend(model);}
  const changed=latest!==shape+'|'+material+'|'+tone;latest=shape+'|'+material+'|'+tone;
+ const hasGeometry=!!source.querySelector('#realMirrorClip > *');
+ mirror.classList.toggle('preview-fallback',!hasGeometry);
  model.innerHTML=markup;model.setAttribute('viewBox','0 0 170 240');
  // Show the selected luminous strips on the actual mirror geometry.
  const stripes=checked('mirror-sand')?.value==='stripes';

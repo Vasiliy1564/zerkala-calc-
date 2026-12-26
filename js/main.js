@@ -93,13 +93,32 @@
   var MAX_URL = 'https://max.ru/u/f9LHodD0cOLbb_I_NfS4ans5ICo43Baa1UqtWuFJuR82JHYzk0Y3OhzIpvI';
 
   /* ---------- Fallback для битых картинок ---------- */
-  document.addEventListener('error', function (e) {
-    var t = e.target;
-    if (t && t.tagName === 'IMG' && !t.dataset.fallback) {
-      t.dataset.fallback = '1';
-      t.src = PLACEHOLDER;
+  // Retry local photographs once before falling back; some mobile caches return
+  // a blank 1px placeholder even though the same file opens directly.
+  function recoverPhoto(t) {
+    if (!t || t.tagName !== 'IMG' || t.dataset.fallback) return;
+    var src = t.getAttribute('src');
+    if (!src || src.indexOf('data:') === 0) return;
+    var url;
+    try { url = new URL(src, document.baseURI); } catch (_) { return; }
+    if (!t.dataset.photoRetried && url.origin === location.origin && url.pathname.indexOf('/assets/') === 0) {
+      t.dataset.photoRetried = '1';
+      url.searchParams.set('photo-retry', '20261226');
+      t.loading = 'eager';
+      t.src = url.href;
+      return;
     }
+    t.dataset.fallback = '1';
+    t.src = PLACEHOLDER;
+  }
+  document.addEventListener('error', function (e) { recoverPhoto(e.target); }, true);
+  document.addEventListener('load', function (e) {
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.naturalWidth<=1)recoverPhoto(t);
   }, true);
+  $all('img[src]').forEach(function(t){
+    if(t.complete&&t.naturalWidth<=1)recoverPhoto(t);
+  });
 
   /* ---------- Год в подвале ---------- */
   var yearEl = $('#year');

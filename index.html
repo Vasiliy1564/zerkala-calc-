@@ -251,6 +251,12 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 #quote-form .options--checks .install-info{flex:1 0 100%!important;width:100%!important}
 @media(max-width:390px){#quote-form{gap:12px!important}#quote-form .options,#quote-form .options--checks{gap:6px!important}#quote-form .options>label,#quote-form .options--checks>label{min-height:36px!important;padding:7px 9px!important;font-size:12px!important}#faceFrameOpt>.options>label{flex:1 1 calc(50% - 6px)!important}}
 </style>
+<style>
+/* Keep images and the calculator visible even if a mobile image request or animation fails. */
+#projects .project img, .products .product img {opacity:1!important;visibility:visible!important;}
+#stage>#motion-mirror.preview-fallback{background:linear-gradient(140deg,#f4f4ef,#a7b5b4 56%,#e0e4df)!important;border:2px solid #e8e5e1!important;box-shadow:5px 8px 14px #0005!important;}
+#stage.lit>#motion-mirror.preview-fallback{box-shadow:0 0 15px 4px rgba(var(--led-rgb,255,237,196),.75),0 0 32px 10px rgba(var(--led-rgb,255,237,196),.35),5px 8px 14px #0005!important;}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">К содержимому</a>
@@ -294,7 +300,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 <div class="stat"><b>Ставрополь и край</b><span>доставка и монтаж под ключ</span></div>
 </div></section>
 <section class="ba" id="before-after"><div class="ba-wrap"><h2>Один свет меняет всю комнату</h2><p class="ba-sub">Потяните ползунок: слева комната без подсветки, справа с зеркалом Зеркало Pro.</p>
-<div class="ba-box" id="baBox"><img class="ba-off" src="assets/projects/hallway-full-height-led-20261106.webp" alt="Прихожая с зеркалом, подсветка выключена" loading="lazy" width="1086" height="1448"><div class="ba-top"><img src="assets/projects/hallway-full-height-led-20261106.webp" alt="Прихожая с зеркалом, тёплая подсветка включена" loading="lazy" width="1086" height="1448"></div><span class="ba-tag l">Свет выкл</span><span class="ba-tag r">Свет вкл</span><div class="ba-handle"><i>↔</i></div><input id="baRange" type="range" min="0" max="100" value="50" aria-label="Сравнить комнату со светом и без"></div></div></section>
+<div class="ba-box" id="baBox"><img class="ba-off" src="assets/projects/hallway-full-height-led-20261106.webp" alt="Прихожая с зеркалом, подсветка выключена" loading="eager" decoding="async" width="1086" height="1448"><div class="ba-top"><img src="assets/projects/hallway-full-height-led-20261106.webp" alt="Прихожая с зеркалом, тёплая подсветка включена" loading="eager" decoding="async" width="1086" height="1448"></div><span class="ba-tag l">Свет выкл</span><span class="ba-tag r">Свет вкл</span><div class="ba-handle"><i>↔</i></div><input id="baRange" type="range" min="0" max="100" value="50" aria-label="Сравнить комнату со светом и без"></div></div></section>
 <section aria-labelledby="projects-title" class="section projects-showcase" id="projects">
 <div class="container">
 <div class="section-head projects-head">
@@ -313,98 +319,98 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 <button class="filter" data-filter="compact" type="button">Компактные</button>
 <button class="filter" data-filter="gold-frame" type="button">В золотой раме</button>
 </div>
-<div class="projects-grid" id="work-gallery"><button class="project project--tall-photo" data-caption="Асимметричное зеркало с LED-подсветкой над подвесной консолью в прихожей" data-category="light hallway" type="button"><img alt="Асимметричное зеркало с LED-подсветкой над подвесной консолью в прихожей" height="1448" loading="lazy" src="assets/projects/mirror-hallway-asymmetric-led-20261207.webp" width="1086"/><span class="project-info"><strong>Зеркало с подсветкой в прихожей</strong><span>Фигурная форма · парящая подсветка</span></span></button><button class="project project--tall-photo" data-caption="Большое зеркало без рамы и подсветки в светлой прихожей" data-category="no-light full-height hallway" type="button">
-<img alt="Большое зеркало без рамы и подсветки в светлой прихожей с белым плинтусом" height="1536" loading="lazy" src="assets/projects/hallway-large-frameless-20261203.webp" width="1229"/>
+<div class="projects-grid" id="work-gallery"><button class="project project--tall-photo" data-caption="Асимметричное зеркало с LED-подсветкой над подвесной консолью в прихожей" data-category="light hallway" type="button"><img alt="Асимметричное зеркало с LED-подсветкой над подвесной консолью в прихожей" height="1448" loading="eager" decoding="async" src="assets/projects/mirror-hallway-asymmetric-led-20261207.webp" width="1086"/><span class="project-info"><strong>Зеркало с подсветкой в прихожей</strong><span>Фигурная форма · парящая подсветка</span></span></button><button class="project project--tall-photo" data-caption="Большое зеркало без рамы и подсветки в светлой прихожей" data-category="no-light full-height hallway" type="button">
+<img alt="Большое зеркало без рамы и подсветки в светлой прихожей с белым плинтусом" height="1536" loading="eager" decoding="async" src="assets/projects/hallway-large-frameless-20261203.webp" width="1229"/>
 <span class="project-info"><strong>Большое зеркало в прихожей</strong><span>Без рамы · без подсветки</span></span>
 </button><button class="project project--tall-photo" data-caption="Высокое зеркало без подсветки в светлой прихожей над тумбой" data-category="no-light full-height hallway" type="button">
-<img alt="Высокое зеркало без подсветки над тумбой в светлой прихожей" height="1448" loading="lazy" src="assets/projects/hallway-mirror-cabinet-20261202.webp" width="1086"/>
+<img alt="Высокое зеркало без подсветки над тумбой в светлой прихожей" height="1448" loading="eager" decoding="async" src="assets/projects/hallway-mirror-cabinet-20261202.webp" width="1086"/>
 <span class="project-info"><strong>Зеркало в прихожей</strong><span>Без подсветки · в полный рост</span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркальная дверь шкафа-купе в светлой прихожей" data-category="no-light full-height hallway wardrobe" type="button">
-<img alt="Зеркальная дверь шкафа-купе в светлой прихожей" height="1448" loading="lazy" src="assets/projects/wardrobe-mirror-hallway-20261202.webp" width="1086"/>
+<img alt="Зеркальная дверь шкафа-купе в светлой прихожей" height="1448" loading="eager" decoding="async" src="assets/projects/wardrobe-mirror-hallway-20261202.webp" width="1086"/>
 <span class="project-info"><strong>Зеркало для шкафа-купе</strong><span>Без подсветки · в полный рост</span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало в белой раме с тёплой подсветкой в прихожей" data-category="light full-height hallway white-frame" type="button">
-<img alt="Зеркало в белой раме с тёплой подсветкой в прихожей" height="1536" loading="lazy" src="assets/projects/hallway-white-frame-led-20261201.webp" width="1152"/>
+<img alt="Зеркало в белой раме с тёплой подсветкой в прихожей" height="1536" loading="eager" decoding="async" src="assets/projects/hallway-white-frame-led-20261201.webp" width="1152"/>
 <span class="project-info"><strong>В белой раме</strong><span>Тёплая подсветка · прихожая</span></span>
 </button><button class="project project--tall-photo" data-caption="Большое зеркало с тёплой подсветкой над чёрными раковинами в ванной" data-category="light bathroom" type="button">
-<img alt="Большое зеркало с тёплой подсветкой над чёрными раковинами в ванной" height="1536" loading="lazy" src="assets/projects/bathroom-large-warm-led-20261201.webp" width="1152"/>
+<img alt="Большое зеркало с тёплой подсветкой над чёрными раковинами в ванной" height="1536" loading="eager" decoding="async" src="assets/projects/bathroom-large-warm-led-20261201.webp" width="1152"/>
 <span class="project-info"><strong>Большое зеркало для ванной</strong><span>Тёплая подсветка · ванная</span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало в полный рост 250 × 80 см с тёплой LED-подсветкой" data-category="light full-height hallway" type="button">
-<img alt="Зеркало в полный рост 250 × 80 см с LED-подсветкой в прихожей" height="1448" loading="lazy" src="assets/projects/mirror-full-height-250x80-20261122.webp" width="1086"/>
+<img alt="Зеркало в полный рост 250 × 80 см с LED-подсветкой в прихожей" height="1448" loading="eager" decoding="async" src="assets/projects/mirror-full-height-250x80-20261122.webp" width="1086"/>
 <span class="project-info"><strong>Зеркало в полный рост</strong><span>С подсветкой · прихожая</span><span class="project-spec"><b>250×80 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Фигурное зеркало-облако с тёплой подсветкой по контуру в прихожей" data-category="light hallway" type="button">
-<img alt="Фигурное зеркало с тёплой LED-подсветкой по контуру над тумбой в прихожей" height="512" loading="lazy" src="assets/projects/hallway-cloud-led-20261112.webp" width="382"/>
+<img alt="Фигурное зеркало с тёплой LED-подсветкой по контуру над тумбой в прихожей" height="512" loading="eager" decoding="async" src="assets/projects/hallway-cloud-led-20261112.webp" width="382"/>
 <span class="project-info"><strong>Фигурное зеркало в прихожей</strong><span>С подсветкой · своя форма</span></span>
 </button><button class="project project--tall-photo" data-caption="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной" data-category="light bathroom" type="button">
-<img alt="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной с полотенцесушителем" height="512" loading="lazy" src="assets/projects/bathroom-rect-led-towel-rail-20261112.webp" width="382"/>
+<img alt="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной с полотенцесушителем" height="512" loading="eager" decoding="async" src="assets/projects/bathroom-rect-led-towel-rail-20261112.webp" width="382"/>
 <span class="project-info"><strong>Зеркало для ванной с подсветкой</strong><span>С подсветкой · для ванной</span></span>
 </button><button class="project project--tall-photo" data-caption="Круглое зеркало с тёплой подсветкой по контуру над раковиной" data-category="light bathroom" type="button">
-<img alt="Круглое зеркало с тёплой подсветкой по контуру над раковиной в небольшой ванной" height="512" loading="lazy" src="assets/projects/bathroom-round-led-20261112.webp" width="382"/>
+<img alt="Круглое зеркало с тёплой подсветкой по контуру над раковиной в небольшой ванной" height="512" loading="eager" decoding="async" src="assets/projects/bathroom-round-led-20261112.webp" width="382"/>
 <span class="project-info"><strong>Круглое зеркало для ванной</strong><span>С подсветкой · круглое</span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало со скруглёнными углами и тёплой подсветкой на зелёной стене" data-category="light hallway" type="button">
-<img alt="Зеркало со скруглёнными углами и тёплой подсветкой на зелёной реечной стене в прихожей" height="1024" loading="lazy" src="assets/projects/hallway-rounded-rect-green-led-20261112.webp" width="765"/>
+<img alt="Зеркало со скруглёнными углами и тёплой подсветкой на зелёной реечной стене в прихожей" height="1024" loading="eager" decoding="async" src="assets/projects/hallway-rounded-rect-green-led-20261112.webp" width="765"/>
 <span class="project-info"><strong>Зеркало со скруглёнными углами</strong><span>С подсветкой · прихожая</span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало в полный рост с тёплой подсветкой по периметру и сенсорной кнопкой в прихожей" data-category="light full-height hallway" type="button">
-<img alt="Зеркало в полный рост без рамы с тёплой LED-подсветкой по периметру и сенсорной кнопкой в светлой прихожей" height="1448" loading="lazy" src="assets/projects/hallway-full-height-led-20261106.webp" width="1086"/>
+<img alt="Зеркало в полный рост без рамы с тёплой LED-подсветкой по периметру и сенсорной кнопкой в светлой прихожей" height="1448" loading="eager" decoding="async" src="assets/projects/hallway-full-height-led-20261106.webp" width="1086"/>
 <span class="project-info"><strong>Зеркало в прихожей с подсветкой</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>80×200 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало с тёплой контурной подсветкой над раковиной в ванной с серым мрамором" data-category="light bathroom" type="button">
-<img alt="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной с серой мраморной плиткой" height="1448" loading="lazy" src="assets/projects/bathroom-backlit-marble-20261106.webp" width="1086"/>
+<img alt="Прямоугольное зеркало с тёплой подсветкой по контуру над раковиной в ванной с серой мраморной плиткой" height="1448" loading="eager" decoding="async" src="assets/projects/bathroom-backlit-marble-20261106.webp" width="1086"/>
 <span class="project-info"><strong>Зеркало для ванной с подсветкой</strong><span>С подсветкой · для ванной</span><span class="project-spec"><b>60×90 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Высокое зеркало без рамы с тёплой подсветкой и сенсорной кнопкой в спальне" data-category="light full-height bedroom" type="button">
-<img alt="Высокое зеркало в спальне с подсветкой по периметру и небольшой сенсорной кнопкой справа чуть ниже середины" height="1448" loading="lazy" src="assets/projects/bedroom-led-touch-20261014.webp" width="1086"/>
+<img alt="Высокое зеркало в спальне с подсветкой по периметру и небольшой сенсорной кнопкой справа чуть ниже середины" height="1448" loading="eager" decoding="async" src="assets/projects/bedroom-led-touch-20261014.webp" width="1086"/>
 <span class="project-info"><strong>Зеркало в спальне с подсветкой</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>70×250 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало в чёрной раме с тёплой подсветкой в прихожей" data-category="light full-height black-frame hallway" type="button">
-<img alt="Зеркало в чёрной раме с тёплой подсветкой в прихожей" height="1536" loading="lazy" src="assets/projects/hallway-black-frame-lived-20261014.webp" width="864"/>
+<img alt="Зеркало в чёрной раме с тёплой подсветкой в прихожей" height="1536" loading="eager" decoding="async" src="assets/projects/hallway-black-frame-lived-20261014.webp" width="864"/>
 <span class="project-info"><strong>Зеркало в прихожей</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>110×240 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало без рамы над раковиной в обустроенном санузле" data-category="no-light bathroom" type="button">
-<img alt="Зеркало без рамы над раковиной в обустроенном санузле" height="1536" loading="lazy" src="assets/projects/bathroom-frameless-lived-20261014.webp" width="1152"/>
+<img alt="Зеркало без рамы над раковиной в обустроенном санузле" height="1536" loading="eager" decoding="async" src="assets/projects/bathroom-frameless-lived-20261014.webp" width="1152"/>
 <span class="project-info"><strong>Зеркало для ванной</strong><span>Для ванной · без подсветки</span><span class="project-spec"><b>45×100 см</b></span></span>
 </button><button class="project project--feature" data-caption="Круглая зеркальная композиция без подсветки с консолью" data-category="no-light compact decor" type="button">
-<img alt="Большая круглая зеркальная композиция с консолью в светлой комнате" height="1000" loading="lazy" src="assets/projects/round-composition.webp" width="1000"/>
+<img alt="Большая круглая зеркальная композиция с консолью в светлой комнате" height="1000" loading="eager" decoding="async" src="assets/projects/round-composition.webp" width="1000"/>
 <span class="project-info"><strong>Круглая композиция</strong><span>Без подсветки</span><span class="project-spec"><b>Ø200 см</b></span></span>
-</button><button class="project" data-caption="Зеркало в белой раме с подсветкой · визуализация" data-category="light white-frame" type="button"><img alt="Зеркало в белой раме с подсветкой" loading="lazy" src="assets/projects/white-frame-led-20261015.webp" width="1448" height="1086"/><span class="project-info"><strong>В белой раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>120×100 см</b></span></span></button><button class="project" data-caption="Зеркало в чёрной раме с подсветкой · визуализация" data-category="light black-frame" type="button"><img alt="Зеркало в чёрной раме с подсветкой" loading="lazy" src="assets/projects/black-frame-led-20261015.webp" width="1086" height="1448"/><span class="project-info"><strong>В чёрной раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>120×230 см</b></span></span></button><button class="project" data-caption="Зеркало в золотой раме с подсветкой · визуализация" data-category="light gold-frame" type="button"><img alt="Зеркало в золотой раме с подсветкой" loading="lazy" src="assets/projects/gold-frame-led-20261015.webp" width="1086" height="1448"/><span class="project-info"><strong>В золотой раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>60×240 см</b></span></span></button><button class="project" data-caption="Зеркало в чёрной раме без подсветки" data-category="no-light black-frame full-height" type="button"><img alt="Зеркало в чёрной раме без подсветки" height="1448" loading="lazy" src="assets/projects/black-frame-full-height.webp" width="1086"/><span class="project-info"><strong>В чёрной раме</strong><span>Без подсветки</span><span class="project-spec"><b>120×230 см</b></span></span></button><button class="project project--tall-photo" data-caption="Высокое зеркало у душевой с бассейном в отражении" data-category="no-light full-height bathroom pool" type="button">
-<img alt="Высокое зеркало у душевой с бассейном в отражении" height="1536" loading="lazy" src="assets/projects/pool-frameless-lived-20261014.webp" width="1152"/>
+</button><button class="project" data-caption="Зеркало в белой раме с подсветкой · визуализация" data-category="light white-frame" type="button"><img alt="Зеркало в белой раме с подсветкой" loading="eager" decoding="async" src="assets/projects/white-frame-led-20261015.webp" width="1448" height="1086"/><span class="project-info"><strong>В белой раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>120×100 см</b></span></span></button><button class="project" data-caption="Зеркало в чёрной раме с подсветкой · визуализация" data-category="light black-frame" type="button"><img alt="Зеркало в чёрной раме с подсветкой" loading="eager" decoding="async" src="assets/projects/black-frame-led-20261015.webp" width="1086" height="1448"/><span class="project-info"><strong>В чёрной раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>120×230 см</b></span></span></button><button class="project" data-caption="Зеркало в золотой раме с подсветкой · визуализация" data-category="light gold-frame" type="button"><img alt="Зеркало в золотой раме с подсветкой" loading="eager" decoding="async" src="assets/projects/gold-frame-led-20261015.webp" width="1086" height="1448"/><span class="project-info"><strong>В золотой раме</strong><span>С подсветкой · визуализация</span><span class="project-spec"><b>60×240 см</b></span></span></button><button class="project" data-caption="Зеркало в чёрной раме без подсветки" data-category="no-light black-frame full-height" type="button"><img alt="Зеркало в чёрной раме без подсветки" height="1448" loading="eager" decoding="async" src="assets/projects/black-frame-full-height.webp" width="1086"/><span class="project-info"><strong>В чёрной раме</strong><span>Без подсветки</span><span class="project-spec"><b>120×230 см</b></span></span></button><button class="project project--tall-photo" data-caption="Высокое зеркало у душевой с бассейном в отражении" data-category="no-light full-height bathroom pool" type="button">
+<img alt="Высокое зеркало у душевой с бассейном в отражении" height="1536" loading="eager" decoding="async" src="assets/projects/pool-frameless-lived-20261014.webp" width="1152"/>
 <span class="project-info"><strong>Зеркало у бассейна</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>85×230 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало в полный рост в обустроенной гардеробной" data-category="no-light full-height wardrobe" type="button">
-<img alt="Зеркало в полный рост в обустроенной гардеробной" height="1536" loading="lazy" src="assets/projects/wardrobe-frameless-lived-20261014.webp" width="1152"/>
+<img alt="Зеркало в полный рост в обустроенной гардеробной" height="1536" loading="eager" decoding="async" src="assets/projects/wardrobe-frameless-lived-20261014.webp" width="1152"/>
 <span class="project-info"><strong>Зеркало в гардеробной</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>60×180 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркальная стена в прихожей — без подсветки" data-category="no-light full-height hallway" type="button">
-<img alt="Зеркальная стена от пола до потолка в прихожей без подсветки" height="1448" loading="lazy" src="assets/projects/hallway-mirror-wall-finished-20261014.webp" width="1086"/>
+<img alt="Зеркальная стена от пола до потолка в прихожей без подсветки" height="1448" loading="eager" decoding="async" src="assets/projects/hallway-mirror-wall-finished-20261014.webp" width="1086"/>
 <span class="project-info"><strong>Зеркальная стена</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>225×250 см</b></span></span>
 </button><button class="project project--landscape" data-caption="Зеркало в белой раме для ванной — без подсветки" data-category="no-light bathroom white-frame" type="button">
-<img alt="Зеркало в белой раме над ванной, без подсветки" height="1086" loading="lazy" src="assets/projects/bathroom-white-frame.webp" width="1448"/>
+<img alt="Зеркало в белой раме над ванной, без подсветки" height="1086" loading="eager" decoding="async" src="assets/projects/bathroom-white-frame.webp" width="1448"/>
 <span class="project-info"><strong>В белой раме</strong><span>Без подсветки · для ванной</span><span class="project-spec"><b>120×100 см</b></span></span>
 </button><button class="project project--gold-portrait" data-caption="Зеркало в прихожей установлено вровень с полкой справа — по высоте и глубине" data-category="no-light full-height hallway" type="button">
-<img alt="Зеркало в полный рост в прихожей, вровень с полкой справа" height="1448" loading="lazy" src="assets/projects/hallway-flush-mirror.webp" width="1086"/>
+<img alt="Зеркало в полный рост в прихожей, вровень с полкой справа" height="1448" loading="eager" decoding="async" src="assets/projects/hallway-flush-mirror.webp" width="1086"/>
 <span class="project-info"><strong>Вровень с полкой</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>110×250 см</b></span></span>
 </button><button class="project project--portrait" data-caption="Зеркало в полный рост с тёплой подсветкой" data-category="light full-height hallway" type="button">
-<img alt="Высокое зеркало в полный рост с тёплой подсветкой" height="1400" loading="lazy" src="assets/projects/hallway-warm.webp" width="1400"/>
+<img alt="Высокое зеркало в полный рост с тёплой подсветкой" height="1400" loading="eager" decoding="async" src="assets/projects/hallway-warm.webp" width="1400"/>
 <span class="project-info"><strong>В полный рост</strong><span>С подсветкой</span><span class="project-spec"><b>80×210 см</b></span></span>
 </button><button class="project project--gold-portrait" data-caption="Большое зеркало в полный рост в тонкой золотой раме" data-category="no-light full-height gold-frame hallway" type="button">
-<img alt="Большое зеркало в полный рост в тонкой золотой раме" height="1920" loading="lazy" src="assets/projects/gold-frame-portrait.webp" width="1440"/>
+<img alt="Большое зеркало в полный рост в тонкой золотой раме" height="1920" loading="eager" decoding="async" src="assets/projects/gold-frame-portrait.webp" width="1440"/>
 <span class="project-info"><strong>Золотая рама</strong><span>Без подсветки · в полный рост</span><span class="project-spec"><b>60×240 см</b></span></span>
 </button><button class="project project--compact-photo" data-caption="Компактное зеркало с подсветкой для ванной" data-category="light compact bathroom" type="button">
-<img alt="Прямоугольное зеркало с подсветкой над раковиной в ванной" height="500" loading="lazy" src="assets/projects/bathroom-compact.webp" width="500"/>
+<img alt="Прямоугольное зеркало с подсветкой над раковиной в ванной" height="500" loading="eager" decoding="async" src="assets/projects/bathroom-compact.webp" width="500"/>
 <span class="project-info"><strong>Для ванной</strong><span>С подсветкой · компактное</span><span class="project-spec"><b>70×50 см</b></span></span>
 </button><button class="project project--landscape" data-caption="Зеркало с подсветкой на тёмной стене" data-category="light compact bathroom" type="button">
-<img alt="Прямоугольное зеркало с подсветкой на тёмной мраморной стене" height="444" loading="lazy" src="assets/projects/bathroom-dark.webp" width="666"/>
+<img alt="Прямоугольное зеркало с подсветкой на тёмной мраморной стене" height="444" loading="eager" decoding="async" src="assets/projects/bathroom-dark.webp" width="666"/>
 <span class="project-info"><strong>Контрастный интерьер</strong><span>С подсветкой · компактное</span><span class="project-spec"><b>70×60 см</b></span></span>
 </button><button class="project project--wide-photo" data-caption="Большое зеркало с подсветкой в жилой комнате" data-category="light full-height" type="button">
-<img alt="Большое зеркало с подсветкой почти от пола до потолка в жилой комнате" height="1200" loading="lazy" src="assets/projects/living-room-full-height.webp" width="1600"/>
+<img alt="Большое зеркало с подсветкой почти от пола до потолка в жилой комнате" height="1200" loading="eager" decoding="async" src="assets/projects/living-room-full-height.webp" width="1600"/>
 <span class="project-info"><strong>От пола до потолка</strong><span>С подсветкой</span><span class="project-spec"><b>60×170 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Высокое зеркало с мягкой подсветкой в светлой прихожей" data-category="light full-height hallway" type="button">
-<img alt="Высокое зеркало с мягкой подсветкой в светлой прихожей" height="1448" loading="lazy" src="assets/projects/hallway-light.webp" width="1086"/>
+<img alt="Высокое зеркало с мягкой подсветкой в светлой прихожей" height="1448" loading="eager" decoding="async" src="assets/projects/hallway-light.webp" width="1086"/>
 <span class="project-info"><strong>Светлая прихожая</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>120×240 см</b></span></span>
 </button><button class="project project--tall-photo" data-caption="Зеркало в полный рост в интерьере в стиле лофт" data-category="light full-height hallway" type="button">
-<img alt="Высокое зеркало с подсветкой в прихожей в стиле лофт" height="1448" loading="lazy" src="assets/projects/hallway-loft.webp" width="1086"/>
+<img alt="Высокое зеркало с подсветкой в прихожей в стиле лофт" height="1448" loading="eager" decoding="async" src="assets/projects/hallway-loft.webp" width="1086"/>
 <span class="project-info"><strong>Интерьер в стиле лофт</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>100×240 см</b></span></span>
 </button><button class="project project--third" data-caption="Зеркало с подсветкой в полный рост для бутика" data-category="light full-height commercial" type="button">
-<img alt="Зеркало с подсветкой в полный рост в красном интерьере бутика" height="1448" loading="lazy" src="assets/projects/boutique-full-height.webp" width="1086"/>
+<img alt="Зеркало с подсветкой в полный рост в красном интерьере бутика" height="1448" loading="eager" decoding="async" src="assets/projects/boutique-full-height.webp" width="1086"/>
 <span class="project-info"><strong>Для бутика</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>120×240 см</b></span></span>
 </button><button class="project project--third" data-caption="Зеркальная стена с боковой подсветкой в прихожей" data-category="light full-height hallway" type="button">
-<img alt="Большая зеркальная стена с боковой подсветкой в светлой прихожей" height="960" loading="lazy" src="assets/projects/mirror-wall-side-light.webp" width="720"/>
+<img alt="Большая зеркальная стена с боковой подсветкой в светлой прихожей" height="960" loading="eager" decoding="async" src="assets/projects/mirror-wall-side-light.webp" width="720"/>
 <span class="project-info"><strong>Зеркальная стена</strong><span>С подсветкой · большая</span><span class="project-spec"><b>200×250 см</b></span></span>
 </button><button class="project project--third" data-caption="Большое зеркало в полный рост с мягкой подсветкой" data-category="light full-height hallway" type="button">
-<img alt="Большое зеркало в полный рост с мягкой подсветкой в белом интерьере" height="1920" loading="lazy" src="assets/projects/full-height-white-room.webp" width="1440"/>
+<img alt="Большое зеркало в полный рост с мягкой подсветкой в белом интерьере" height="1920" loading="eager" decoding="async" src="assets/projects/full-height-white-room.webp" width="1440"/>
 <span class="project-info"><strong>Большое зеркало</strong><span>С подсветкой · в полный рост</span><span class="project-spec"><b>120×250 см</b></span></span>
 </button>
 
@@ -432,11 +438,11 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 
 
 <button class="project project--tall-photo" type="button" data-category="no-light full-height hallway" data-caption="Зеркало в полный рост в прихожей во время ремонта">
-            <img src="assets/projects/mirror-full-height-renovation-20261209.webp" width="1152" height="1536" alt="Зеркало в полный рост в прихожей на этапе ремонта квартиры" loading="lazy">
+            <img src="assets/projects/mirror-full-height-renovation-20261209.webp" width="1152" height="1536" alt="Зеркало в полный рост в прихожей на этапе ремонта квартиры" loading="eager" decoding="async">
             <span class="project-info"><strong>Зеркало в полный рост</strong><span>Монтаж · ремонт</span></span>
           </button>
           <button class="project project--landscape" type="button" data-category="no-light bathroom" data-caption="Большое зеркало в ванной во время ремонта">
-            <img src="assets/projects/mirror-bathroom-renovation-20261209.webp" width="1536" height="1024" alt="Большое зеркало в ванной во время ремонта квартиры" loading="lazy">
+            <img src="assets/projects/mirror-bathroom-renovation-20261209.webp" width="1536" height="1024" alt="Большое зеркало в ванной во время ремонта квартиры" loading="eager" decoding="async">
             <span class="project-info"><strong>Большое зеркало в ванной</strong><span>Монтаж · этап ремонта</span></span>
           </button>
           </div>
@@ -459,7 +465,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </ul>
 </div>
 <div class="calc-form">
-<div class="calc-preview"><div class="stage lit" id="stage"><div class="scene-evening"></div><div class="light-spill"></div><div class="scene-flare"></div><div class="mirror" data-material="silver" id="motion-mirror"><span class="mirror-sheen"></span></div><div class="stage-label"><span id="motion-caption">Прямоугольник · серебро · с подсветкой</span><span id="motion-dimensions">80 × 180 см</span></div></div><div class="motion-light-settings"><label for="brightness">Яркость визуализации <output id="brightnessValue">100%</output></label><input id="brightness" max="100" min="35" type="range" value="100"/><button id="replayLight" type="button">Повторить включение света</button></div>
+<div class="calc-preview"><div class="stage lit" id="stage"><div class="scene-evening"></div><div class="light-spill"></div><div class="scene-flare"></div><div class="mirror preview-fallback" data-material="silver" id="motion-mirror"><span class="mirror-sheen"></span></div><div class="stage-label"><span id="motion-caption">Прямоугольник · серебро · с подсветкой</span><span id="motion-dimensions">80 × 180 см</span></div></div><div class="motion-light-settings"><label for="brightness">Яркость визуализации <output id="brightnessValue">100%</output></label><input id="brightness" max="100" min="35" type="range" value="100"/><button id="replayLight" type="button">Повторить включение света</button></div>
 <div class="mirror-wrap has-light warm" id="mirrorWrap">
 <svg aria-label="Предпросмотр зеркала" class="mirror-svg" id="mirrorSvg" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 170 240">
 <defs>
@@ -693,7 +699,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 <div class="product-grid">
 <article class="product">
-<img alt="Прямоугольное зеркало с LED-подсветкой на тёмной стене" loading="lazy" src="assets/projects/bathroom-dark.webp" width="666" height="444"/>
+<img alt="Прямоугольное зеркало с LED-подсветкой на тёмной стене" loading="eager" decoding="async" src="assets/projects/bathroom-dark.webp" width="666" height="444"/>
 <div class="product-copy">
 <h3><a href="zerkala-s-podsvetkoy-stavropol.html">Зеркало с подсветкой на заказ</a></h3>
 <p>COB-лента 320 LED/м — ровный свет без точек и тёмных зон.</p>
@@ -701,7 +707,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 </article>
 <article class="product">
-<img alt="Большое круглое зеркало с консолью в светлом интерьере" loading="lazy" src="assets/projects/round-composition.webp" width="1000" height="1000"/>
+<img alt="Большое круглое зеркало с консолью в светлом интерьере" loading="eager" decoding="async" src="assets/projects/round-composition.webp" width="1000" height="1000"/>
 <div class="product-copy">
 <h3><a href="zerkala-bez-podsvetki-stavropol.html">Зеркала без подсветки</a></h3>
 <p>Настенные зеркала без подсветки по индивидуальным размерам: прямоугольные, круглые и овальные.</p>
@@ -709,7 +715,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 </article>
 <article class="product">
-<img alt="Высокое зеркало с подсветкой в светлой прихожей" loading="lazy" src="assets/projects/hallway-light.webp" width="1086" height="1448"/>
+<img alt="Высокое зеркало с подсветкой в светлой прихожей" loading="eager" decoding="async" src="assets/projects/hallway-light.webp" width="1086" height="1448"/>
 <div class="product-copy">
 <h3>Зеркала в полный рост</h3>
 <p>Ростовые зеркала для прихожей, спальни и гардеробной. Размер, форму и подсветку подбираем под место установки.</p>
@@ -717,7 +723,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 </article>
 <article class="product">
-<img alt="Компактное зеркало с подсветкой над раковиной" loading="lazy" src="assets/projects/bathroom-compact.webp" width="500" height="500"/>
+<img alt="Компактное зеркало с подсветкой над раковиной" loading="eager" decoding="async" src="assets/projects/bathroom-compact.webp" width="500" height="500"/>
 <div class="product-copy">
 <h3>Зеркала для ванной</h3>
 <p>Зеркало в ванную по размерам стены или тумбы: с LED-подсветкой или без. Подогрев от запотевания — дополнительная опция.</p>
@@ -725,7 +731,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 </article>
 <article class="product">
-<img alt="Большое зеркало с подсветкой в современной прихожей" loading="lazy" src="assets/projects/hallway-loft.webp" width="1086" height="1448"/>
+<img alt="Большое зеркало с подсветкой в современной прихожей" loading="eager" decoding="async" src="assets/projects/hallway-loft.webp" width="1086" height="1448"/>
 <div class="product-copy">
 <h3>Зеркала для прихожей</h3>
 <p>Большие настенные зеркала в коридор и прихожую, с подсветкой и без. Согласуем размеры и способ крепления.</p>
@@ -733,7 +739,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 </article>
 <article class="product">
-<img alt="Зеркало от пола почти до потолка в жилой комнате" loading="lazy" src="assets/projects/living-room-full-height.webp" width="1600" height="1200"/>
+<img alt="Зеркало от пола почти до потолка в жилой комнате" loading="eager" decoding="async" src="assets/projects/living-room-full-height.webp" width="1600" height="1200"/>
 <div class="product-copy">
 <h3>Интерьерные зеркала</h3>
 <p>Выразительные композиции для жилых и общественных пространств.</p>
@@ -741,7 +747,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 </article>
 <article class="product">
-<img alt="Фигурное зеркало с тёплой LED-подсветкой по контуру в прихожей" loading="lazy" src="assets/projects/hallway-cloud-led-20261112.webp" width="382" height="512"/>
+<img alt="Фигурное зеркало с тёплой LED-подсветкой по контуру в прихожей" loading="eager" decoding="async" src="assets/projects/hallway-cloud-led-20261112.webp" width="382" height="512"/>
 <div class="product-copy">
 <h3><a href="zerkalo-kruglo-s-podsvetkoy.html">Круглые</a>, овальные и <a href="figurnye-zerkala-stavropol.html">фигурные зеркала</a></h3>
 <p>Круглые и овальные зеркала, арки, полукруги и фигурные зеркала по эскизу. Возможность изготовления сложного контура уточняем при расчёте.</p>
@@ -749,7 +755,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 </div>
 </article>
 <article class="product">
-<img alt="Высокое зеркало с тёплой подсветкой по индивидуальным размерам" loading="lazy" src="assets/projects/hallway-warm.webp" width="1400" height="1400"/>
+<img alt="Высокое зеркало с тёплой подсветкой по индивидуальным размерам" loading="eager" decoding="async" src="assets/projects/hallway-warm.webp" width="1400" height="1400"/>
 <div class="product-copy">
 <h3>По вашим размерам</h3>
 <p>Каждый миллиметр под контролем: от замера до монтажа.</p>
@@ -866,7 +872,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 <p class="quote-attribution">Команда Зеркало Pro · от эскиза до идеально чистого отражения</p>
 </div>
 <div class="quote-aside">
-<img alt="Зеркало с LED-подсветкой на тёмной стене" loading="lazy" src="assets/projects/bathroom-dark.webp" width="666" height="444"/>
+<img alt="Зеркало с LED-подсветкой на тёмной стене" loading="eager" decoding="async" src="assets/projects/bathroom-dark.webp" width="666" height="444"/>
 <p class="caption"><strong>Ручной контроль</strong>Каждая кромка проходит несколько этапов обработки.</p>
 </div>
 </div>
@@ -914,7 +920,7 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
 <section aria-labelledby="about-title" class="section about" id="about">
 <div class="container about-grid">
 <div class="about-image">
-<img alt="Зеркало с LED-подсветкой в полный рост" loading="lazy" src="assets/projects/hallway-light.webp"/>
+<img alt="Зеркало с LED-подсветкой в полный рост" loading="eager" decoding="async" src="assets/projects/hallway-light.webp"/>
 <span class="about-stamp">Сделано<br/>точно<br/>для вас</span>
 </div>
 <div>
@@ -1034,10 +1040,10 @@ html#ql.ql #quote-form .options label:has(input:checked) span,#quote-form .optio
       <svg fill="none" viewbox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.5"></path></svg>
 </a>
 </div>
-<script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/order-pricing.js?v=20261208-profile-300"></script><script defer="" src="js/delivery-route.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/delivery-map.js?v=stav-area50-20261124"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer src="js/lead-time.js?v=20261208-no-component-prices-v1"></script><script defer src="js/evo-profile.js?v=20261126-1"></script><script defer src="js/stavropol-pricing.js?v=20261226-frame-colors"></script><script defer src="js/shelf-option.js?v=20261208-compact-mount-v1"></script><script defer="" src="js/main.js?v=20261226-frame-colors"></script>
+<script defer="" src="js/size-units.js?v=delivery-4.30"></script><script defer="" src="js/order-pricing.js?v=20261208-profile-300"></script><script defer="" src="js/delivery-route.js?v=20261204-delivery-separate-v2"></script><script defer="" src="js/delivery-map.js?v=stav-area50-20261124"></script><script defer="" src="js/carry.js?v=installed-delivery-20261103"></script><script defer src="js/lead-time.js?v=20261208-no-component-prices-v1"></script><script defer src="js/evo-profile.js?v=20261126-1"></script><script defer src="js/stavropol-pricing.js?v=20261226-frame-colors"></script><script defer src="js/shelf-option.js?v=20261208-compact-mount-v1"></script><script defer="" src="js/main.js?v=20261226-photo-retry"></script>
 <script defer="" src="js/quote-details.js?v=20261226-frame-colors"></script><script defer="" src="js/order.js?v=20261204-delivery-separate-v2"></script><script defer src="js/calculator-interface.js?v=install-address-scroll-20261124"></script>
 <script defer="" src="js/copy-calculation.js?v=20261204-client-copy-v2"></script><script defer="" src="js/keyboard.js?v=manual-scroll-20261122-v1"></script> <script defer="" src="js/client-tools.js?v=stav-20261121"></script>
-<script defer="True" src="js/motion-site.js?v=preview-return-20261122"></script><script defer="True" src="js/motion-scene.js?v=20261105-1"></script><script defer src="js/max-bot-contact.js?v=20261119-clarity1"></script>
+<script defer="True" src="js/motion-site.js?v=20261226-photo-retry"></script><script defer="True" src="js/motion-scene.js?v=20261105-1"></script><script defer src="js/max-bot-contact.js?v=20261119-clarity1"></script>
 <script defer src="js/showroom.js?v=20261106-2"></script>
 <style>.quickbar{display:none}
 @media(max-width:820px){.quickbar{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9000;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(26,24,20,.94);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(0,0,0,.25)}
