@@ -675,6 +675,7 @@
       r.parentElement.classList.toggle('is-selected', r.checked);
     });
     var hasLight = state.light;
+    var frontLight = hasLight && state.frontLight;
     var clr = state.clr;
     var facet = state.facet;
 
@@ -850,7 +851,11 @@
     var clipShapes = '';
     var edges = '';
     var halos = '';
-    bodies.forEach(function (body) {
+    var frontDefs = '', frontBands = '';
+    // A front-lit mirror has a continuous luminous strip INSIDE the glass.
+    // Two strokes form a mask at a constant distance from the actual contour,
+    // so the reflective outer rim remains visible even around round shapes.
+    bodies.forEach(function (body, index) {
       var outline = body.cloneNode(true);
       outline.removeAttribute('class');
       outline.removeAttribute('fill');
@@ -858,7 +863,7 @@
       outline.removeAttribute('stroke-width');
       clipShapes += outline.outerHTML;
       outline.setAttribute('fill', 'none');
-      if (hasLight) {
+      if (hasLight && !frontLight) {
         outline.setAttribute('stroke', glowColor);
         outline.setAttribute('stroke-width', '8');
         outline.setAttribute('filter', 'url(#realMirrorHalo)');
@@ -889,7 +894,32 @@
             '" fill="none" stroke="#ffffff" stroke-width="0.75" opacity="0.9"/>';
         }
       }
-      if (hasLight) {
+      if (frontLight) {
+        var tag = body.tagName.toLowerCase();
+        var dimensions = fitBox(w / (shape === 'semidouble' ? totalHSD : h));
+        var minSide = tag === 'rect'
+          ? Math.min(Number(body.getAttribute('width')), Number(body.getAttribute('height')))
+          : tag === 'circle' ? Number(body.getAttribute('r')) * 2
+          : tag === 'ellipse' ? 2 * Math.min(Number(body.getAttribute('rx')), Number(body.getAttribute('ry')))
+          : Math.min(dimensions.w, dimensions.h);
+        var inset = Math.min(7, minSide * .065);
+        var band = Math.min(6, minSide * .06);
+        var clipId = 'frontLedClip' + index, maskId = 'frontLedMask' + index;
+        var contour = body.cloneNode(true);
+        ['class','fill','stroke','stroke-width'].forEach(function (attr) { contour.removeAttribute(attr); });
+        var clipMarkup = contour.outerHTML;
+        contour.setAttribute('fill', 'none');
+        contour.setAttribute('stroke', '#fff');
+        contour.setAttribute('stroke-width', String(2 * (inset + band)));
+        var outer = contour.outerHTML;
+        contour.setAttribute('stroke', '#000');
+        contour.setAttribute('stroke-width', String(2 * inset));
+        frontDefs += '<clipPath id="' + clipId + '">' + clipMarkup + '</clipPath>' +
+          '<mask id="' + maskId + '" maskUnits="userSpaceOnUse" x="-80" y="-80" width="330" height="400" style="mask-type:luminance">' +
+          '<g clip-path="url(#' + clipId + ')">' + outer + contour.outerHTML + '</g></mask>';
+        frontBands += '<rect class="mirror-front-led-band" x="-80" y="-80" width="330" height="400" ' +
+          'fill="' + glowColor + '" mask="url(#' + maskId + ')" opacity="var(--led-power, 1)"/>';
+      } else if (hasLight) {
         // A crisp LED band remains visible over the reflection; its halo alone
         // is insufficient on a pale wall. Both follow the selected temperature.
         outline.removeAttribute('opacity');
@@ -915,11 +945,11 @@
       '<defs><clipPath id="realMirrorClip">' + clipShapes + '</clipPath>' +
       '<filter id="realMirrorHalo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>' +
       '<linearGradient id="realMirrorBevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#c2d4d6"/><stop offset=".46" stop-color="#ffffff"/><stop offset=".64" stop-color="#728b91"/><stop offset=".82" stop-color="#dbe9ec"/><stop offset="1" stop-color="#ffffff"/></linearGradient>' +
-      '<linearGradient id="realMirrorSheen" x2="1" y2="1"><stop stop-color="#f5fbff" stop-opacity=".22"/><stop offset=".38" stop-color="#fff" stop-opacity=".03"/><stop offset=".52" stop-color="#fff" stop-opacity=".13"/><stop offset=".68" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#78958a" stop-opacity=".16"/></linearGradient></defs>' +
+      '<linearGradient id="realMirrorSheen" x2="1" y2="1"><stop stop-color="#f5fbff" stop-opacity=".22"/><stop offset=".38" stop-color="#fff" stop-opacity=".03"/><stop offset=".52" stop-color="#fff" stop-opacity=".13"/><stop offset=".68" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#78958a" stop-opacity=".16"/></linearGradient>' + frontDefs + '</defs>' +
       halos + '<g clip-path="url(#realMirrorClip)">' +
       '<rect width="170" height="240" fill="#d7dbd3"/>' +
       '<image href="assets/mirror-reflection.svg" width="170" height="240" preserveAspectRatio="xMidYMid slice" transform="translate(170 0) scale(-1 1)" opacity="1"/>' +
-      '<rect width="170" height="240" fill="url(#realMirrorSheen)"/></g>' + edges + splitOverlay);
+      '<rect width="170" height="240" fill="url(#realMirrorSheen)"/></g>' + edges + frontBands + splitOverlay);
   }
 
   var enteredDimensions=null;
