@@ -84,22 +84,22 @@ function checked(name){return form.querySelector('[name="'+name+'"]:checked');}
 function mm(id){return window.MirrorSize?window.MirrorSize.read(document.getElementById(id)):Number(document.getElementById(id).value)*10;}
 function ignite(container,on){window.dispatchEvent(new CustomEvent('mirror-light-scene',{detail:{id:container.id,on}}));}
 function render(){
- const shape=checked('shape')?.value||'rect',material=checked('material')?.value||'silver',light=checked('light')?.value==='on',tone=checked('clr')?.value||'warm';
+ const shape=checked('shape')?.value||'rect',material=checked('material')?.value||'silver',mode=checked('light-mode')?.value||(checked('light')?.value==='on'?(checked('light-type')?.value||'floating'):'off'),light=mode!=='off',tone=checked('clr')?.value||'warm';
  let w=mm('width'),h=shape==='circle'?w:mm('height');if(shape==='double'||shape==='semidouble')h+=mm('height2');
  if(!(w>0&&h>0))return;
  const ratio=w/h,maxW=Math.max(100,stage.clientWidth*.72),maxH=Math.max(100,stage.clientHeight*.66),width=Math.min(maxW,maxH*ratio),height=width/ratio;
  mirror.style.width=width+'px';mirror.style.height=height+'px';mirror.style.borderRadius=shape==='rect'?'2px':shape==='rounded'?'16px':shape==='arch'?(width/2)+'px '+(width/2)+'px 2px 2px':shape==='circle'||shape==='oval'?'50%':Math.min(width/2,height/2)+'px';
- stage.classList.toggle('lit',light);mirror.dataset.material=material;
+ stage.classList.toggle('lit',light);stage.classList.toggle('front-light',mode==='front');mirror.dataset.material=material;
  document.documentElement.style.setProperty('--led-rgb',({warm:'255,237,196',neutral:'239,248,255',cold:'194,224,255'})[tone]||'255,237,196');
  const materialText=checked('material')?.parentElement.textContent.trim()||'Серебро';
- $('#motion-caption').textContent=(names[shape]||shape)+' · '+materialText.toLowerCase()+' · '+(light?'с подсветкой':'без подсветки');
+ $('#motion-caption').textContent=(names[shape]||shape)+' · '+materialText.toLowerCase()+' · '+(mode==='front'?'фронтальная подсветка':light?'парящая подсветка':'без подсветки');
  $('#motion-dimensions').textContent=shape==='circle'?'Ø '+(w/10)+' см':(w/10)+' × '+(h/10)+' см';
  // The exact generated geometry and material treatment are reused for every shape.
  let markup=source.innerHTML;
  const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  for(const id of ids){markup=markup.replaceAll('id="'+id+'"','id="motion_'+id+'"').replaceAll('url(#'+id+')','url(#motion_'+id+')');}
  let model=mirror.querySelector('.motion-model');if(!model){model=document.createElementNS('http://www.w3.org/2000/svg','svg');model.classList.add('motion-model');model.setAttribute('aria-hidden','true');mirror.prepend(model);}
- const changed=latest!==shape+'|'+material+'|'+tone;latest=shape+'|'+material+'|'+tone;
+ const changed=latest!==shape+'|'+material+'|'+tone+'|'+mode;latest=shape+'|'+material+'|'+tone+'|'+mode;
  const hasGeometry=!!source.querySelector('#realMirrorClip > *');
  mirror.classList.toggle('preview-fallback',!hasGeometry);
  model.innerHTML=markup;model.setAttribute('viewBox','0 0 170 240');
