@@ -46,3 +46,22 @@ test('Android applies curved surcharge to mirror sheet only',()=>{
   assert.ok(Math.abs(r.productionCost-(r.glassCost+r.edgeCost)*(light?2.5:2)-r.ledCost-r.mountCharge)<0.01);
  }
 });
+
+test('Combined app sells all 14 face frames at exact site price per metre',()=>{
+ const p=require('../app-android/combined-stavropol-v53/overrides/js/stavropol-pricing.js');
+ const site=require('../js/stavropol-pricing.js');
+ assert.deepEqual(p.faceFrames,site.faceFrames);
+ assert.equal(Object.keys(p.faceFrames).length,14);
+ const html=readFileSync(require.resolve('../app-android/combined-stavropol-v53/overrides/index.html'),'utf8');
+ for(const [color,frame] of Object.entries(p.faceFrames)){
+  assert.ok(html.includes('name="face-frame" type="radio" value="'+color+'"'));
+  for(const light of [false,true]){
+   const o={shape:'rect',width:800,height:1800,light,facet:'none'};
+   const base=p.calculate(o), result=p.calculate({...o,faceFrame:color});
+   assert.ok(Math.abs(result.faceFrameCost-5.2*frame.rate)<0.001);
+   assert.ok(Math.abs(result.total-base.total-result.faceFrameCost)<0.001);
+  }
+ }
+ assert.throws(()=>p.calculate({shape:'arch',width:800,height:1800,faceFrame:'gold'}));
+ assert.throws(()=>p.calculate({shape:'rect',width:800,height:1800,faceFrame:'unknown'}));
+});

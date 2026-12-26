@@ -49,7 +49,7 @@ function params(item){
  if(m.shelfHeight)lines.push('Место под полку: '+(m.shelfHeight/10)+' см; ширина полки: '+(m.shelfWidth/10)+' см.');
  if(m.aluFrame)lines.push('Каркас из алюминиевого уголка: да.');
  if(m.ledProfile)lines.push('Светодиодная лента в профиле: да.');
- if(m.faceFrame&&m.faceFrame!=='none')lines.push('Лицевая рама: '+({black:'чёрная',white:'белая',gold:'золотая'}[m.faceFrame]||m.faceFrame)+'.');
+ if(m.faceFrame&&m.faceFrame!=='none')lines.push('Лицевая рама: '+((window.MirrorStavropolPricing.faceFrames[m.faceFrame]||{}).label||m.faceFrame)+'.');
  return lines;
 }
 function itemText(entry,index){var lines=params(entry.item);if(index!==undefined)lines[0]=(index+1)+'. '+lines[0];lines.push('Стоимость '+(entry.item.qty===1?'зеркала':'зеркал')+': '+money(entry.mirrorPrice)+'.','Установка: '+(entry.item.data.mirror.install?money(entry.installationPrice):'не выбрана')+'.');if(entry.item.data.mirror.carry&&entry.item.data.mirror.carry.enabled)lines.push('Подъём: '+(window.MirrorOrderPricing.carryPrice(window.MirrorOrderPricing.maxSide(entry.item.data.mirror),entry.item.data.mirror.carry).pending?'по согласованию, не включён':money(entry.carryPrice))+'.');if(entry.deliveryPrice)lines.push('Ориентировочная доставка: '+money(entry.deliveryPrice)+'.');lines.push('Итого по позиции: '+money(entry.display)+'.');return lines.join('\n');}

@@ -528,11 +528,22 @@ body{padding-bottom:0!important}
 <label>Алюминиевая рама</label>
 <div class="options">
 <label><input checked="" name="face-frame" type="radio" value="none"/><span>Без рамы</span></label>
-<label><input name="face-frame" type="radio" value="white"/><span>Белая</span></label>
-<label><input name="face-frame" type="radio" value="black"/><span>Чёрная</span></label>
-<label><input name="face-frame" type="radio" value="gold"/><span>Золотая</span></label>
+<label><input name="face-frame" type="radio" value="white"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#f7f7f4;margin-right:5px"></i>Белая · 400 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="black"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#171717;margin-right:5px"></i>Чёрная · 400 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="gold"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#c5a34d;margin-right:5px"></i>Золото 502Л · 450 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="aluminum"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#b9bec4;margin-right:5px"></i>Алюминий 500 · 300 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="silver"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#aeb3b7;margin-right:5px"></i>Серебро матовое 501Л · 400 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="bronze"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#9a8054;margin-right:5px"></i>Бронза 504Л · 450 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="champagne"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#d4c6a4;margin-right:5px"></i>Шампань 542Л · 450 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="chocolate"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#584034;margin-right:5px"></i>Шоколад 503 · 400 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="telegrey1"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#8d9295;margin-right:5px"></i>Телегрей 1 · 400 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="telegrey2"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#787c80;margin-right:5px"></i>Телегрей 2 · 400 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="telegrey4"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#c8c8c7;margin-right:5px"></i>Телегрей 4 · 400 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="concrete557"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#aaa9a4;margin-right:5px"></i>Бетон 557 · 550 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="concrete558"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#d1d0ca;margin-right:5px"></i>Бетон 558 · 550 ₽/м</span></label>
+<label><input name="face-frame" type="radio" value="concrete3"/><span><i aria-hidden="true" style="display:inline-block;width:12px;height:12px;border:1px solid #888;border-radius:50%;background:#b8b0a4;margin-right:5px"></i>Бетон (бежевый) · 550 ₽/м</span></label>
 </div>
-<p class="form-hint">Рама доступна для прямоугольника и прямоугольника из двух частей. Приклеивается по периметру с лицевой стороны.</p>
+<p class="form-hint">Профиль 10 × 10 мм, цена за погонный метр. Рама доступна для прямоугольника и прямоугольника из двух частей. Приклеивается по периметру с лицевой стороны.</p>
 </div>
 <div aria-live="polite" class="calc-result" id="calc-result">
 <div>
@@ -1040,6 +1051,7 @@ function start(){
    box.innerHTML=showCost?
     orow('Зеркало, обработка и комплектующие',money(c.mirror),'total')+
     orow('Закупка и поездки',money(c.procurement),'sub')+
+    (c.faceFrameCost?orow('Лицевая рама · '+c.perimeter.toFixed(2)+' м',money(c.faceFrameCost),'sub'):'')+
     (c.aluFrame?orow('Каркас, алюминий',c.angleBars+' планок · '+money(c.angleCharge),'sub'):'')+
     orow('Установка',money(c.installation),'sub')+
     orow('Доставка',money(c.delivery),'sub')+

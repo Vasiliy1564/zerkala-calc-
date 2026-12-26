@@ -230,7 +230,7 @@
     install: false
   };
 
-  var FACE_FRAME_LABELS = { white: 'белая', black: 'чёрная', gold: 'золотая' };
+  var FACE_FRAME_LABELS = Object.fromEntries(Object.entries(window.MirrorStavropolPricing.faceFrames).map(function(entry){return [entry[0],entry[1].label];}));
   var SHAPE_NAMES = {
     rect: 'Прямоугольник',
     arch: 'Арочное',
@@ -732,7 +732,7 @@
       bodies.forEach(function (body) {
         var frame = body.cloneNode(true);
         frame.setAttribute('fill', 'none');
-        frame.setAttribute('stroke', {white:'#fffefa',black:'#090909',gold:'#e2b65b'}[state.faceFrame]);
+        frame.setAttribute('stroke', window.MirrorStavropolPricing.faceFrames[state.faceFrame].color);
         frame.setAttribute('stroke-width', '8');
         frame.setAttribute('clip-path', 'url(#realMirrorClip)');
         frame.setAttribute('class', 'mirror-face-frame');
