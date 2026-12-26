@@ -11,6 +11,7 @@
 
  var activePosition=null;
  function releasePosition(){activePosition=null;document.documentElement.classList.remove('calc-position-hold');}
+ window.addEventListener('mirror-preview-start',releasePosition);
  function beginPosition(anchor){
   if(activePosition&&activePosition.anchor===anchor)return activePosition;
   var hold={anchor:anchor,top:anchor.getBoundingClientRect().top,x:window.scrollX,y:window.scrollY,service:anchor.matches('#carry-option,#deliveryOpt,#installOpt,#quick-install')};
@@ -72,9 +73,12 @@
  var choices=document.createElement('div');choices.className='quick-light-options';choices.setAttribute('role','group');choices.setAttribute('aria-label','Подсветка и установка для расчёта');
  ['on','off'].forEach(function(value){var b=quantityButton(value==='on'?'С подсветкой':'Без подсветки',value==='on'?'Рассчитать с подсветкой':'Рассчитать без подсветки',function(){
   var position=beginPosition(this);
-  var radio=form.querySelector('input[name="light"][value="'+value+'"]');
+  var mode=form.querySelector('input[name="light-mode"]:checked');
+  var radio=mode?form.querySelector('input[name="light-mode"][value="'+(value==='off'?'off':mode.value==='off'?'floating':mode.value)+'"]'):form.querySelector('input[name="light"][value="'+value+'"]');
+  var changed=!radio.checked;
   radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));syncLight();window.calculateMirrorInPlace();
   settlePosition(position);
+  if(changed)window.dispatchEvent(new CustomEvent('mirror-preview-request',{detail:{key:'light',origin:this}}));
  });b.dataset.quickLight=value;choices.appendChild(b);});quick.appendChild(choices);var quantityField=document.getElementById('quantity-field');if(quantityField)quantityField.before(quick);else form.querySelector('button[type="submit"]').before(quick);
  function syncLight(){var selected=form.querySelector('input[name="light"]:checked');choices.querySelectorAll('[data-quick-light]').forEach(function(b){b.setAttribute('aria-pressed',String(selected&&selected.value===b.dataset.quickLight));});}
  var installation=form.querySelector('input[name="option"][value="install"]');
@@ -86,7 +90,7 @@
   settlePosition(position);
  });installButton.id='quick-install';choices.appendChild(installButton);
  function syncInstall(){installButton.setAttribute('aria-pressed',String(installation.checked));}
- form.addEventListener('change',function(e){if(e.target.name==='light')syncLight();if(e.target===installation)syncInstall();});syncLight();syncInstall();
+ form.addEventListener('change',function(e){if(e.target.name==='light'||e.target.name==='light-mode')syncLight();if(e.target===installation)syncInstall();});syncLight();syncInstall();
 
  var guides=document.createElement('div');guides.id='scroll-down-guides';
  ['left','right'].forEach(function(side){var button=quantityButton('↓','Прокрутить вниз: ниже есть дополнительные настройки',function(){
