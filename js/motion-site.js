@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),form=$('#quote-form'),stage=$('#stage'),mir
 if(!form||!stage||!mirror||!source)return;
 const names={rect:'Прямоугольник',rounded:'Скруглённые углы',arch:'Арка',circle:'Круг',oval:'Овал',capsule:'Овал с прямыми боками',curved:'Волна',semicircle:'Полукруг',double:'Из двух частей',semidouble:'Полукруг из двух частей'};
 let changeTimer=0,latest='',visit=null;
-const PREVIEW_HOLD_MS=4000;
+const PREVIEW_HOLD_MS=2500;
 /* One cancellable preview visit; keep the exact on-screen position of the chosen control. */
 let previewBackButton=null;
 function getPreviewBackButton(){
