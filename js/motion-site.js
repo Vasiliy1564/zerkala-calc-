@@ -3,9 +3,10 @@
 const $=s=>document.querySelector(s),form=$('#quote-form'),stage=$('#stage'),mirror=$('#motion-mirror'),source=$('#mirrorSvg'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(!form||!stage||!mirror||!source)return;
 const names={rect:'Прямоугольник',rounded:'Скруглённые углы',arch:'Арка',circle:'Круг',oval:'Овал',capsule:'Овал с прямыми боками',curved:'Волна',semicircle:'Полукруг',double:'Из двух частей',semidouble:'Полукруг из двух частей'};
-const pending=new Map();let scrolling=false,frame=0,changeTimer=0,replaying=false,latest='';
-/* Restore the exact location from which the customer jumped to the mirror preview. */
-let returnPosition=null,previewBackButton=null;
+let changeTimer=0,latest='',visit=null;
+const PREVIEW_HOLD_MS=4000;
+/* One cancellable preview visit; keep the exact on-screen position of the chosen control. */
+let previewBackButton=null;
 function getPreviewBackButton(){
  if(previewBackButton)return previewBackButton;
  previewBackButton=document.createElement('button');
@@ -13,12 +14,7 @@ function getPreviewBackButton(){
  previewBackButton.textContent='← Назад к выбору';
  previewBackButton.setAttribute('aria-label','Вернуться к выбранной настройке зеркала');
  previewBackButton.hidden=true;
- previewBackButton.addEventListener('click',function(){
-   const position=returnPosition;
-   returnPosition=null;previewBackButton.hidden=true;
-   if(!position)return;
-   window.scrollTo({top:position.top,left:0,behavior:reduced.matches?'instant':'smooth'});
- });
+ previewBackButton.addEventListener('click',()=>returnFromPreview(visit));
  document.body.appendChild(previewBackButton);
  return previewBackButton;
 }
@@ -35,18 +31,54 @@ function placePreviewBackButton(){
  });
  previewBackButton.style.bottom=(obstruction+12)+'px';
 }
-function showPreviewBack(origin){
- if(window.MIRROR_APP_MODE||window.parent!==window)return;
- const travel=Math.abs(stage.getBoundingClientRect().top-18);
- if(travel<75)return;
- returnPosition={top:window.scrollY,origin:origin||null};
- const button=getPreviewBackButton();
- button.hidden=false;
- placePreviewBackButton();
+function captureOrigin(origin){
+ const anchor=origin?.closest('label')||origin||null;
+ return {anchor,offset:anchor?.getBoundingClientRect().top??0,top:window.scrollY,x:window.scrollX};
 }
-function hidePreviewBack(){if(previewBackButton)previewBackButton.hidden=true;returnPosition=null;}
+function stopVisit(){
+ if(!visit)return;
+ const current=visit;visit=null;
+ clearTimeout(current.timer);cancelAnimationFrame(current.frame);
+ if(current.savedStyle){
+   document.documentElement.style.scrollBehavior=current.savedStyle.behavior;
+   document.documentElement.style.overflowAnchor=current.savedStyle.anchor;
+ }
+ if(previewBackButton)previewBackButton.hidden=true;
+}
+function cancelForUser(event){
+ if(event.target?.closest?.('#return-to-calculator'))return;
+ if(event.type==='keydown'&&!['Tab','ArrowDown','ArrowUp','PageDown','PageUp','Home','End','Escape',' '].includes(event.key))return;
+ stopVisit();
+}
+['wheel','touchstart','touchmove','pointerdown','keydown'].forEach(type=>window.addEventListener(type,cancelForUser,{capture:true,passive:true}));
 window.addEventListener('resize',placePreviewBackButton);
-document.addEventListener('focusin',function(e){if(e.target.matches('#width,#height,#height2'))hidePreviewBack();});
+window.addEventListener('pagehide',stopVisit);
+document.addEventListener('focusin',event=>{if(event.target.matches('#width,#height,#height2'))stopVisit();});
+function scrollWithinVisit(current,target,done){
+ if(visit!==current)return;
+ const start=window.scrollY,top=Math.max(0,Math.min(document.documentElement.scrollHeight-window.innerHeight,target));
+ const delta=top-start,duration=Math.min(680,Math.max(420,Math.abs(delta)*.32));
+ if(reduced.matches||Math.abs(delta)<2){window.scrollTo({top,left:current.position.x,behavior:'instant'});done();return;}
+ let began=null;
+ function step(now){
+   if(visit!==current)return;
+   if(began===null)began=now;
+   const t=Math.min(1,(now-began)/duration),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+   window.scrollTo({top:start+delta*ease,left:current.position.x,behavior:'instant'});
+   if(t<1)current.frame=requestAnimationFrame(step);else done();
+ }
+ current.frame=requestAnimationFrame(step);
+}
+function returnFromPreview(current){
+ if(!current||visit!==current||current.returning)return;
+ current.returning=true;clearTimeout(current.timer);cancelAnimationFrame(current.frame);
+ if(previewBackButton)previewBackButton.hidden=true;
+ if(!current.savedStyle){stopVisit();return;}
+ const position=current.position;
+ const target=position.anchor?.isConnected&&position.anchor.getClientRects().length
+  ?window.scrollY+position.anchor.getBoundingClientRect().top-position.offset:position.top;
+ scrollWithinVisit(current,target,stopVisit);
+}
 
 function checked(name){return form.querySelector('[name="'+name+'"]:checked');}
 function mm(id){return window.MirrorSize?window.MirrorSize.read(document.getElementById(id)):Number(document.getElementById(id).value)*10;}
@@ -105,37 +137,79 @@ function render(){
 }
 const observer=new MutationObserver(()=>{cancelAnimationFrame(changeTimer);changeTimer=requestAnimationFrame(render);});observer.observe(source,{childList:true,subtree:false});
 function focusPreview(key,action,origin){
- pending.set(key,action);if(scrolling)return;
- showPreviewBack(origin);
- window.dispatchEvent(new Event('mirror-preview-start'));scrolling=true;
- if(window.MIRROR_APP_MODE){scrolling=false;const updates=[...pending.values()];pending.clear();replaying=true;try{updates.forEach(fn=>fn());}finally{replaying=false;}render();return;}
- // In the embedded calculator, the parent page owns the actual scroll position.
- if(window.parent!==window){window.parent.postMessage({type:'mirror-focus-preview',top:stage.getBoundingClientRect().top},location.origin);setTimeout(()=>{scrolling=false;const updates=[...pending.values()],keys=[...pending.keys()];pending.clear();replaying=true;try{updates.forEach(fn=>fn());}finally{replaying=false;}render();window.dispatchEvent(new CustomEvent('mirror-preview-applied',{detail:{id:'stage',changes:keys}}));},reduced.matches?0:560);return;}
- const start=scrollY,top=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,stage.getBoundingClientRect().top+start-18)),delta=top-start,duration=Math.min(680,Math.max(420,Math.abs(delta)*.32));let began=null;
- const old=document.documentElement.style.scrollBehavior;document.documentElement.style.scrollBehavior='auto';
- function clean(){cancelAnimationFrame(frame);scrolling=false;document.documentElement.style.scrollBehavior=old;['wheel','touchstart','keydown'].forEach(type=>removeEventListener(type,cancel,true));}
- function cancel(e){if(e.type==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp','Escape',' '].includes(e.key))return;pending.clear();hidePreviewBack();clean();}
- function apply(){clean();const updates=[...pending.values()],keys=[...pending.keys()];pending.clear();replaying=true;try{updates.forEach(fn=>fn());}finally{replaying=false;}render();window.dispatchEvent(new CustomEvent('mirror-preview-applied',{detail:{id:'stage',changes:keys}}));}
- if(reduced.matches||Math.abs(delta)<10){scrollTo({top,behavior:'instant'});frame=requestAnimationFrame(apply);return;}
- ['wheel','touchstart','keydown'].forEach(type=>addEventListener(type,cancel,{capture:true,passive:true}));
- function step(now){if(began===null)began=now;const t=Math.min(1,(now-began)/duration),ease=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;scrollTo({top:start+delta*ease,behavior:'instant'});if(t<1)frame=requestAnimationFrame(step);else apply();}frame=requestAnimationFrame(step);
+ const position=captureOrigin(origin);
+ stopVisit();
+ if(action)action();
+ render();
+ if(window.MIRROR_APP_MODE)return;
+ if(window.parent!==window){
+   window.parent.postMessage({type:'mirror-focus-preview',top:stage.getBoundingClientRect().top},location.origin);
+   window.dispatchEvent(new CustomEvent('mirror-preview-applied',{detail:{id:'stage',changes:[key]}}));
+   return;
+ }
+ const current={position,key,timer:0,frame:0,savedStyle:null,returning:false};
+ visit=current;
+ // Let the normal calculation and the form's mobile scroll correction settle first.
+ current.frame=requestAnimationFrame(()=>{if(visit!==current)return;
+   current.frame=requestAnimationFrame(()=>{if(visit!==current)return;
+     window.dispatchEvent(new Event('mirror-preview-start'));
+     const root=document.documentElement;
+     current.savedStyle={behavior:root.style.scrollBehavior,anchor:root.style.overflowAnchor};
+     root.style.scrollBehavior='auto';root.style.overflowAnchor='none';
+     render();
+     const top=stage.getBoundingClientRect().top+window.scrollY-18;
+     if(Math.abs(top-window.scrollY)<75){
+       window.dispatchEvent(new CustomEvent('mirror-preview-applied',{detail:{id:'stage',changes:[key]}}));
+       stopVisit();return;
+     }
+     const button=getPreviewBackButton();button.hidden=false;placePreviewBackButton();
+     scrollWithinVisit(current,top,()=>{
+       if(visit!==current)return;
+       render();
+       window.dispatchEvent(new CustomEvent('mirror-preview-applied',{detail:{id:'stage',changes:[key]}}));
+       // Count the viewing time from arrival, not from the click.
+       current.timer=setTimeout(()=>returnFromPreview(current),PREVIEW_HOLD_MS);
+     });
+   });
+ });
 }
-const previewNames=new Set(['shape','material','light','clr','mirror-sand','face-frame']);
+const previewNames=new Set(['shape','material','light','light-mode','light-type','clr','mirror-sand','face-frame','facet']);
+const recalculateNames=new Set(['shape','material','light','clr','mirror-sand','face-frame']);
+// Native change preserves keyboard accessibility and commits a radio selection
+// before any scrolling. Keep the existing live mirror instead of inserting a photo gallery.
 document.addEventListener('click',event=>{
- if(replaying||event.button!==0||event.ctrlKey||event.metaKey)return;
- const label=event.target.closest('#quote-form label'),input=event.target.matches('#quote-form input')?event.target:label?.querySelector('input');
- if(!input||input.type!=='radio'||!previewNames.has(input.name)||input.disabled)return;
- event.preventDefault();event.stopImmediatePropagation();
- focusPreview(input.name,()=>{input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));if(window.calculateMirrorInPlace)window.calculateMirrorInPlace();},input);
+ if(event.target.matches('#quote-form input[name="face-frame"]'))event.stopPropagation();
 },true);
-form.addEventListener('input',event=>{if(['width','height','height2'].includes(event.target.id))requestAnimationFrame(render);});
-form.addEventListener('change',event=>{requestAnimationFrame(render);if(event.target.id==='atelier-stripe-layout')focusPreview('stripe-layout',()=>render(),event.target);});
-form.addEventListener('input',event=>{if(event.target.id==='atelier-stripe-width')requestAnimationFrame(render);});
-form.addEventListener('change',event=>{if(event.target.id?.startsWith('owner-side-')||event.target.id==='owner-side-preset')requestAnimationFrame(render);});
-form.addEventListener('input',event=>{if(event.target.id==='owner-stripe-w')requestAnimationFrame(render);});
+form.addEventListener('input',event=>{if(['width','height','height2','atelier-stripe-width','owner-stripe-w'].includes(event.target.id))requestAnimationFrame(render);});
+form.addEventListener('change',event=>{
+ requestAnimationFrame(render);
+ const input=event.target;
+ if(!event.isTrusted||input.disabled)return;
+ const visualRadio=input.type==='radio'&&previewNames.has(input.name);
+ const visualDetail=input.id==='atelier-stripe-layout'||input.id==='owner-side-preset'||input.id?.startsWith('owner-side-')||input.id==='shelf-enabled'||input.classList.contains('atelier-size-slider');
+ if(!visualRadio&&!visualDetail)return;
+ focusPreview(visualRadio?input.name:input.id||'size',()=>{
+   if(recalculateNames.has(input.name)&&window.calculateMirrorInPlace)window.calculateMirrorInPlace();
+ },input);
+});
+form.addEventListener('click',event=>{
+ const button=event.target.closest('.stepper-btn');
+ if(button&&!button.disabled)focusPreview('size',null,button);
+});
+window.addEventListener('mirror-preview-request',event=>focusPreview(event.detail.key,null,event.detail.origin));
 $('#brightness').addEventListener('input',event=>{$('#brightnessValue').textContent=event.target.value+'%';});
 $('#brightness').addEventListener('change',()=>focusPreview('brightness',()=>{document.documentElement.style.setProperty('--led-power',Number($('#brightness').value)/100);ignite(stage,stage.classList.contains('lit'));},$('#brightness')));
-$('#replayLight').onclick=()=>focusPreview('light',()=>{const input=form.querySelector('[name=light][value=on]');input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));render();ignite(stage,true);},$('#replayLight'));
+$('#replayLight').onclick=()=>focusPreview('light',()=>{
+ const mode=checked('light-mode');
+ if(mode?.value==='off'){
+   const input=form.querySelector('[name="light-mode"][value="floating"]');
+   input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
+ }else if(!mode){
+   const input=form.querySelector('[name="light"][value="on"]');
+   input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ render();ignite(stage,true);
+},$('#replayLight'));
 $('#heroLight').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);$('#heroRoom').classList.toggle('lit',on);ignite($('#heroRoom'),on);};
 window.addEventListener('mirror-preview-applied',event=>{if(event.detail.id==='stage')setTimeout(()=>ignite(stage,stage.classList.contains('lit')),650);});
 window.addEventListener('resize',render);
