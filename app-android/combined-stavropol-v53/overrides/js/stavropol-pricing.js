@@ -85,7 +85,8 @@ function calculate(o){
  var framePurchase=angleBars*3*frameRate;
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
  if(frontFrame&&!Object.prototype.hasOwnProperty.call(FACE_FRAMES,o.faceFrame))throw Error('Выберите цвет алюминиевой рамы.');
- var faceFrameCost=frontFrame?per*FACE_FRAMES[o.faceFrame].rate:0;
+ var frameRateCloud=frontFrame&&cloud.faceFrameRates?cloud.faceFrameRates[o.faceFrame]:undefined;
+ var faceFrameCost=frontFrame?per*(Number.isFinite(frameRateCloud)&&frameRateCloud>0?frameRateCloud:FACE_FRAMES[o.faceFrame].rate):0;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
  var factor=light?1:(1+(Number.isFinite(Number(rates.tax))?Number(rates.tax):6)/100)*(1+(Number.isFinite(Number(rates.extra))?Number(rates.extra):2)/100),installation=installBase*factor;
  var procurement=glassTrip+angleTrip;

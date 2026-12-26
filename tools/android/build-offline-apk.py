@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Package the existing WebView DEX with current offline assets; keys stay outside Git."""
 import argparse
+import json
 from pathlib import Path
 import struct
 import re
@@ -105,6 +106,9 @@ def main():
         for file in sorted(args.assets.rglob('*')):
             if file.is_file():
                 entries['assets/' + file.relative_to(args.assets).as_posix()] = file.read_bytes()
+    if 'assets/js/app-build.js' in entries:
+        build = dict(packageName=args.package, versionCode=args.version_code, versionName=args.version_name)
+        entries['assets/js/app-build.js'] = ('window.MirrorAppBuild='+json.dumps(build)+';\n').encode('utf-8')
     if args.shared_assets:
         shared = args.shared_assets.resolve()
         html = entries['assets/index.html'].decode('utf-8')
