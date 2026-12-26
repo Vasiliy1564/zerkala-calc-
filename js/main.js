@@ -41,7 +41,7 @@
   });
   window.hideFrameExample = function () { if (box) box.hidden = true; hideReturn(); };
   window.showFrameExample = function (color, origin) {
-    if (!files[color] || document.body.classList.contains('personal-mode')) return;
+    if (!files[color] || document.body.classList.contains('personal-mode')) { if (box) box.hidden = true; hideReturn(); return; }
     if (!box) {
       box = document.createElement('section');
       box.id = 'frame-example'; box.hidden = true; box.tabIndex = -1;
@@ -224,7 +224,8 @@
     install: false
   };
 
-  var FACE_FRAME_LABELS = { white: 'белая матовая, уголок 10 × 10 мм', black: 'чёрная матовая, уголок 10 × 10 мм', gold: 'золото глянец, уголок 10 × 10 мм' };
+  var FACE_FRAME_CATALOG = (window.MirrorStavropolPricing && window.MirrorStavropolPricing.faceFrames) || {"white":{"title":"Белая","label":"белая матовая","color":"#f7f7f4","rate":400},"black":{"title":"Чёрная","label":"чёрная матовая","color":"#171717","rate":400},"gold":{"title":"Золото 502Л","label":"золото глянец","color":"#c5a34d","rate":450},"aluminum":{"title":"Алюминий 500","label":"натуральный алюминий","color":"#b9bec4","rate":300},"silver":{"title":"Серебро матовое 501Л","label":"серебро матовое","color":"#aeb3b7","rate":400},"bronze":{"title":"Бронза 504Л","label":"бронза","color":"#9a8054","rate":450},"champagne":{"title":"Шампань 542Л","label":"шампань","color":"#d4c6a4","rate":450},"chocolate":{"title":"Шоколад 503","label":"шоколад","color":"#584034","rate":400},"telegrey1":{"title":"Телегрей 1","label":"Телегрей 1","color":"#8d9295","rate":400},"telegrey2":{"title":"Телегрей 2","label":"Телегрей 2","color":"#787c80","rate":400},"telegrey4":{"title":"Телегрей 4","label":"Телегрей 4","color":"#c8c8c7","rate":400},"concrete557":{"title":"Бетон 557","label":"бетон 557","color":"#aaa9a4","rate":550},"concrete558":{"title":"Бетон 558","label":"бетон 558","color":"#d1d0ca","rate":550},"concrete3":{"title":"Бетон (бежевый)","label":"бетон (бежевый)","color":"#b8b0a4","rate":550}};
+  var FACE_FRAME_LABELS = Object.fromEntries(Object.entries(FACE_FRAME_CATALOG).map(function(entry){return [entry[0],entry[1].label+', уголок 10 × 10 мм'];}));
   function faceFramePerimeter(shape, w, h, h2) {
   var totalH = h + (shape.indexOf('double') !== -1 ? h2 : 0);
   if (shape === 'circle') return Math.PI * w / 1000;
@@ -884,7 +885,7 @@
       bodies.forEach(function (body) {
         var frame = body.cloneNode(true);
         frame.setAttribute('fill', 'none');
-        frame.setAttribute('stroke', {white:'#f7f7f4',black:'#171717',gold:'#c5a34d'}[state.faceFrame]);
+        frame.setAttribute('stroke', (FACE_FRAME_CATALOG[state.faceFrame]||FACE_FRAME_CATALOG.black).color);
         frame.setAttribute('stroke-width', '5');
         frame.setAttribute('clip-path', 'url(#realMirrorClip)');
         frame.setAttribute('class', 'mirror-face-frame');

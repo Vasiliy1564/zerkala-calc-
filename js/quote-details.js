@@ -48,7 +48,7 @@ function params(item){
  if(m.shelfHeight)lines.push('Место под полку: '+(m.shelfHeight/10)+' см; ширина полки: '+(m.shelfWidth/10)+' см.');
  if(m.aluFrame)lines.push('Каркас из алюминиевого уголка: да.');
  if(m.ledProfile)lines.push('Светодиодная лента в профиле: да.');
- if(m.faceFrame&&m.faceFrame!=='none')lines.push('Лицевая рама: '+({black:'чёрная',white:'белая',gold:'золотая'}[m.faceFrame]||m.faceFrame)+'.');
+ if(m.faceFrame&&m.faceFrame!=='none')lines.push('Лицевая рама: '+({"white":"белая матовая","black":"чёрная матовая","gold":"золото глянец","aluminum":"натуральный алюминий","silver":"серебро матовое","bronze":"бронза","champagne":"шампань","chocolate":"шоколад","telegrey1":"Телегрей 1","telegrey2":"Телегрей 2","telegrey4":"Телегрей 4","concrete557":"бетон 557","concrete558":"бетон 558","concrete3":"бетон (бежевый)"}[m.faceFrame]||m.faceFrame)+'.');
  return lines;
 }
 function itemText(entry,index){var lines=params(entry.item);if(index!==undefined)lines[0]=(index+1)+'. '+lines[0];lines.push('Стоимость '+(entry.item.qty===1?'зеркала':'зеркал')+': '+money(entry.mirrorPrice)+'.','Установка'+(entry.discount?' (со скидкой '+entry.discountRate+'%)':'')+': '+(entry.item.data.mirror.install?money(entry.installationPrice):'не выбрана')+'.');if(entry.item.data.mirror.carry&&entry.item.data.mirror.carry.enabled)lines.push('Подъём: '+(window.MirrorOrderPricing.carryPrice(window.MirrorOrderPricing.maxSide(entry.item.data.mirror),entry.item.data.mirror.carry).pending?'по согласованию, не включён':money(entry.carryPrice))+'.');lines.push('Итого по позиции: '+money(entry.display-entry.deliveryPrice)+'.');return lines.join('\n');}
@@ -98,7 +98,7 @@ function clientQuote(items,t){
   if(m.heat)included.push('подогрев с отдельной сенсорной кнопкой');
   if(m.aluFrame)included.push('каркас из алюминиевого уголка 1,5 мм');
   if(m.ledProfile)included.push('лента в профиле');
-  if(m.faceFrame&&m.faceFrame!=='none')included.push('рама из алюминиевого уголка 10 × 10 мм, '+({black:'чёрная матовая',white:'белая матовая',gold:'золото глянец'}[m.faceFrame]||m.faceFrame));
+  if(m.faceFrame&&m.faceFrame!=='none')included.push('рама из алюминиевого уголка 10 × 10 мм, '+({"white":"белая матовая","black":"чёрная матовая","gold":"золото глянец","aluminum":"натуральный алюминий","silver":"серебро матовое","bronze":"бронза","champagne":"шампань","chocolate":"шоколад","telegrey1":"Телегрей 1","telegrey2":"Телегрей 2","telegrey4":"Телегрей 4","concrete557":"бетон 557","concrete558":"бетон 558","concrete3":"бетон (бежевый)"}[m.faceFrame]||m.faceFrame));
   if(m.mirrorOptions&&window.MirrorCalcOptions){var sand=window.MirrorCalcOptions.sandLabel(m.mirrorOptions);if(sand)included.push('пескоструй: '+sand);}
   if(m.shelfHeight)included.push('место под полку '+(m.shelfHeight/10)+' см');
   if(included.length)lines.push('В стоимость зеркала входит: '+included.join(', ')+'.');

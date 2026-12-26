@@ -44,7 +44,7 @@ test('face frame is an exact per-metre surcharge, with no change to mirror base 
  for(const size of [[600,1800],[600,900],[800,700]])for(const light of [false,true])for(const heat of [false,true]){
   const o={shape:'rect',width:size[0],height:size[1],light,facet:'none',clr:'warm',heat,install:false};
   const plain=p.calculate({...o,faceFrame:'none'});
-  for(const [color,rate] of [['black',300],['white',300],['gold',450]]){
+  for(const [color,rate] of [["white",400],["black",400],["gold",450],["aluminum",300],["silver",400],["bronze",450],["champagne",450],["chocolate",400],["telegrey1",400],["telegrey2",400],["telegrey4",400],["concrete557",550],["concrete558",550],["concrete3",550]]){
    const framed=p.calculate({...o,faceFrame:color});
    near(framed.faceFrameCost,plain.perimeter*rate);
    near(framed.total-plain.total,plain.perimeter*rate);

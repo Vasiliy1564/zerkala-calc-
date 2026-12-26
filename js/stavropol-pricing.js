@@ -3,6 +3,7 @@
 'use strict';
 var STAS={long:2500,short:1600,glass:1650,edge:150,days:7};
 var MAXIM={long:3200,short:2000,glass:1650,edge:150,days:10};
+var FACE_FRAMES={"white":{"title":"Белая","label":"белая матовая","color":"#f7f7f4","rate":400},"black":{"title":"Чёрная","label":"чёрная матовая","color":"#171717","rate":400},"gold":{"title":"Золото 502Л","label":"золото глянец","color":"#c5a34d","rate":450},"aluminum":{"title":"Алюминий 500","label":"натуральный алюминий","color":"#b9bec4","rate":300},"silver":{"title":"Серебро матовое 501Л","label":"серебро матовое","color":"#aeb3b7","rate":400},"bronze":{"title":"Бронза 504Л","label":"бронза","color":"#9a8054","rate":450},"champagne":{"title":"Шампань 542Л","label":"шампань","color":"#d4c6a4","rate":450},"chocolate":{"title":"Шоколад 503","label":"шоколад","color":"#584034","rate":400},"telegrey1":{"title":"Телегрей 1","label":"Телегрей 1","color":"#8d9295","rate":400},"telegrey2":{"title":"Телегрей 2","label":"Телегрей 2","color":"#787c80","rate":400},"telegrey4":{"title":"Телегрей 4","label":"Телегрей 4","color":"#c8c8c7","rate":400},"concrete557":{"title":"Бетон 557","label":"бетон 557","color":"#aaa9a4","rate":550},"concrete558":{"title":"Бетон 558","label":"бетон 558","color":"#d1d0ca","rate":550},"concrete3":{"title":"Бетон (бежевый)","label":"бетон (бежевый)","color":"#b8b0a4","rate":550}};
 var ANGLE={barLength:3000,rate:100,trip:500};
 var FACET={none:150,grind:150,'10':120,'15':150,'20':200};
 var SHAPES={rect:1,arch:1,rounded:1,circle:1,oval:1,capsule:1,semicircle:1,double:1,semidouble:1};
@@ -84,7 +85,8 @@ function calculate(o){
  var glassTrip=supplier===MAXIM?(Number(rates.maximTrip)||1000):0;
  var framePurchase=aluFrame?per*90:0;
  var faceFrameBars=frontFrame?Math.ceil(per/2.7-1e-12):0;
- var faceFrameCost=frontFrame?per*(o.faceFrame==='gold'?450:300):0;
+ if(frontFrame&&!Object.prototype.hasOwnProperty.call(FACE_FRAMES,o.faceFrame))throw Error('Выберите цвет алюминиевой рамы.');
+ var faceFrameCost=frontFrame?per*FACE_FRAMES[o.faceFrame].rate:0;
  if(frontFrame){if(figured)throw Error('Лицевая рама доступна только для прямоугольных зеркал.');production+=faceFrameCost;}
  var factor=1,installation=installBase;
  var procurement=glassTrip+angleTrip;
@@ -93,6 +95,6 @@ function calculate(o){
  var frameParityAdjustment=0;
  return {total:total,glassCost:glass,edgeCost:edge,edgePerimeter:edgePer,ledCost:led,floatingLightCost:floatingLightCost,productionCost:production+frameParityAdjustment,frameParityAdjustment:frameParityAdjustment,area:area,perimeter:per,totalHeight:full,supplier:supplier===STAS?'Стас':'Максим',supplierRate:glassRate,productionDays:supplier.days,leadTime:supplier===STAS?'express':'standard',eligibleExpress:supplier===STAS,requiredFrame:required,aluFrame:aluFrame,angleBars:angleBars,angleCharge:framePurchase+angleTrip,faceFrameBars:faceFrameBars,faceFrameCost:faceFrameCost,glassTrip:glassTrip,angleTrip:angleTrip,procurement:procurement,installation:installation,delivery:delivery,mountCharge:mounting,mirror:total-delivery-procurement-installation,serviceFactor:factor};
 }
-var api={calculate:calculate,angleBars:bars,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
+var api={calculate:calculate,angleBars:bars,faceFrames:FACE_FRAMES,constants:{stas:STAS,maxim:MAXIM,angle:ANGLE}};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MirrorStavropolPricing=api;
 })(typeof window==='object'?window:globalThis);
